@@ -1,0 +1,110 @@
+Masterprompt: GRØNN Studio, een ruimtelijke website op awardniveau
+
+Opdracht
+Ontwerp en bouw de website van GRØNN Studio, een ontwerper en hovenier in Stein (Zuid-Limburg), op het niveau van een Awwwards Site of the Day en Developer Award: het vakmanschap van een topstudio, vergelijkbaar met een traject van € 100.000+. De site moet uniek zijn voor een landschapsontwerper. Geen template en geen trend-kopie, maar een idee dat alleen bij een tuin past. Hij moet future proof zijn: progressive enhancement, onderhoudbaar en snel.
+
+1. Het grote idee: "Een tuin die met je meegroeit"
+De site is geen brochure over tuinen, het is een tuin die groeit terwijl je hem bezoekt. Drie dimensies dragen het hele ontwerp:
+
+Ruimte: één doorlopende 3D-tuin op een plint in doorsnede. Pagina's zijn plekken, navigeren is lopen. Boven is plannen, maaiveld is beleven, onder de grond is vakmanschap: grondlagen, folie, drainage, wortels.
+Tijd: de tuin verandert mee. Scrollen of een tijdschuif laat dezelfde plek groeien van "dag 1, na de aanleg" naar "jaar 5": planten worden voller, berken hoger, mos op de stenen. De seizoenen wisselen het licht, de kleuren en de bloei. Dag en Nacht volgt de echte klok in Stein.
+Zorg: elke plek laat zien wat Nick doet. Hover over een plant toont de naam, het seizoen en het onderhoud. Een klik op de grond toont de opbouw. Het vak wordt zichtbaar in de ruimte.
+
+Elk ontwerpbesluit toetst aan: groeit het, is het echt, is het rustig?
+
+2. Art direction
+
+Stemming: botanisch, ambachtelijk, rustig zelfvertrouwen. Denk aan een architectuurmonografie met een tuinboek: veel lucht, grote typografie, precieze details. Geen glimmende techdemo.
+Kleur (60/30/10): #EFEEEA als ruimte, #202020 als inkt, #FF5B04 alleen voor de actie "Kennismaken". Botanische tinten (#23483A, #607A59, #B8C5A8) alleen ín het beeld, nooit als vlak achter tekst. Geen verlopen en geen glow.
+Typografie als architectuur: Syne Bold groot en strak, Montserrat voor de rest. Koppen bewegen per regel of per woord, maskerend uit de grond omhoog, alsof ze groeien. Annotaties in kleine kapitalen, als op een bouwtekening: maten, peilen, plantnamen in het Latijn.
+Twee weergaven:
+Klassiek: de sfeer, met licht, materiaal en beweging.
+Blueprint: dezelfde ruimte als technische tekening, met lijnen, maatvoering, schaal 1:1 en een titelblok. Wisselen gaat als een vloeiende morph van materiaal naar lijn.
+Beeldmateriaal: echte projectfoto's met het label "Eigen werk" als vlakken in de ruimte. Renders en 3D altijd met "Visualisatie". Sfeerbeelden met "Sfeerbeeld".
+
+3. Ruimtelijke structuur (wereldkaart)
+
+Route	Plek	Hoogte/diepte	Binnen de plek
+/	Overzicht: de hele tuin, schuin van boven	boven	Introrit langs alle zones, de tijdschuif van dag 1 naar jaar 5, keuzemoment "Wat wil je?"
+/vijvers	Aan het water	maaiveld → onder	Duik van wateroppervlak naar de doorsnede, het ecosysteem uitgelegd
+/tuinen	Borders en berken	maaiveld	Seizoenswissel, beplanting in groepen die terugkomen
+/plattegrond	Recht van boven	boven	Ontwerp als plattegrond, zones aanklikbaar
+/werk	Galerij-zone	maaiveld	Echte projecten als staande panelen, met een klik naar de case
+/studio	Werkplaats	maaiveld	Nick, de werkwijze als pad met stenen (stap 1–5)
+/journaal	Kas of schuur	maaiveld	Artikelen als zaadzakjes of kaarten
+/kennismaken	Rustig bovenaanzicht in de avond	boven	Formulier stil en vlak, de camera staat stil
+Wegwijzers: minikaart (plint van boven, met een stip waar je bent), kruimelpad, buren als labels aan de rand van het beeld ("Tuinen →"), plus een gewoon menu dat dezelfde camera stuurt.
+Continuïteit: één canvas en één camera voor de hele site. Een routewissel is een camerarit van 1,2–1,8 s over een gebogen pad, nooit door objecten. De terug-knop rijdt terug. Elke URL werkt direct.
+
+4. Choreografie van beweging
+
+Principe: alles beweegt als iets dat groeit of waait: organische easing, nooit stuiterend. Rust is de standaard, en beweging betekent iets.
+Scrollen: Lenis met camerarritten over Catmull-Rom-paden, gedempt. De tekst staat vast op glaspanelen, en de koppen vervagen met diepte-blur in elkaar over.
+Overgangen: panelen kantelen weg in de diepte, de camera vliegt, het nieuwe paneel komt uit de ruimte naar voren. View Transitions API voor de HTML, gekoppeld aan de camerarit.
+Signatuurmomenten (maximaal 4, elk perfect uitgevoerd):
+Groeien: bij de eerste scroll groeit de tuin in 3 seconden van kale grond naar volle beplanting. Planten schalen met een lichte overshoot op en gras golft omhoog.
+De snede: op /vijvers scheurt de grond langzaam open tot een doorsnede, en de lagen schuiven met labels uit elkaar (exploded view).
+Seizoenen: een schuif of scroll verkleurt de hele tuin: lentegroen, zomerbloei, herfstoranje, wintersilhouet met rijp.
+Blueprint: het materiaal smelt weg tot lijnwerk, de maatvoering tekent zich, en er verschijnt een titelblok.
+Micro-interacties: de cursor wordt een kleine cirkel die bij hover over een plant de naam toont. Knoppen reageren magnetisch en subtiel. Hover over het woordmerk laat de Ø langzaam draaien.
+Laadmoment: één keer per bezoek. Een zaadje, een lijn die uitgroeit tot de plint, met een echte voortgang en geen nep-teller.
+
+5. Sfeer en zintuigen
+
+Licht: zon met zachte schaduwen, een omgevingsmap, ACES tone mapping en lichte mist in de paginakleur. Nacht betekent warme padlampjes, maanlicht op het water en vuurvliegjes in de zomer.
+Leven: wind in gras en bladeren via een vertex shader, rimpelend water met reflectie, een enkele libel of vlinder op een pad, vallende bladeren in de herfst. Altijd subtiel.
+Geluid: alleen na een klik op "geluid aan", met de keuze onthouden. Water, wind en vogels zitten op hun plek in de ruimte: dichter bij de vijver hoor je meer water. Een zachte tik bij interactie.
+
+6. Inhoud en conversie
+
+Teksten in de ik-vorm, kort en concreet: wat, voor wie, waar. Prijzen inclusief btw.
+Eén primaire actie op elk scherm: "Kennismaken". Het keuzemoment ("Vijver · Tuin · Onderhoud") vult het formulier vooraf (?onderwerp=), en elke 3D-pin heeft "Vraag hierover".
+Cases (alleen echt werk, met toestemming): vóór en na als tijdschuif, de plattegrond, materialen, beplantingslijst en de rol van Nick.
+Contact altijd binnen één klik: WhatsApp, bellen, e-mail.
+
+7. Future proof en techniek
+
+Progressive enhancement:
+Basis: snelle, semantische HTML die volledig werkt.
+Laag twee: CSS-beweging en View Transitions.
+Laag drie: WebGL2.
+Laag vier: WebGPU (Three.js WebGPURenderer met TSL-shaders) waar beschikbaar, met automatische terugval.
+Architectuur:
+Eén blijvende 3D-runtime met een router, scènes per zone en geen herladen.
+Inhoud gescheiden van code (JSON of markdown, later aan een headless CMS te koppelen), zodat Nick zelf projecten en journaalstukken toevoegt.
+Componenten met design tokens: kleuren, typeschaal, afstanden en easing.
+Assets:
+Modellen uit Blender als GLB, gecomprimeerd met meshopt of Draco, texturen als KTX2.
+Zones laden pas als je ernaartoe gaat.
+Budget: eerste weergave onder 1 MB, totaal 3D onder 6 MB.
+Prestatiebudget: LCP onder 2,0 s op 4G, CLS 0, INP onder 200 ms, 60fps op een middenklasse laptop, 30fps of meer op een telefoon uit 2022. DPR maximaal 2, adaptieve kwaliteit (minder instances en schaduwen bij een lage framerate), en renderen pauzeert als het tabblad verborgen is.
+SEO: per route een echte URL, titel, meta, Open Graph-beeld en gestructureerde data (LocalBusiness, Service).
+Duurzaam: donkere modus en Nacht besparen energie, geen autoplay-video, statische hosting met CDN.
+
+8. Toegankelijkheid (geen compromis)
+
+WCAG 2.2 AA. Contrast minstens 4.5:1, zichtbare focus, en elke 3D-interactie heeft een gewone knop als tegenhanger.
+Bij "minder beweging": geen ritten (crossfades), geen parallax, geen blur, en de groei-animatie staat meteen op het eindbeeld.
+Weergave-instellingen: taal NL/EN, Dag/Nacht/Auto, Klassiek/Blueprint, tekstgrootte 100–150%, meer contrast, links onderstreept.
+⌘K-zoekpalet en sneltoetsen (G + letter).
+Zonder WebGL krijgt elke plek een illustratie in doorsnede (SVG), en de site werkt volledig.
+
+9. Eerlijkheid (harde eis)
+
+Geen verzonnen projecten, reviews, logo's of cijfers. Lege plekken heten "Nog in te vullen".
+3D en renders hebben "Visualisatie", echte foto's "Eigen werk", sfeerfoto's "Sfeerbeeld". Een visualisatie wordt nooit gepresenteerd als opgeleverd werk.
+
+10. Werkwijze en oplevering
+
+Concept: het grote idee, moodboard, wereldkaart en 3 styleframes (overzicht, doorsnede, nacht). Akkoord vóór de bouw.
+Prototype: de plint met één camerarit en één overgang, getest op gevoel en snelheid.
+Bouw: per zone, met elke stap werkend opgeleverd.
+Polish: de signatuurmomenten, geluid, micro-interacties.
+QA: 1440, 1024, 768 en 390px, Safari, Chrome en Firefox, iOS en Android. De terug-knop, routes direct openen, klikken tijdens een rit, toetsenbord, schermlezer en een Lighthouse-rapport. Geen geheugengroei na 20 keer navigeren.
+Overdracht: de broncode, de Blender-bestanden met scripts, een handleiding voor nieuwe inhoud, en een lijst van wat niet getest is.
+
+11. Awwwards-toets (zelfbeoordeling vóór oplevering)
+
+Design: is elk scherm een poster? Usability: vind je binnen 10 seconden contact? Creativiteit: kan dit alleen voor een tuinontwerper? Content: echt, specifiek, lokaal?
+Developer: semantiek, prestaties, toegankelijkheid, nette code.
+Scoort een onderdeel lager dan 8/10, verbeteren vóór de lancering.

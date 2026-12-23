@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.vercel/
+.env*
+*.blend
+*.blend1
+blender/uit/
+blender/assets/
+blender/renders/
+*.log
