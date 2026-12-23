@@ -1,0 +1,1433 @@
+{
+  "opgehaald": "2026-12-23",
+  "valuta": "EUR",
+  "btw": {
+    "nl": "Wat vijver- en tuinwerk van GRØNN Studio kost, op één pagina. Vaste prijzen waar het kan, vanaf-prijzen waar de plek de rest bepaalt. Alles inclusief btw.",
+    "en": "What pond and garden work by GRØNN Studio costs, on one page. Fixed prices where possible, starting prices where the site decides the rest. Everything including VAT."
+  },
+  "toelichting": [
+    {
+      "nl": "Vaste prijzen vooraf, inclusief btw",
+      "en": "Fixed prices up front, VAT included"
+    },
+    {
+      "nl": "Wat niet blind te prijzen is, bekijk ik eerst ter plaatse. Daarna krijg je een vaste prijs, voordat er iets gebeurt.",
+      "en": "What can’t be priced blind, I look at on site first. Then you get a fixed price, before anything happens."
+    }
+  ],
+  "verrekening": {
+    "voorwaarden_nl": "Voeren wij het ontwerp zelf uit, dan wordt de helft van het ontwerpbedrag verrekend met de eerste uitvoeringsfactuur. Een betaalde doorlichting wordt volledig verrekend met een vervolgopdracht boven € 750. Verrekening vindt eenmalig plaats en wordt niet in geld uitgekeerd.",
+    "bron": "https://gronn.studio/voorwaarden"
+  },
+  "diensten": [
+    {
+      "categorie": {
+        "nl": "Vijvers",
+        "en": "Ponds"
+      },
+      "naam": {
+        "nl": "Vijverdoorlichting",
+        "en": "Pond Survey"
+      },
+      "prijs": {
+        "nl": "€ 195",
+        "en": "€195"
+      },
+      "prijstype": {
+        "nl": "Vaste prijs · incl. btw",
+        "en": "Fixed price · incl. VAT"
+      },
+      "omschrijving": {
+        "nl": "Een betaald diagnosebezoek voor een vijver die groen is, lekt, stinkt of waar niets in leeft. Gemeten, niet geraden, en op papier.",
+        "en": "A paid diagnostic visit for a pond that is green, leaking, smelling or empty of life. Measured, not guessed, and written up."
+      },
+      "inbegrepen": [
+        {
+          "nl": "Volledig waterpanel — pH, KH, GH, nitriet, nitraat, ammonium, fosfaat",
+          "en": "Full water panel — pH, KH, GH, nitrite, nitrate, ammonium, phosphate"
+        },
+        {
+          "nl": "Sliblaag op drie plekken gemeten",
+          "en": "Silt depth measured in three places"
+        },
+        {
+          "nl": "Zonuren en plantbezetting",
+          "en": "Sun hours and planting cover"
+        },
+        {
+          "nl": "Pompcapaciteit tegenover vijverinhoud",
+          "en": "Pump capacity against pond volume"
+        },
+        {
+          "nl": "Omgeving — bomen, gazonbemesting, afspoeling van verharding",
+          "en": "Surroundings — trees, lawn feed, run-off from paving"
+        },
+        {
+          "nl": "Een verslag: wat ik zag, het patroon, waarom het gebeurt, wat je doet",
+          "en": "A written report: what I saw, the pattern, why it happens, what to do"
+        },
+        {
+          "nl": "Drie scenario's uitgewerkt — zelf doen, gedeeltelijk, volledig",
+          "en": "Three routes costed — do it yourself, partly, or fully"
+        }
+      ],
+      "tarieven": [
+        {
+          "naam": {
+            "nl": "Vijverdoorlichting",
+            "en": "Pond survey"
+          },
+          "prijs": {
+            "nl": "€ 195",
+            "en": "€195"
+          }
+        },
+        {
+          "naam": {
+            "nl": "Tuinscan",
+            "en": "Garden scan"
+          },
+          "prijs": {
+            "nl": "€ 175",
+            "en": "€175"
+          }
+        },
+        {
+          "naam": {
+            "nl": "Beide",
+            "en": "Both"
+          },
+          "prijs": {
+            "nl": "€ 295",
+            "en": "€295"
+          }
+        }
+      ],
+      "bron": "https://gronn.studio/prijzen"
+    },
+    {
+      "categorie": {
+        "nl": "Vijvers",
+        "en": "Ponds"
+      },
+      "naam": {
+        "nl": "Vijvers en water",
+        "en": "Ponds and water"
+      },
+      "prijs": {
+        "nl": "vanaf € 2.500",
+        "en": "from €2,500"
+      },
+      "prijstype": {
+        "nl": "Vanaf · incl. btw",
+        "en": "From · incl. VAT"
+      },
+      "omschrijving": {
+        "nl": "Vijvers, beken, watervallen en natte zones. Ik kijk hoe het water door je tuin loopt, hoe het schoon blijft en hoe het regenwater een plek krijgt.",
+        "en": "Ponds, streams, waterfalls and wet zones. I look at how water moves through your garden, how it stays clean and how the rainwater gets a place."
+      },
+      "inbegrepen": [
+        {
+          "nl": "Een bestaande vijver opnieuw ontwerpen",
+          "en": "Redesigning an existing pond"
+        },
+        {
+          "nl": "Water dat met planten en bodem schoon blijft",
+          "en": "Water kept clean by plants and soil"
+        },
+        {
+          "nl": "Biologische filters",
+          "en": "Biological filters"
+        },
+        {
+          "nl": "Hoe het water rondgaat",
+          "en": "How the water circulates"
+        },
+        {
+          "nl": "Beken en watervallen",
+          "en": "Streams and waterfalls"
+        },
+        {
+          "nl": "Planten voor de natte randen",
+          "en": "Plants for the wet edges"
+        },
+        {
+          "nl": "Een veilige rand voor dieren die komen drinken",
+          "en": "A safe edge for animals that come to drink"
+        },
+        {
+          "nl": "Regenwater dat in de tuin blijft",
+          "en": "Rainwater that stays in the garden"
+        },
+        {
+          "nl": "Uitzoeken waarom een vijver niet goed loopt",
+          "en": "Finding out why a pond isn’t working"
+        }
+      ],
+      "tarieven": [
+        {
+          "naam": {
+            "nl": "Nieuwe vijver",
+            "en": "New pond"
+          },
+          "prijs": {
+            "nl": "€ 2.500",
+            "en": "€2,500"
+          }
+        },
+        {
+          "naam": {
+            "nl": "Vijverrenovatie",
+            "en": "Pond renovation"
+          },
+          "prijs": {
+            "nl": "€ 4.500",
+            "en": "€4,500"
+          }
+        }
+      ],
+      "bron": "https://gronn.studio/prijzen"
+    },
+    {
+      "categorie": {
+        "nl": "Vijvers",
+        "en": "Ponds"
+      },
+      "naam": {
+        "nl": "Najaarsbeurt vijver",
+        "en": "Autumn Pond Service"
+      },
+      "prijs": {
+        "nl": "vanaf € 250",
+        "en": "from €250"
+      },
+      "prijstype": {
+        "nl": "Vaste prijs · incl. btw",
+        "en": "Fixed price · incl. VAT"
+      },
+      "omschrijving": {
+        "nl": "Slib afgezogen, afgestorven groei teruggeknipt, filter gereinigd, water gemeten vóór en na. De volledige reset voor de winter.",
+        "en": "Silt removed, dead growth cut back, filter cleaned, water measured before and after. The full reset before winter."
+      },
+      "inbegrepen": [
+        {
+          "nl": "Water gemeten vóórdat er iets gebeurt",
+          "en": "Water measured before anything is touched"
+        },
+        {
+          "nl": "pH, KH, GH, nitriet, ammonium",
+          "en": "pH, KH, GH, nitrite, ammonium"
+        },
+        {
+          "nl": "Slib vanaf het diepste punt",
+          "en": "Silt drawn from the deepest point"
+        },
+        {
+          "nl": "Filtermedia gespoeld in vijverwater",
+          "en": "Filter media rinsed in pond water"
+        },
+        {
+          "nl": "UV-lamp gecontroleerd, uren genoteerd",
+          "en": "UV lamp checked, hours logged"
+        },
+        {
+          "nl": "Opnieuw gemeten, vastgelegd",
+          "en": "Measured again, logged"
+        },
+        {
+          "nl": "Een verslag met de metingen en één advies",
+          "en": "A written report with the readings and one piece of advice"
+        }
+      ],
+      "tarieven": [
+        {
+          "naam": {
+            "nl": "Klein, licht onderhouden",
+            "en": "Small, lightly kept"
+          },
+          "prijs": {
+            "nl": "€ 250",
+            "en": "€250"
+          }
+        },
+        {
+          "naam": {
+            "nl": "Gemiddeld",
+            "en": "Average"
+          },
+          "prijs": {
+            "nl": "€ 350",
+            "en": "€350"
+          }
+        },
+        {
+          "naam": {
+            "nl": "Verwaarloosd",
+            "en": "Neglected"
+          },
+          "prijs": {
+            "nl": "€ 450 – € 650",
+            "en": "€450 – €650"
+          }
+        }
+      ],
+      "bron": "https://gronn.studio/prijzen"
+    },
+    {
+      "categorie": {
+        "nl": "Vijvers",
+        "en": "Ponds"
+      },
+      "naam": {
+        "nl": "Bladnet plaatsen",
+        "en": "Leaf Netting"
+      },
+      "prijs": {
+        "nl": "vanaf € 125",
+        "en": "from €125"
+      },
+      "prijstype": {
+        "nl": "Vaste prijs · incl. btw",
+        "en": "Fixed price · incl. VAT"
+      },
+      "omschrijving": {
+        "nl": "Een net over de vijver vóór de bladval, en er in december weer af. De enige vijverklus met een absolute deadline.",
+        "en": "A net over the pond before the leaves fall, and off again in December. The one pond job with an absolute deadline."
+      },
+      "inbegrepen": [
+        {
+          "nl": "Opmeten bij aankomst",
+          "en": "Measured on arrival"
+        },
+        {
+          "nl": "Net op maat gesneden",
+          "en": "Net cut to your pond"
+        },
+        {
+          "nl": "Randen om de 60–80 cm vastgezet",
+          "en": "Edges pinned every 60–80 cm"
+        },
+        {
+          "nl": "Spanten bij vijvers breder dan 4 m",
+          "en": "Spans on ponds wider than 4 m"
+        },
+        {
+          "nl": "Ophalen in december meteen ingepland",
+          "en": "December collection booked on the spot"
+        },
+        {
+          "nl": "Elk jaar als je wilt: in het najaar erop, in december eraf, zelfde prijs",
+          "en": "Every year if you like: on in autumn, off in December, same price"
+        }
+      ],
+      "tarieven": [
+        {
+          "naam": {
+            "nl": "Tot 15 m²",
+            "en": "Up to 15 m²"
+          },
+          "prijs": {
+            "nl": "€ 125",
+            "en": "€125"
+          }
+        },
+        {
+          "naam": {
+            "nl": "15 tot 35 m²",
+            "en": "15 to 35 m²"
+          },
+          "prijs": {
+            "nl": "€ 175",
+            "en": "€175"
+          }
+        },
+        {
+          "naam": {
+            "nl": "Meer dan 35 m²",
+            "en": "More than 35 m²"
+          },
+          "prijs": {
+            "nl": "€ 250",
+            "en": "€250"
+          }
+        }
+      ],
+      "bron": "https://gronn.studio/prijzen"
+    },
+    {
+      "categorie": {
+        "nl": "Vijvers",
+        "en": "Ponds"
+      },
+      "naam": {
+        "nl": "Winterklaar maken",
+        "en": "Winterising"
+      },
+      "prijs": {
+        "nl": "vanaf € 95",
+        "en": "from €95"
+      },
+      "prijstype": {
+        "nl": "Vaste prijs · incl. btw",
+        "en": "Fixed price · incl. VAT"
+      },
+      "omschrijving": {
+        "nl": "Techniek eruit, ijsvrijhouder erin, de vijver zo ingericht dat hij de kou doorkomt zonder pomp die ertegenin werkt.",
+        "en": "Technology out, ice-free keeper in, the pond set up to get through the cold without a pump running against it."
+      },
+      "inbegrepen": [
+        {
+          "nl": "Pomp en filter eruit en opgeslagen",
+          "en": "Pump and filter lifted and stored"
+        },
+        {
+          "nl": "Leidingwerk leeg tegen vorst",
+          "en": "Pipework drained against frost"
+        },
+        {
+          "nl": "IJsvrijhouder geplaatst en getest",
+          "en": "Ice-free keeper placed and tested"
+        },
+        {
+          "nl": "Laatste watermeting vastgelegd",
+          "en": "Final water reading logged"
+        },
+        {
+          "nl": "Bladnet opgehaald indien geplaatst",
+          "en": "Leaf net collected if one was placed"
+        }
+      ],
+      "tarieven": [
+        {
+          "naam": {
+            "nl": "Basis",
+            "en": "Basic"
+          },
+          "prijs": {
+            "nl": "€ 95",
+            "en": "€95"
+          }
+        },
+        {
+          "naam": {
+            "nl": "Met bladnet ophalen",
+            "en": "With leaf net collection"
+          },
+          "prijs": {
+            "nl": "€ 135",
+            "en": "€135"
+          }
+        },
+        {
+          "naam": {
+            "nl": "Met ijsvrijhouder",
+            "en": "With ice-free keeper"
+          },
+          "prijs": {
+            "nl": "€ 150",
+            "en": "€150"
+          }
+        },
+        {
+          "naam": {
+            "nl": "Alles",
+            "en": "Everything"
+          },
+          "prijs": {
+            "nl": "€ 185",
+            "en": "€185"
+          }
+        }
+      ],
+      "bron": "https://gronn.studio/prijzen"
+    },
+    {
+      "categorie": {
+        "nl": "Vijvers",
+        "en": "Ponds"
+      },
+      "naam": {
+        "nl": "Onderhoudsabonnement",
+        "en": "Stewardship"
+      },
+      "prijs": {
+        "nl": "vanaf € 45 /mnd",
+        "en": "from €45 /mo"
+      },
+      "prijstype": {
+        "nl": "Per maand · incl. btw",
+        "en": "Per month · incl. VAT"
+      },
+      "omschrijving": {
+        "nl": "Een vijver is geen apparaat dat je installeert en vergeet. Hij verandert elk jaar, en een vijver waar lang niemand naar omkijkt, raakt uit balans.",
+        "en": "A pond is not an appliance you install and forget. It changes every year, and a pond nobody looks after for a long time gets out of balance."
+      },
+      "inbegrepen": [
+        {
+          "nl": "Ingeplande bezoeken door het jaar",
+          "en": "Scheduled visits through the year"
+        },
+        {
+          "nl": "Techniek in- en uitbouwen per seizoen",
+          "en": "Technology in and out per season"
+        },
+        {
+          "nl": "Water gemeten en vastgelegd bij elk bezoek",
+          "en": "Water measured and logged every visit"
+        },
+        {
+          "nl": "Een seizoensverslag met metingen en een trendlijn",
+          "en": "A seasonal report with readings and a trend line"
+        },
+        {
+          "nl": "Vragen tussendoor beantwoord binnen twee werkdagen",
+          "en": "Questions answered within two working days"
+        }
+      ],
+      "tarieven": [
+        {
+          "naam": {
+            "nl": "Basis",
+            "en": "Basic"
+          },
+          "prijs": {
+            "nl": "€ 45",
+            "en": "€45"
+          }
+        },
+        {
+          "naam": {
+            "nl": "Standaard",
+            "en": "Standard"
+          },
+          "prijs": {
+            "nl": "€ 85",
+            "en": "€85"
+          }
+        },
+        {
+          "naam": {
+            "nl": "Compleet",
+            "en": "Complete"
+          },
+          "prijs": {
+            "nl": "€ 165",
+            "en": "€165"
+          }
+        }
+      ],
+      "bron": "https://gronn.studio/prijzen"
+    },
+    {
+      "categorie": {
+        "nl": "Tuinen",
+        "en": "Gardens"
+      },
+      "naam": {
+        "nl": "Advies op locatie",
+        "en": "Advice on site"
+      },
+      "prijs": {
+        "nl": "vanaf € 195",
+        "en": "from €195"
+      },
+      "prijstype": {
+        "nl": "Vanaf · incl. btw",
+        "en": "From · incl. VAT"
+      },
+      "omschrijving": {
+        "nl": "Ik kom kijken, luister naar wat je wilt en zeg eerlijk wat ik zou doen. Je krijgt een advies dat je zelf kunt uitvoeren, in stappen als dat beter past.",
+        "en": "I come and look, listen to what you want and tell you honestly what I would do. You get advice you can carry out yourself, in steps if that suits you better."
+      },
+      "inbegrepen": [
+        {
+          "nl": "Een bezoek aan je tuin",
+          "en": "A visit to your garden"
+        },
+        {
+          "nl": "Uitzoeken waar het probleem zit",
+          "en": "Finding out where the problem is"
+        },
+        {
+          "nl": "Advies over vijver en water",
+          "en": "Advice on pond and water"
+        },
+        {
+          "nl": "Advies over beplanting",
+          "en": "Advice on planting"
+        },
+        {
+          "nl": "Een plan om er meer leven in te krijgen",
+          "en": "A plan to bring more life into it"
+        },
+        {
+          "nl": "Advies over materialen",
+          "en": "Advice on materials"
+        },
+        {
+          "nl": "Welk onderhoud bij jou past",
+          "en": "What upkeep suits you"
+        },
+        {
+          "nl": "Wat eerst, en wat later",
+          "en": "What first, and what later"
+        }
+      ],
+      "tarieven": [
+        {
+          "naam": {
+            "nl": "Bezoek met schriftelijk advies",
+            "en": "Visit with written advice"
+          },
+          "prijs": {
+            "nl": "€ 195",
+            "en": "€195"
+          }
+        }
+      ],
+      "bron": "https://gronn.studio/prijzen"
+    },
+    {
+      "categorie": {
+        "nl": "Tuinen",
+        "en": "Gardens"
+      },
+      "naam": {
+        "nl": "Tuinontwerp",
+        "en": "Garden design"
+      },
+      "prijs": {
+        "nl": "vanaf € 2.500",
+        "en": "from €2,500"
+      },
+      "prijstype": {
+        "nl": "Vanaf · incl. btw",
+        "en": "From · incl. VAT"
+      },
+      "omschrijving": {
+        "nl": "Een ontwerp voor je hele tuin. Ik kijk naar de bodem, het water, het licht en naar hoe jij de tuin gebruikt, en maak daar één plan van dat met de jaren mee kan groeien.",
+        "en": "A design for your whole garden. I look at the soil, the water, the light and at how you use the garden, and turn that into one plan that can grow along over the years."
+      },
+      "inbegrepen": [
+        {
+          "nl": "Kijken hoe je tuin nu werkt",
+          "en": "Looking at how your garden works now"
+        },
+        {
+          "nl": "Een eerste schets",
+          "en": "A first sketch"
+        },
+        {
+          "nl": "Waar wat komt",
+          "en": "What goes where"
+        },
+        {
+          "nl": "Welke planten, en waarom",
+          "en": "Which plants, and why"
+        },
+        {
+          "nl": "Materialen die bij de plek passen",
+          "en": "Materials that suit the place"
+        },
+        {
+          "nl": "Waar het regenwater heen gaat",
+          "en": "Where the rainwater goes"
+        },
+        {
+          "nl": "Plek voor vogels, insecten en ander leven",
+          "en": "Room for birds, insects and other life"
+        },
+        {
+          "nl": "Een plan in stappen, zodat niet alles tegelijk hoeft",
+          "en": "A plan in steps, so not everything has to happen at once"
+        }
+      ],
+      "tarieven": [
+        {
+          "naam": {
+            "nl": "Ontwerp voor een kleine tuin",
+            "en": "Design for a small garden"
+          },
+          "prijs": {
+            "nl": "€ 2.500",
+            "en": "€2,500"
+          }
+        }
+      ],
+      "bron": "https://gronn.studio/prijzen"
+    },
+    {
+      "categorie": {
+        "nl": "Tuinen",
+        "en": "Gardens"
+      },
+      "naam": {
+        "nl": "Beplanting",
+        "en": "Planting"
+      },
+      "prijs": {
+        "nl": "vanaf € 75",
+        "en": "from €75"
+      },
+      "prijstype": {
+        "nl": "Vanaf · incl. btw",
+        "en": "From · incl. VAT"
+      },
+      "omschrijving": {
+        "nl": "Planten in lagen, van bodembedekker tot boom. Planten die passen bij de plek en voedsel en beschutting geven aan bijen, vogels en ander leven.",
+        "en": "Planting in layers, from ground cover to tree. Plants that suit the place and give food and shelter to bees, birds and other life."
+      },
+      "inbegrepen": [
+        {
+          "nl": "Een beplantingsplan per plek",
+          "en": "A planting plan for each spot"
+        },
+        {
+          "nl": "Inheemse planten, en planten die droogte en hitte aankunnen",
+          "en": "Native plants, and plants that can handle drought and heat"
+        },
+        {
+          "nl": "Bloei voor bijen en vlinders",
+          "en": "Flowers for bees and butterflies"
+        },
+        {
+          "nl": "Plek voor vogels",
+          "en": "Room for birds"
+        },
+        {
+          "nl": "Plek voor kikkers en padden",
+          "en": "Room for frogs and toads"
+        },
+        {
+          "nl": "Planten in lagen",
+          "en": "Planting in layers"
+        },
+        {
+          "nl": "Iets te zien in elk seizoen",
+          "en": "Something to see in every season"
+        },
+        {
+          "nl": "Planten die ook iets opleveren, zoals fruit en kruiden",
+          "en": "Plants that also give something back, like fruit and herbs"
+        }
+      ],
+      "tarieven": [
+        {
+          "naam": {
+            "nl": "Per m² border, planten inbegrepen",
+            "en": "Per m² of border, plants included"
+          },
+          "prijs": {
+            "nl": "€ 75",
+            "en": "€75"
+          }
+        }
+      ],
+      "bron": "https://gronn.studio/prijzen"
+    },
+    {
+      "categorie": {
+        "nl": "Tuinen",
+        "en": "Gardens"
+      },
+      "naam": {
+        "nl": "Bestaande tuin omvormen",
+        "en": "Reworking an existing garden"
+      },
+      "prijs": {
+        "nl": "vanaf € 5.000",
+        "en": "from €5,000"
+      },
+      "prijstype": {
+        "nl": "Vanaf · incl. btw",
+        "en": "From · incl. VAT"
+      },
+      "omschrijving": {
+        "nl": "Je hebt al een tuin, maar er gebeurt weinig in. Ik kijk wat kan blijven, wat weg mag en hoe de tuin stap voor stap meer leven krijgt.",
+        "en": "You already have a garden, but not much happens in it. I look at what can stay, what can go and how the garden gets more life, step by step."
+      },
+      "inbegrepen": [
+        {
+          "nl": "Samen door je huidige tuin lopen",
+          "en": "Walking through your current garden together"
+        },
+        {
+          "nl": "Tegels eruit waar ze niets doen",
+          "en": "Paving out where it serves no purpose"
+        },
+        {
+          "nl": "De bodem weer gezond maken",
+          "en": "Getting the soil healthy again"
+        },
+        {
+          "nl": "Regenwater vasthouden in plaats van afvoeren",
+          "en": "Holding on to rainwater instead of draining it away"
+        },
+        {
+          "nl": "Meer soorten planten en dieren",
+          "en": "More kinds of plants and animals"
+        },
+        {
+          "nl": "Wat er al ligt opnieuw gebruiken",
+          "en": "Reusing what is already there"
+        },
+        {
+          "nl": "Omvormen in stappen, in jouw tempo",
+          "en": "Reworking in steps, at your pace"
+        }
+      ],
+      "tarieven": [
+        {
+          "naam": {
+            "nl": "Een deel van de tuin omvormen",
+            "en": "Reworking part of a garden"
+          },
+          "prijs": {
+            "nl": "€ 5.000",
+            "en": "€5,000"
+          }
+        }
+      ],
+      "bron": "https://gronn.studio/prijzen"
+    },
+    {
+      "categorie": {
+        "nl": "Tuinen",
+        "en": "Gardens"
+      },
+      "naam": {
+        "nl": "Tuin aanleggen",
+        "en": "Building your garden"
+      },
+      "prijs": {
+        "nl": "vanaf € 2.500",
+        "en": "from €2,500"
+      },
+      "prijstype": {
+        "nl": "Vanaf · incl. btw",
+        "en": "From · incl. VAT"
+      },
+      "omschrijving": {
+        "nl": "Ik leg aan wat we samen bedacht hebben, met dezelfde aandacht als in het ontwerp. Van de grond tot de laatste plant.",
+        "en": "I build what we came up with together, with the same attention as in the design. From the soil to the last plant."
+      },
+      "inbegrepen": [
+        {
+          "nl": "Een planning die je vooraf kent",
+          "en": "A schedule you know in advance"
+        },
+        {
+          "nl": "De grond klaarmaken",
+          "en": "Preparing the ground"
+        },
+        {
+          "nl": "Vijvers en water aanleggen",
+          "en": "Building ponds and water"
+        },
+        {
+          "nl": "Planten",
+          "en": "Planting"
+        },
+        {
+          "nl": "Plekken voor dieren",
+          "en": "Places for animals"
+        },
+        {
+          "nl": "Materialen plaatsen",
+          "en": "Laying the materials"
+        },
+        {
+          "nl": "Een natuurlijke afwerking",
+          "en": "A natural finish"
+        },
+        {
+          "nl": "Na de oplevering samen terugkijken",
+          "en": "Looking back together after handover"
+        }
+      ],
+      "tarieven": [
+        {
+          "naam": {
+            "nl": "Een kleine tuin of terras aanleggen",
+            "en": "Building a small garden or terrace"
+          },
+          "prijs": {
+            "nl": "€ 2.500",
+            "en": "€2,500"
+          }
+        }
+      ],
+      "bron": "https://gronn.studio/prijzen"
+    }
+  ],
+  "borderpakketten": {
+    "algemeen": {
+      "omschrijving": {
+        "nl": "Een kant-en-klare border voor jouw plek: kies op zon en grond, kies de maat. Ik plant hem aan, of stuur de planten met het plan naar je op.",
+        "en": "A ready-made border for your spot: choose by sun and soil, choose the size. I plant it, or send the plants with the plan to you."
+      },
+      "prijs_opgestuurd": {
+        "nl": "Opgestuurd €30per m²Zelf planten",
+        "en": "Shipped €30per m²You plant"
+      },
+      "prijs_aangeplant": {
+        "nl": "Aangeplant €75per m²Ik plant hem",
+        "en": "Planted €75per m²I plant it"
+      },
+      "op_maat": {
+        "nl": "Op maatvanaf€30per m²Voor jouw plek",
+        "en": "Customfrom€30per m²For your spot"
+      },
+      "voorwaarden": {
+        "nl": "Opgestuurd: de planten in P9-pot met het plan van boven, thuisbezorgd in Nederland en België. Aangeplant: ik maak de grond los, plant volgens plan en leg er compost over, in Stein en omgeving. Alle prijzen inclusief btw; de foto’s zijn sfeerbeelden.",
+        "en": "Shipped: the plants in 9 cm pots with the planting plan, delivered in the Netherlands and Belgium. Planted: I loosen the soil, plant to the plan and add compost, in and around Stein. All prices include VAT; the photos are mood images."
+      },
+      "bron": "https://gronn.studio/tuinen/borderpakketten"
+    },
+    "pakketten": [
+      {
+        "naam": {
+          "nl": "Vlinderborder",
+          "en": "Butterfly border"
+        },
+        "standplaats": {
+          "nl": "Volle zon · Normale tot droge grond · Bloei juni–oktober",
+          "en": "Full sun · Normal to dry soil · Flowers June–October"
+        },
+        "omschrijving": {
+          "nl": "Zonnehoed, salie en siergras in de stijl van een prairie. Vol leven voor bijen en vlinders, en in de winter blijven de zaaddozen staan.",
+          "en": "Coneflower, sage and fountain grass in a prairie style. Full of bees and butterflies, and the seed heads stand through winter."
+        },
+        "prijs": {
+          "nl": "5 m²: €150 opgestuurd · €375 aangeplant",
+          "en": "5 m²: €150 shipped · €375 planted"
+        },
+        "foto": {
+          "url": "https://gronn.studio/borderpakketten/vlinderborder.jpg",
+          "alt": "Een bloeiende border met roze zonnehoed, duizendknoop en kleine witte asters.",
+          "soort": "sfeerbeeld (site: \"de foto’s zijn sfeerbeelden\")"
+        },
+        "bron": "https://gronn.studio/tuinen/borderpakketten",
+        "plattegrond": {
+          "url": "https://gronn.studio/borderpakketten/plan-vlinderborder.svg",
+          "alt": "Beplantingsplan van boven, Vlinderborder, 5 m²"
+        },
+        "aantal_planten": {
+          "nl": "34 planten per 5 m²",
+          "en": "34 plants per 5 m²"
+        },
+        "planten": [
+          {
+            "nl": "Zonnehoed6×",
+            "en": "Coneflower6×"
+          },
+          {
+            "nl": "Salie7×",
+            "en": "Sage7×"
+          },
+          {
+            "nl": "IJzerhard7×",
+            "en": "Purpletop vervain7×"
+          },
+          {
+            "nl": "Siergras5×",
+            "en": "Fountain grass5×"
+          },
+          {
+            "nl": "Kattenkruid4×",
+            "en": "Catmint4×"
+          },
+          {
+            "nl": "Ooievaarsbek5×",
+            "en": "Cranesbill5×"
+          }
+        ]
+      },
+      {
+        "naam": {
+          "nl": "Schaduwborder",
+          "en": "Shade border"
+        },
+        "standplaats": {
+          "nl": "Halfschaduw tot schaduw · Vochthoudende grond · Jaarrond groen",
+          "en": "Part to full shade · Moist soil · Green all year"
+        },
+        "omschrijving": {
+          "nl": "Varens, hosta en herfstanemoon voor de plek onder een boom of langs de noordgevel. Rustig groen dat licht brengt waar weinig zon komt.",
+          "en": "Ferns, hosta and Japanese anemone for the spot under a tree or along a north wall. Calm green that brings light where little sun reaches."
+        },
+        "prijs": {
+          "nl": "5 m²: €150 opgestuurd · €375 aangeplant",
+          "en": "5 m²: €150 shipped · €375 planted"
+        },
+        "foto": {
+          "url": "https://gronn.studio/borderpakketten/schaduwborder.jpg",
+          "alt": "Groot bont blad en varens in de schaduw langs een rand.",
+          "soort": "sfeerbeeld (site: \"de foto’s zijn sfeerbeelden\")"
+        },
+        "bron": "https://gronn.studio/tuinen/borderpakketten",
+        "plattegrond": {
+          "url": "https://gronn.studio/borderpakketten/plan-schaduwborder.svg",
+          "alt": "Beplantingsplan van boven, Schaduwborder, 5 m²"
+        },
+        "aantal_planten": {
+          "nl": "35 planten per 5 m²",
+          "en": "35 plants per 5 m²"
+        },
+        "planten": [
+          {
+            "nl": "Mannetjesvaren7×",
+            "en": "Male fern7×"
+          },
+          {
+            "nl": "Hosta9×",
+            "en": "Hosta9×"
+          },
+          {
+            "nl": "Herfstanemoon5×",
+            "en": "Japanese anemone5×"
+          },
+          {
+            "nl": "Bosgras8×",
+            "en": "Greater woodrush8×"
+          },
+          {
+            "nl": "Ooievaarsbek5×",
+            "en": "Cranesbill5×"
+          },
+          {
+            "nl": "Krentenboom1×",
+            "en": "Juneberry1×"
+          }
+        ]
+      },
+      {
+        "naam": {
+          "nl": "Vijverrand",
+          "en": "Pond edge"
+        },
+        "standplaats": {
+          "nl": "Zon tot halfschaduw · Natte grond en ondiep water · Bij elke vijver",
+          "en": "Sun to part shade · Wet soil and shallow water · For any pond"
+        },
+        "omschrijving": {
+          "nl": "De oever van droge rand tot ondiep water. Gele lis, kattenstaart en zegge maken de overgang zacht en geven kikkers en libellen een plek.",
+          "en": "The bank from dry edge to shallow water. Yellow iris, loosestrife and sedge soften the edge and give frogs and dragonflies a home."
+        },
+        "prijs": {
+          "nl": "5 m²: €150 opgestuurd · €375 aangeplant",
+          "en": "5 m²: €150 shipped · €375 planted"
+        },
+        "foto": {
+          "url": "https://gronn.studio/borderpakketten/vijverrand.jpg",
+          "alt": "Een pol oeverplant in ondiep water, tussen kleine waterplanten.",
+          "soort": "sfeerbeeld (site: \"de foto’s zijn sfeerbeelden\")"
+        },
+        "bron": "https://gronn.studio/tuinen/borderpakketten",
+        "plattegrond": {
+          "url": "https://gronn.studio/borderpakketten/plan-vijverrand.svg",
+          "alt": "Beplantingsplan van boven, Vijverrand, 5 m²"
+        },
+        "aantal_planten": {
+          "nl": "36 planten per 5 m²",
+          "en": "36 plants per 5 m²"
+        },
+        "planten": [
+          {
+            "nl": "Gele lis5×",
+            "en": "Yellow flag iris5×"
+          },
+          {
+            "nl": "Kattenstaart9×",
+            "en": "Purple loosestrife9×"
+          },
+          {
+            "nl": "Gele zegge8×",
+            "en": "Yellow sedge8×"
+          },
+          {
+            "nl": "Moerasvergeet-mij-niet8×",
+            "en": "Water forget-me-not8×"
+          },
+          {
+            "nl": "Ooievaarsbek6×",
+            "en": "Cranesbill6×"
+          }
+        ]
+      },
+      {
+        "naam": {
+          "nl": "Droge border",
+          "en": "Dry border"
+        },
+        "standplaats": {
+          "nl": "Volle zon · Droge grond of grind · Weinig water nodig",
+          "en": "Full sun · Dry soil or gravel · Little water needed"
+        },
+        "omschrijving": {
+          "nl": "Lavendel, kruisdistel en vedergras tussen grind en keien. Gemaakt voor hete zomers en voor wie niet elke avond wil sproeien.",
+          "en": "Lavender, sea holly and feather grass between gravel and boulders. Made for hot summers and for anyone who doesn’t want to water every evening."
+        },
+        "prijs": {
+          "nl": "5 m²: €150 opgestuurd · €375 aangeplant",
+          "en": "5 m²: €150 shipped · €375 planted"
+        },
+        "foto": {
+          "url": "https://gronn.studio/borderpakketten/droge-border.jpg",
+          "alt": "Lavendel, zonnehoed en kruiden tussen grind en stenen in de zon.",
+          "soort": "sfeerbeeld (site: \"de foto’s zijn sfeerbeelden\")"
+        },
+        "bron": "https://gronn.studio/tuinen/borderpakketten",
+        "plattegrond": {
+          "url": "https://gronn.studio/borderpakketten/plan-droge-border.svg",
+          "alt": "Beplantingsplan van boven, Droge border, 5 m²"
+        },
+        "aantal_planten": {
+          "nl": "31 planten per 5 m²",
+          "en": "31 plants per 5 m²"
+        },
+        "planten": [
+          {
+            "nl": "Lavendel7×",
+            "en": "Lavender7×"
+          },
+          {
+            "nl": "Kruisdistel4×",
+            "en": "Sea holly4×"
+          },
+          {
+            "nl": "Vedergras10×",
+            "en": "Feather grass10×"
+          },
+          {
+            "nl": "Hemelsleutel4×",
+            "en": "Ice plant4×"
+          },
+          {
+            "nl": "Tijm6×",
+            "en": "Thyme6×"
+          }
+        ]
+      },
+      {
+        "naam": {
+          "nl": "Inheemse border",
+          "en": "Native border"
+        },
+        "standplaats": {
+          "nl": "Volle zon · Schrale tot normale grond · Bloei mei–september",
+          "en": "Full sun · Poor to normal soil · Flowers May–September"
+        },
+        "omschrijving": {
+          "nl": "Margriet, knoopkruid en beemdkroon: wilde planten die hier van nature horen. Insecten kennen ze al, en ze vragen bijna geen zorg.",
+          "en": "Ox-eye daisy, knapweed and scabious: wild plants that belong here. Insects already know them, and they need almost no care."
+        },
+        "prijs": {
+          "nl": "5 m²: €150 opgestuurd · €375 aangeplant",
+          "en": "5 m²: €150 shipped · €375 planted"
+        },
+        "foto": {
+          "url": "https://gronn.studio/borderpakketten/inheemse.jpg",
+          "alt": "Een wilde bloemenweide met blauwe korenbloemen.",
+          "soort": "sfeerbeeld (site: \"de foto’s zijn sfeerbeelden\")"
+        },
+        "bron": "https://gronn.studio/tuinen/borderpakketten",
+        "plattegrond": {
+          "url": "https://gronn.studio/borderpakketten/plan-inheemse.svg",
+          "alt": "Beplantingsplan van boven, Inheemse border, 5 m²"
+        },
+        "aantal_planten": {
+          "nl": "32 planten per 5 m²",
+          "en": "32 plants per 5 m²"
+        },
+        "planten": [
+          {
+            "nl": "Margriet4×",
+            "en": "Ox-eye daisy4×"
+          },
+          {
+            "nl": "Knoopkruid5×",
+            "en": "Brown knapweed5×"
+          },
+          {
+            "nl": "Beemdkroon8×",
+            "en": "Field scabious8×"
+          },
+          {
+            "nl": "Wilde marjolein3×",
+            "en": "Wild marjoram3×"
+          },
+          {
+            "nl": "Muskuskaasjeskruid6×",
+            "en": "Musk mallow6×"
+          },
+          {
+            "nl": "Ruwe smele6×",
+            "en": "Tufted hair grass6×"
+          }
+        ]
+      },
+      {
+        "naam": {
+          "nl": "Plukborder",
+          "en": "Cutting border"
+        },
+        "standplaats": {
+          "nl": "Volle zon · Normale grond · Bloei juni–oktober",
+          "en": "Full sun · Normal soil · Flowers June–October"
+        },
+        "omschrijving": {
+          "nl": "Rudbeckia, vlambloem en kandelaarsbloem in rijen die je kunt plukken. Een bos bloemen uit eigen tuin, de hele zomer lang.",
+          "en": "Black-eyed Susan, phlox and Culver’s root in rows you can pick. A bunch of flowers from your own garden, all summer long."
+        },
+        "prijs": {
+          "nl": "5 m²: €150 opgestuurd · €375 aangeplant",
+          "en": "5 m²: €150 shipped · €375 planted"
+        },
+        "foto": {
+          "url": "https://gronn.studio/borderpakketten/plukborder.jpg",
+          "alt": "Een border met gele rudbeckia en paarse bloemen langs een wit hek.",
+          "soort": "sfeerbeeld (site: \"de foto’s zijn sfeerbeelden\")"
+        },
+        "bron": "https://gronn.studio/tuinen/borderpakketten",
+        "plattegrond": {
+          "url": "https://gronn.studio/borderpakketten/plan-plukborder.svg",
+          "alt": "Beplantingsplan van boven, Plukborder, 5 m²"
+        },
+        "aantal_planten": {
+          "nl": "36 planten per 5 m²",
+          "en": "36 plants per 5 m²"
+        },
+        "planten": [
+          {
+            "nl": "Kandelaarsbloem8×",
+            "en": "Culver’s root8×"
+          },
+          {
+            "nl": "Vlambloem8×",
+            "en": "Garden phlox8×"
+          },
+          {
+            "nl": "Rudbeckia5×",
+            "en": "Black-eyed Susan5×"
+          },
+          {
+            "nl": "Duizendblad4×",
+            "en": "Yarrow4×"
+          },
+          {
+            "nl": "Margriet6×",
+            "en": "Ox-eye daisy6×"
+          },
+          {
+            "nl": "Vrouwenmantel5×",
+            "en": "Lady’s mantle5×"
+          }
+        ]
+      },
+      {
+        "naam": {
+          "nl": "Witte border",
+          "en": "White border"
+        },
+        "standplaats": {
+          "nl": "Halfschaduw · Vochthoudende grond · Licht in de avond",
+          "en": "Part shade · Moist soil · Glows at dusk"
+        },
+        "omschrijving": {
+          "nl": "Hortensia ‘Annabelle’, herfstanemoon en wit vingerhoedskruid tussen fris groen. Overdag rustig, en ’s avonds licht het op.",
+          "en": "Hydrangea ‘Annabelle’, Japanese anemone and white foxglove among fresh green. Calm by day, glowing at dusk."
+        },
+        "prijs": {
+          "nl": "5 m²: €150 opgestuurd · €375 aangeplant",
+          "en": "5 m²: €150 shipped · €375 planted"
+        },
+        "foto": {
+          "url": "https://gronn.studio/borderpakketten/witte-border.jpg",
+          "alt": "Een groene border met witte bloeiaren.",
+          "soort": "sfeerbeeld (site: \"de foto’s zijn sfeerbeelden\")"
+        },
+        "bron": "https://gronn.studio/tuinen/borderpakketten",
+        "plattegrond": {
+          "url": "https://gronn.studio/borderpakketten/plan-witte-border.svg",
+          "alt": "Beplantingsplan van boven, Witte border, 5 m²"
+        },
+        "aantal_planten": {
+          "nl": "31 planten per 5 m²",
+          "en": "31 plants per 5 m²"
+        },
+        "planten": [
+          {
+            "nl": "Herfstanemoon8×",
+            "en": "Japanese anemone8×"
+          },
+          {
+            "nl": "Vingerhoedskruid6×",
+            "en": "White foxglove6×"
+          },
+          {
+            "nl": "Zeeuws knoopje5×",
+            "en": "Masterwort5×"
+          },
+          {
+            "nl": "Ooievaarsbek5×",
+            "en": "Cranesbill5×"
+          },
+          {
+            "nl": "Japans berggras5×",
+            "en": "Japanese forest grass5×"
+          },
+          {
+            "nl": "Hortensia ‘Annabelle’2×",
+            "en": "Hydrangea ‘Annabelle’2×"
+          }
+        ]
+      },
+      {
+        "naam": {
+          "nl": "Eetbare border",
+          "en": "Edible border"
+        },
+        "standplaats": {
+          "nl": "Volle zon · Normale grond · Oogst juni–september",
+          "en": "Full sun · Normal soil · Harvest June–September"
+        },
+        "omschrijving": {
+          "nl": "Rode bes, rabarber en keukenkruiden in een border die er ook mooi uitziet. Plukken voor de keuken, vlak bij de deur.",
+          "en": "Redcurrant, rhubarb and kitchen herbs in a border that also looks good. Pick for the kitchen, right by the door."
+        },
+        "prijs": {
+          "nl": "5 m²: €150 opgestuurd · €375 aangeplant",
+          "en": "5 m²: €150 shipped · €375 planted"
+        },
+        "foto": {
+          "url": "https://gronn.studio/borderpakketten/eetbare-border.jpg",
+          "alt": "Verse keukenkruiden zoals rozemarijn en peterselie op een houten plank.",
+          "soort": "sfeerbeeld (site: \"de foto’s zijn sfeerbeelden\")"
+        },
+        "bron": "https://gronn.studio/tuinen/borderpakketten",
+        "plattegrond": {
+          "url": "https://gronn.studio/borderpakketten/plan-eetbare-border.svg",
+          "alt": "Beplantingsplan van boven, Eetbare border, 5 m²"
+        },
+        "aantal_planten": {
+          "nl": "25 planten per 5 m²",
+          "en": "25 plants per 5 m²"
+        },
+        "planten": [
+          {
+            "nl": "Echte salie5×",
+            "en": "Common sage5×"
+          },
+          {
+            "nl": "Wilde marjolein8×",
+            "en": "Wild marjoram8×"
+          },
+          {
+            "nl": "Bieslook5×",
+            "en": "Chives5×"
+          },
+          {
+            "nl": "Bosaardbei4×",
+            "en": "Wild strawberry4×"
+          },
+          {
+            "nl": "Rode bes2×",
+            "en": "Redcurrant2×"
+          },
+          {
+            "nl": "Rabarber1×",
+            "en": "Rhubarb1×"
+          }
+        ]
+      }
+    ],
+    "compost_en_schors": [
+      {
+        "naam": {
+          "nl": "Compost + dennenschors",
+          "en": "Compost + pine bark"
+        },
+        "omschrijving": {
+          "nl": "Een laag compost met daarover dennenschors. Licht van kleur en zacht, een natuurlijke afdeklaag die na een paar jaar in de bodem opgaat.",
+          "en": "A layer of compost with pine bark on top. Light in colour and soft, a natural cover that works into the soil after a few years."
+        },
+        "prijs": {
+          "nl": "Prijs op aanvraag",
+          "en": "Price on request"
+        },
+        "bron": "https://gronn.studio/tuinen/borderpakketten"
+      },
+      {
+        "naam": {
+          "nl": "Compost + Franse schors",
+          "en": "Compost + French bark"
+        },
+        "omschrijving": {
+          "nl": "Een laag compost met daarover Franse schors. Grover en roodbruin, blijft langer liggen en ziet er strak uit.",
+          "en": "A layer of compost with French maritime pine bark on top. Coarser and red-brown, it lasts longer and looks neat."
+        },
+        "prijs": {
+          "nl": "Prijs op aanvraag",
+          "en": "Price on request"
+        },
+        "bron": "https://gronn.studio/tuinen/borderpakketten"
+      }
+    ],
+    "op_maat": {
+      "naam": {
+        "nl": "Border op maat",
+        "en": "A border made to measure"
+      },
+      "omschrijving": {
+        "nl": "Een lange smalle strook, een hoek met wortels van de buurboom, of alleen blauw? Ik kom kijken, meet op en stel een border samen die op die plek past. Je krijgt het plan op papier, en ik plant hem aan of stuur hem op.",
+        "en": "A long narrow strip, a corner full of the neighbour’s tree roots, or only blue? I come and look, measure up and put together a border that suits that spot. You get the plan on paper, and I plant it or ship it."
+      },
+      "prijs": {
+        "nl": "Op maatvanaf€30per m²Voor jouw plek",
+        "en": "Customfrom€30per m²For your spot"
+      },
+      "bron": "https://gronn.studio/tuinen/borderpakketten"
+    }
+  },
+  "cadeaubon": {
+    "naam": {
+      "nl": "Cadeaubon",
+      "en": "Gift card"
+    },
+    "omschrijving": {
+      "nl": "Geef een vijverbeurt, een voorjaarsbeurt of een nieuwe border cadeau. Kies het bedrag, zet erop voor wie en van wie, en draai de kaart om te zien wat je geeft.",
+      "en": "Give a pond service, a spring tidy-up or a new border. Choose the amount, add who it’s for and from, and turn the card to see what you give."
+    },
+    "bedragen": [
+      "€50",
+      "€100",
+      "€150",
+      "€250",
+      "Ander bedrag"
+    ],
+    "vanaf": {
+      "nl": "Vanaf €50 of een eigen bedrag. Digitaal met eigen bonnummer, of als kaart in een luxe doosje per post.",
+      "en": "From €50 or an amount of your choice. Digital with its own number, or as a card in a gift box by post."
+    },
+    "uitvoering": [
+      {
+        "nl": "Digitaal · gratis",
+        "en": "Digitaal · gratis"
+      },
+      {
+        "nl": "Kaart in luxe doosje · +€10",
+        "en": "Kaart in luxe doosje · +€10"
+      }
+    ],
+    "geldigheid_en_gebruik": {
+      "nl": "Te besteden aan elk werk van GRØNN Studio in Stein en omgeving: vijveronderhoud, een voorjaars- of najaarsbeurt, een borderpakket of een ontwerp. 2 jaar geldig, niet in te wisselen voor geld. Is het werk duurder, dan betaal je het verschil bij.",
+      "en": "Te besteden aan elk werk van GRØNN Studio in Stein en omgeving: vijveronderhoud, een voorjaars- of najaarsbeurt, een borderpakket of een ontwerp. 2 jaar geldig, niet in te wisselen voor geld. Is het werk duurder, dan betaal je het verschil bij."
+    },
+    "kaarttekst": {
+      "nl": "Voor … · van …Voor je vijver, je tuin of een border. Veel plezier ermee!Inwisselen: app een foto van je vijver of tuin naar 06 18 11 80 14 en noem je bonnummer. Voor elk werk van GRØNN Studio.GR-····-····2 jaar geldig",
+      "en": "Voor … · van …Voor je vijver, je tuin of een border. Veel plezier ermee!Inwisselen: app een foto van je vijver of tuin naar 06 18 11 80 14 en noem je bonnummer. Voor elk werk van GRØNN Studio.GR-····-····2 jaar geldig"
+    },
+    "bron": "https://gronn.studio/tuinen/cadeaubon"
+  }
+}

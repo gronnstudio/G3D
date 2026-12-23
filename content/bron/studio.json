@@ -1,0 +1,993 @@
+{
+  "opgehaald": "2026-12-23",
+  "slogan": "Designing Living Ecosystems",
+  "belofte": {
+    "nl": "Een tuin die met je meegroeit.",
+    "en": "A garden that grows with you."
+  },
+  "beschikbaarheid": {
+    "nl": "Open voor nieuwe projecten · Nu plannen: voorjaar 2027",
+    "en": "Open for new projects · Now booking: spring 2027"
+  },
+  "kernzin": {
+    "nl": "Ik ontwerp, maak en onderhoud vijvers en natuurlijke tuinen voor huiseigenaren in Stein en omgeving, met een vaste prijs vooraf.",
+    "en": "I design, build and maintain ponds and natural gardens for homeowners in Stein and around, with a fixed price up front."
+  },
+  "over_nick": {
+    "bron": "https://gronn.studio/over",
+    "rol": {
+      "nl": "Hovenier en ecologisch ontwerper, in Stein en omgeving",
+      "en": "Gardener and ecological designer, in and around Stein"
+    },
+    "teksten": [
+      {
+        "nl": "Ik ben Nick Peters. Vader van twee kinderen, hovenier, ecologisch ontwerper en de persoon achter GRØNN Studio.",
+        "en": "I’m Nick Peters. Father of two children, gardener, ecological designer and the person behind GRØNN Studio."
+      },
+      {
+        "nl": "Ik denk in beelden, patronen en verbanden. Als ik naar een tuin kijk, zie ik hoe licht, water, materialen en beplanting elkaar beïnvloeden. Maar ik ben ook benieuwd naar wie er leeft. Waar drink je ’s ochtends je koffie? Waar spelen de kinderen? En waar kom je na een drukke dag tot rust? Juist die dagelijkse dingen geven richting aan wat ik maak.",
+        "en": "I think in images, patterns and connections. When I look at a garden, I see how light, water, materials and planting influence one another. But I’m also curious about who lives there. Where do you drink your coffee in the morning? Where do the children play? And where do you come to rest after a busy day? It’s exactly those everyday things that give direction to what I make."
+      },
+      {
+        "nl": "Mijn liefde voor bouwen en zorgen kreeg ik van huis uit mee. Ik groeide op in een warm, praktisch gezin, waar aandacht en respect vanzelfsprekend waren. Mijn moeder liet me zien hoeveel het betekent om aanwezig te zijn. Met mijn vader verbouwde ik huizen. Daar leerde ik werken met mijn handen, oplossingen zoeken en doorzetten wanneer iets anders loopt dan bedacht.",
+        "en": "I got my love of building and caring from home. I grew up in a warm, practical family, where attention and respect were a given. My mother showed me how much it means to be present. With my father I renovated houses. That’s where I learned to work with my hands, to look for solutions and to keep going when something turns out differently than planned."
+      },
+      {
+        "nl": "Mijn eigen weg verliep minder vanzelfsprekend. Binnen school en vaste systemen voelde ik me vaak niet op mijn plek. Later gaf de diagnose autisme woorden aan dingen die ik al langer ervoer. Buiten vond ik rust: in tuinieren, dieren, observeren en bezig zijn. De natuur is altijd een plek geweest waar ik me thuis voel.",
+        "en": "My own path was less straightforward. At school and within fixed systems I often felt out of place. Later, a diagnosis of autism put words to things I had experienced for a long time. Outside I found calm: in gardening, animals, observing and keeping busy. Nature has always been a place where I feel at home."
+      },
+      {
+        "nl": "Het vaderschap maakte voor mij nog duidelijker wat belangrijk is: aandacht geven, verantwoordelijkheid nemen en een omgeving creëren waarin iemand zich veilig voelt. Dat neem ik mee in mijn werk. Ik luister, kijk zorgvuldig en wil begrijpen wat een plek voor iemand moet betekenen.",
+        "en": "Becoming a father made it even clearer to me what matters: giving attention, taking responsibility and creating an environment in which someone feels safe. I bring that into my work. I listen, look carefully and want to understand what a place needs to mean for someone."
+      },
+      {
+        "nl": "In GRØNN Studio komen mijn manier van kijken en mijn plezier in maken samen. Ik wil tuinen ontwerpen en aanleggen waarin mensen zich thuis voelen en waarin ook ruimte is voor ander leven. Dat begint bij de bodem, bij hoe water zijn weg vindt en bij planten die passen bij de plek. Ik kijk daarbij ook vooruit: hoe groeit een tuin verder, hoe verandert hij met de seizoenen en welk onderhoud past bij de eigenaar?",
+        "en": "In GRØNN Studio, my way of looking and my joy in making come together. I want to design and build gardens in which people feel at home and in which there is also room for other life. That starts with the soil, with how water finds its way and with plants that suit the place. I also look ahead: how will a garden keep growing, how does it change with the seasons and what upkeep suits its owner?"
+      },
+      {
+        "nl": "Thuis en in mijn werk zijn er altijd planten, ideeën en projecten. Vaak ook modder. Ik blijf nieuwsgierig naar hoe dingen groeien en hoe ik ze beter kan maken.",
+        "en": "At home and in my work there are always plants, ideas and projects. Often mud, too. I stay curious about how things grow and how I can make them better."
+      },
+      {
+        "nl": "Met die aandacht werk ik ook aan jouw tuin.",
+        "en": "That same attention is what I bring to your garden."
+      }
+    ],
+    "fotos": [
+      {
+        "url": "https://gronn.studio/landschap/zitmuur.jpg",
+        "alt": "Een stapelmuur van natuursteen met een houten zitbank erop, varens in de voegen en een pad van oude klinkers.",
+        "onderschrift": null
+      },
+      {
+        "url": "https://gronn.studio/nick/portret-espresso.jpg",
+        "alt": "Nick Peters met een espressokopje op een terras in een Maastrichtse straat, kijkend in de camera.",
+        "onderschrift": null
+      },
+      {
+        "url": "https://gronn.studio/projecten/vijverrenovatie/F01.jpg",
+        "alt": "Overzicht van de tuin tijdens de afronding: een klinkerpad, een treurwilg, ronde stapstenen in de vijver en borders met keien en jonge beplanting.",
+        "onderschrift": null
+      },
+      {
+        "url": "https://gronn.studio/projecten/vijverrenovatie/F11.jpg",
+        "alt": "Nick zit op de keien bij de beekloop in aanbouw, met vijverfolie, grind en een zwarte slang om hem heen.",
+        "onderschrift": null
+      },
+      {
+        "url": "https://gronn.studio/studio/moestuin/M01.jpg",
+        "alt": "Nick gehurkt in de moestuin, lachend, met een handvol pas gerooide aardappels.",
+        "onderschrift": null
+      },
+      {
+        "url": "https://gronn.studio/projecten/vijverrenovatie/F09-1.jpg",
+        "alt": "Een hand zet een jong vijverplantje in een plantmand met grind, met het plantlabel ernaast.",
+        "onderschrift": null
+      },
+      {
+        "url": "https://gronn.studio/projecten/vijverrenovatie/F10.jpg",
+        "alt": "De waterval stroomt over natuursteen de vijver in, met een rood bloeiende canna ervoor en de leidingen met een kogelkraan erachter.",
+        "onderschrift": null
+      },
+      {
+        "url": "https://gronn.studio/projecten/vijverrenovatie/F08-2.jpg",
+        "alt": "Nick gehurkt tussen de keien aan de vijverrand, lachend, met een zwart onderdeel in de hand en een geopende doos naast zich.",
+        "onderschrift": null
+      }
+    ],
+    "home_tekst": {
+      "nl": "Ik ben Nick Peters, ontwerper en hovenier achter GRØNN Studio. Ik kijk naar het geheel en werk het buiten uit: van water en beplanting tot de aansluiting van materialen.",
+      "en": "I'm Nick Peters, the designer and gardener behind GRØNN Studio. I look at the whole and work it out on site: from water and planting to how the materials meet."
+    }
+  },
+  "aanbod_home": [
+    {
+      "nl": "Ontwerp & adviesEerst helder krijgen wat past bij je tuin, je gebruik en je wensen.",
+      "en": "Design & adviceFirst getting clear on what suits your garden, how you use it and what you want."
+    },
+    {
+      "nl": "Tuinen & renovatieEen bestaande buitenruimte opnieuw inrichten, van plan tot uitvoering.",
+      "en": "Gardens & renovationRedesigning an existing outdoor space, from plan to build."
+    },
+    {
+      "nl": "Vijvers & waterAandacht voor aanleg, renovatie en het samenspel van water, planten en techniek.",
+      "en": "Ponds & waterBuilding, renovation and the interplay of water, plants and technology."
+    },
+    {
+      "nl": "Zelf aan de slagEen duidelijk plan en gerichte hulp als je zelf wilt aanleggen.",
+      "en": "Do it yourselfA clear plan and focused help if you want to build it yourself."
+    }
+  ],
+  "opmerkingen_home": [
+    {
+      "nl": "Ik ontwerp, leg aan en onderhoud zelf. Eén persoon van het eerste gesprek tot de laatste plant.",
+      "en": "I design, build and maintain myself. One person from the first conversation to the last plant."
+    },
+    {
+      "nl": "Een vaste prijs vooraf, waar het kan. Wat niet blind te prijzen is, bekijk ik eerst ter plaatse.",
+      "en": "A fixed price up front, wherever possible. What can’t be priced blind, I look at on site first."
+    },
+    {
+      "nl": "Ik begin bij water, bodem en licht van jouw plek, en kies daarna pas de planten.",
+      "en": "I start with the water, soil and light of your place, and only then choose the plants."
+    },
+    {
+      "nl": "Werkgebied: Stein en omgeving, tot ongeveer 30 km (Maastricht, Heerlen, Kerkrade).",
+      "en": "Area: Stein and surroundings, up to about 30 km (Maastricht, Heerlen, Kerkrade)."
+    }
+  ],
+  "werkwijze": {
+    "titel": {
+      "nl": "Eerst kijken. Dan keuzes maken.",
+      "en": "First look. Then make choices."
+    },
+    "bron": "https://gronn.studio/over",
+    "stappen": [
+      {
+        "kop": {
+          "nl": "Kennismaken",
+          "en": "Get in touch"
+        },
+        "tekst": {
+          "nl": "Stuur een foto via WhatsApp of bel. Binnen een dag hoor je of ik kan helpen.",
+          "en": "Send a photo via WhatsApp or call. Within a day you'll know whether I can help."
+        }
+      },
+      {
+        "kop": {
+          "nl": "Bezoek",
+          "en": "Visit"
+        },
+        "tekst": {
+          "nl": "Ik kom kijken, meet op en test bodem of water. Leidt het tot werk, dan verreken ik het bezoek.",
+          "en": "I come and look, measure up and test soil or water. If it leads to work, the visit is deducted."
+        }
+      },
+      {
+        "kop": {
+          "nl": "Plan en vaste prijs",
+          "en": "Plan and fixed price"
+        },
+        "tekst": {
+          "nl": "Een plan op papier en een prijs die vaststaat, met wat er wel en niet in zit.",
+          "en": "A plan on paper and a price that's fixed, with what is and isn't included."
+        }
+      },
+      {
+        "kop": {
+          "nl": "Aanleg",
+          "en": "Build"
+        },
+        "tekst": {
+          "nl": "Ik doe het werk zelf, van grondwerk tot de laatste plant.",
+          "en": "I do the work myself, from groundwork to the last plant."
+        }
+      },
+      {
+        "kop": {
+          "nl": "Oplevering en nazorg",
+          "en": "Handover and aftercare"
+        },
+        "tekst": {
+          "nl": "We lopen samen alles na. Daarna onderhoud ik het als je wilt, zodat het blijft werken.",
+          "en": "We check everything together. After that I maintain it if you like, so it keeps working."
+        }
+      }
+    ],
+    "uitgebreid_zes_stappen": {
+      "bron": "https://gronn.studio/faq",
+      "nl": "In zes stappen:\n01\nEerst kijken Ik kom langs en kijk hoe je tuin nu leeft: waar het licht valt, waar water blijft staan, wat er al groeit. En ik vraag hoe jij de tuin gebruikt.\n02\nUitzoeken hoe het werkt Ik breng in kaart wat de plek meebrengt: de bodem, het water, de schaduw. Wat kan hier, en wat niet?\n03\nVerbanden leggen Bodem, water, planten, dieren en jij. Ik kijk hoe die elkaar kunnen helpen in plaats van tegenwerken.\n04\nOntwerpen Daar maak ik één helder plan van. Een plan dat je kunt lezen en begrijpen, ook als je geen tuinman bent.\n05\nAanleggen Ik leg de tuin aan, plant in en blijf meekijken terwijl hij zijn eerste seizoenen doormaakt.\n06\nLaten groeien Daarna krijgt de tuin tijd. Hij verandert met de seizoenen, en het onderhoud stemmen we af op wat bij jou past.",
+      "en": "In six steps:\n01\nLooking first I come round and look at how your garden lives now: where the light falls, where water stays, what already grows. And I ask how you use the garden.\n02\nWorking out how it works I map what the place brings with it: the soil, the water, the shade. What can work here, and what can’t?\n03\nMaking connections Soil, water, plants, animals and you. I look at how they can help each other instead of working against each other.\n04\nDesigning I turn that into one clear plan. A plan you can read and understand, even if you are not a gardener.\n05\nBuilding I build the garden, plant it and keep an eye on it as it goes through its first seasons.\n06\nLetting it grow Then the garden gets time. It changes with the seasons, and we match the upkeep to what suits you."
+    }
+  },
+  "werkgebied": {
+    "kort": {
+      "nl": "Werkgebied: Stein en omgeving, tot ongeveer 30 km (Maastricht, Heerlen, Kerkrade).",
+      "en": "Area: Stein and surroundings, up to about 30 km (Maastricht, Heerlen, Kerkrade)."
+    },
+    "plaatsen": {
+      "nl": "Ik werk vanuit Stein, Limburg. Voor seizoenswerk kom ik onder meer in Stein, Elsloo, Urmond, Geulle, Beek, Geleen, Sittard, Born, Schinnen, Nuth, Maastricht, Meerssen, Valkenburg, Heerlen, Brunssum en Kerkrade.\nOntwerp en advies reizen verder. Vertel wat je voor je ziet, dan zeg ik eerlijk of ik de juiste ben. Plan een kennismaking →",
+      "en": "I work from Stein, Limburg. For seasonal work I come to places including Stein, Elsloo, Urmond, Geulle, Beek, Geleen, Sittard, Born, Schinnen, Nuth, Maastricht, Meerssen, Valkenburg, Heerlen, Brunssum and Kerkrade.\nDesign and advice travel further. Tell me what you have in mind, and I will say honestly whether I am the right person for it. Book an introduction →"
+    },
+    "dienstpaginas": {
+      "nl": "Stein en omgeving, tot ongeveer 30 km",
+      "en": "Stein and surroundings, up to about 30 km"
+    }
+  },
+  "contact": {
+    "email": "hello@gronn.studio",
+    "telefoon": "06 181 180 14",
+    "telefoon_internationaal": "+31618118014",
+    "whatsapp": "https://wa.me/31618118014",
+    "instagram": "https://instagram.com/gronn.studio",
+    "linkedin": "https://www.linkedin.com/in/nick-peters-58678a431",
+    "openingstijden": {
+      "nl": "Stein en omgevingDi t/m vr op afspraak · za t/m ma geslotenKVK 42072154",
+      "en": "Stein en omgevingTue to Fri by appointment · Sat to Mon closedKVK 42072154"
+    },
+    "reactietijd": [
+      {
+        "nl": "Ik reageer meestal binnen twee werkdagen.",
+        "en": "I usually reply within two working days."
+      },
+      {
+        "nl": "Stuur een foto via WhatsApp of bel. Binnen een dag hoor je of ik kan helpen.",
+        "en": "Send a photo via WhatsApp or call. Within a day you'll know whether I can help."
+      }
+    ],
+    "formulier": {
+      "bron": "https://gronn.studio/kennismaken",
+      "verzending": {
+        "nl": "Je bericht gaat via FormSubmit naar mijn mailbox. · Privacy",
+        "en": "Your message reaches my inbox via FormSubmit. · Privacy"
+      },
+      "onderwerpen": [
+        {
+          "nl": "Ontwerp — meekijken of een plan",
+          "en": "Design — a second look or a plan"
+        },
+        {
+          "nl": "Aanleg — leg de tuin aan",
+          "en": "Build — build the garden"
+        },
+        {
+          "nl": "Onderhoud — per seizoen",
+          "en": "Care — season by season"
+        },
+        {
+          "nl": "Vijver of watersysteem",
+          "en": "Pond or water system"
+        },
+        {
+          "nl": "Borderpakket",
+          "en": "Border package"
+        },
+        {
+          "nl": "Weet ik nog niet",
+          "en": "Not sure yet"
+        }
+      ],
+      "budgetten": [
+        {
+          "nl": "Tot € 2.500",
+          "en": "Up to €2,500"
+        },
+        {
+          "nl": "€ 2.500–5.000",
+          "en": "€2,500–5,000"
+        },
+        {
+          "nl": "€ 5.000–15.000",
+          "en": "€5,000–15,000"
+        },
+        {
+          "nl": "Meer dan € 15.000",
+          "en": "More than €15,000"
+        }
+      ]
+    }
+  },
+  "bedrijfsgegevens": {
+    "bron": "https://gronn.studio/colofon",
+    "handelsnaam": "GRØNN Studio",
+    "rechtsvorm": "eenmanszaak",
+    "eigenaar": "Nick Peters",
+    "vestigingsplaats": "Stein, Limburg",
+    "land": "Nederland",
+    "postadres": null,
+    "kvk": "42072154",
+    "btw": "NL005473265B04"
+  },
+  "veelgestelde_vragen": [
+    {
+      "nr": "01",
+      "vraag": {
+        "nl": "Wat kost een tuinontwerp?",
+        "en": "How much does a garden design cost?"
+      },
+      "antwoord": {
+        "nl": "Van meekijken tot een heel plan. Soms heb je geen ontwerp nodig, maar iemand die meekijkt. Ik kom langs en zeg eerlijk wat ik zou doen. Elk ontwerp krijgt een eigen offerte: je betaalt voor het denkwerk.\nVoor elk ontwerp maak ik een offerte, na een kennismaking op locatie. Wat een tuinontwerp inhoudt →",
+        "en": "From a second look to a whole plan. Sometimes you don’t need a design, just someone who looks along with you. I come round and tell you honestly what I would do. Every design gets its own quote: you’re paying for the thinking.\nI quote every design, after an introduction on site. What garden design includes →"
+      },
+      "bron": "https://gronn.studio/faq"
+    },
+    {
+      "nr": "02",
+      "vraag": {
+        "nl": "Wat kost advies aan huis?",
+        "en": "How much does advice at home cost?"
+      },
+      "antwoord": {
+        "nl": "Van meekijken tot een heel plan. Soms heb je geen ontwerp nodig, maar iemand die meekijkt. Ik kom langs en zeg eerlijk wat ik zou doen. Elk ontwerp krijgt een eigen offerte: je betaalt voor het denkwerk.\nWat het kost, inclusief btw, staat op de prijspagina: gronn.studio/prijzen. Naar de prijspagina →",
+        "en": "From a second look to a whole plan. Sometimes you don’t need a design, just someone who looks along with you. I come round and tell you honestly what I would do. Every design gets its own quote: you’re paying for the thinking.\nWhat it costs, including VAT, is on the prices page: gronn.studio/prijzen. See the prices page →"
+      },
+      "bron": "https://gronn.studio/faq"
+    },
+    {
+      "nr": "03",
+      "vraag": {
+        "nl": "Kan ik alleen hulp met mijn vijver krijgen?",
+        "en": "Can I get help with just my pond?"
+      },
+      "antwoord": {
+        "nl": "Ja. Elk van deze diensten kun je los vragen:\nWat het kost, inclusief btw, staat op de prijspagina: gronn.studio/prijzen.\nVijverdoorlichting\nGemeten, niet geraden\nVijvers en water\nWater dat zijn weg vindt\nBladnet plaatsen\nVóór de bladval\nNajaarsbeurt vijver\nDe volledige reset voor de winter\nWinterklaar maken\nVeilig door de vorst\nOnderhoudsabonnement\nVier bezoeken, één systeem Lees over mijn eerste vijverproject →",
+        "en": "Yes. You can ask for each of these on its own:\nWhat it costs, including VAT, is on the prices page: gronn.studio/prijzen.\nPond Survey\nMeasured, not guessed\nPonds and water\nWater that finds its way\nLeaf Netting\nBefore the leaves fall\nAutumn Pond Service\nThe full reset before winter\nWinterising\nThrough the frost, safely\nStewardship\nFour visits, one system Read about my first pond project (in Dutch) →"
+      },
+      "bron": "https://gronn.studio/faq"
+    },
+    {
+      "nr": "04",
+      "vraag": {
+        "nl": "Leg je de tuin ook aan?",
+        "en": "Do you also build the garden?"
+      },
+      "antwoord": {
+        "nl": "Ja. Ik leg aan wat we samen bedacht hebben, met dezelfde aandacht als in het ontwerp. Van de grond tot de laatste plant.\nWat je krijgt: een planning die je vooraf kent, de grond klaarmaken, vijvers en water aanleggen, planten, plekken voor dieren, materialen plaatsen, een natuurlijke afwerking en na de oplevering samen terugkijken.\nWat het kost, inclusief btw, staat op de prijspagina: gronn.studio/prijzen. Over tuin aanleggen →",
+        "en": "Yes. I build what we came up with together, with the same attention as in the design. From the soil to the last plant.\nWhat you get: a schedule you know in advance, preparing the ground, building ponds and water, planting, places for animals, laying the materials, a natural finish and looking back together after handover.\nWhat it costs, including VAT, is on the prices page: gronn.studio/prijzen. About building your garden →"
+      },
+      "bron": "https://gronn.studio/faq"
+    },
+    {
+      "nr": "05",
+      "vraag": {
+        "nl": "Ik heb een budget. Kun je daarbinnen werken?",
+        "en": "I have a budget. Can you work within it?"
+      },
+      "antwoord": {
+        "nl": "Ja, noem het gerust. Een budget helpt me juist: ik doe mijn best om binnen dat bedrag zo dicht mogelijk bij je wens te komen.\nDe klant is koning, maar ik moet het werk ook goed kunnen doen. Past iets niet binnen het budget, dan zeg ik dat eerlijk en kijken we samen wat wel kan. Plan een kennismaking →",
+        "en": "Yes, please mention it. A budget helps me: I do my best to get as close to what you want as that amount allows.\nThe customer is king, but I also have to be able to do the work properly. If something does not fit the budget, I will tell you honestly, and we look together at what does. Book an introduction →"
+      },
+      "bron": "https://gronn.studio/faq"
+    },
+    {
+      "nr": "06",
+      "vraag": {
+        "nl": "Werk je ook in mijn plaats?",
+        "en": "Do you also work where I live?"
+      },
+      "antwoord": {
+        "nl": "Ik werk vanuit Stein, Limburg. Voor seizoenswerk kom ik onder meer in Stein, Elsloo, Urmond, Geulle, Beek, Geleen, Sittard, Born, Schinnen, Nuth, Maastricht, Meerssen, Valkenburg, Heerlen, Brunssum en Kerkrade.\nOntwerp en advies reizen verder. Vertel wat je voor je ziet, dan zeg ik eerlijk of ik de juiste ben. Plan een kennismaking →",
+        "en": "I work from Stein, Limburg. For seasonal work I come to places including Stein, Elsloo, Urmond, Geulle, Beek, Geleen, Sittard, Born, Schinnen, Nuth, Maastricht, Meerssen, Valkenburg, Heerlen, Brunssum and Kerkrade.\nDesign and advice travel further. Tell me what you have in mind, and I will say honestly whether I am the right person for it. Book an introduction →"
+      },
+      "bron": "https://gronn.studio/faq"
+    },
+    {
+      "nr": "07",
+      "vraag": {
+        "nl": "Voor welke tuinen werk je?",
+        "en": "What kind of gardens do you work on?"
+      },
+      "antwoord": {
+        "nl": "De grootte van je tuin doet er niet toe.\nIs een project groter dan ik alleen aankan, dan ga ik samenwerken met andere hoveniers of ontwerpers.",
+        "en": "The size of your garden does not matter.\nIf a project is bigger than I can take on alone, I work together with other landscape gardeners or designers."
+      },
+      "bron": "https://gronn.studio/faq"
+    },
+    {
+      "nr": "08",
+      "vraag": {
+        "nl": "Hoe gaat zo’n traject?",
+        "en": "How does a project go?"
+      },
+      "antwoord": {
+        "nl": "In zes stappen:\n01\nEerst kijken Ik kom langs en kijk hoe je tuin nu leeft: waar het licht valt, waar water blijft staan, wat er al groeit. En ik vraag hoe jij de tuin gebruikt.\n02\nUitzoeken hoe het werkt Ik breng in kaart wat de plek meebrengt: de bodem, het water, de schaduw. Wat kan hier, en wat niet?\n03\nVerbanden leggen Bodem, water, planten, dieren en jij. Ik kijk hoe die elkaar kunnen helpen in plaats van tegenwerken.\n04\nOntwerpen Daar maak ik één helder plan van. Een plan dat je kunt lezen en begrijpen, ook als je geen tuinman bent.\n05\nAanleggen Ik leg de tuin aan, plant in en blijf meekijken terwijl hij zijn eerste seizoenen doormaakt.\n06\nLaten groeien Daarna krijgt de tuin tijd. Hij verandert met de seizoenen, en het onderhoud stemmen we af op wat bij jou past.",
+        "en": "In six steps:\n01\nLooking first I come round and look at how your garden lives now: where the light falls, where water stays, what already grows. And I ask how you use the garden.\n02\nWorking out how it works I map what the place brings with it: the soil, the water, the shade. What can work here, and what can’t?\n03\nMaking connections Soil, water, plants, animals and you. I look at how they can help each other instead of working against each other.\n04\nDesigning I turn that into one clear plan. A plan you can read and understand, even if you are not a gardener.\n05\nBuilding I build the garden, plant it and keep an eye on it as it goes through its first seasons.\n06\nLetting it grow Then the garden gets time. It changes with the seasons, and we match the upkeep to what suits you."
+      },
+      "bron": "https://gronn.studio/faq"
+    },
+    {
+      "nr": "09",
+      "vraag": {
+        "nl": "Hoe lang duurt een ontwerp of aanleg?",
+        "en": "How long does a design or a build take?"
+      },
+      "antwoord": {
+        "nl": "Dat hangt af van wat ik aantref.\nDaarom begint het met de eerste stap: eerst kijken.",
+        "en": "That depends on what I find.\nThat is why it starts with the first step: looking first."
+      },
+      "bron": "https://gronn.studio/faq"
+    },
+    {
+      "nr": "10",
+      "vraag": {
+        "nl": "Wie werkt er aan mijn tuin?",
+        "en": "Who works on my garden?"
+      },
+      "antwoord": {
+        "nl": "Ik ben Nick Peters. Vader van twee kinderen, hovenier, ecologisch ontwerper en de persoon achter GRØNN Studio.\nDirect contact, heldere afspraken en zichtbaar vakwerk. Je weet wie er aan jouw tuin werkt. Over mij →",
+        "en": "I’m Nick Peters. Father of two children, gardener, ecological designer and the person behind GRØNN Studio.\nDirect contact, clear agreements and visible craft. You know who is working on your garden. About me →"
+      },
+      "bron": "https://gronn.studio/faq"
+    },
+    {
+      "nr": "11",
+      "vraag": {
+        "nl": "Wanneer kan ik het best beginnen?",
+        "en": "When is the best time to start?"
+      },
+      "antwoord": {
+        "nl": "Hoe lang je moet wachten, hangt af van mijn agenda.\nHet beste moment is de herfst, of net daarvoor. Dan plant je aan in de rustperiode, de winter, en krijgen de planten in het voorjaar een extra boost als ze uitlopen.",
+        "en": "How long you wait depends on my calendar.\nThe best time is autumn, or just before it. Then you plant in the dormant period, the winter, and in spring the plants get an extra boost as they come into leaf."
+      },
+      "bron": "https://gronn.studio/faq"
+    },
+    {
+      "nr": "12",
+      "vraag": {
+        "nl": "Hoe begin ik?",
+        "en": "How do I start?"
+      },
+      "antwoord": {
+        "nl": "Stuur me een bericht via het contactformulier, over je tuin of vijver.\nEen paar zinnen is genoeg. Ik lees mee, stel een vraag als dat nodig is, en we spreken af om samen te kijken.\nEen kennismaking is vrijblijvend; je hoort meestal binnen twee werkdagen iets.\nLiever direct? Bel of app 06 181 180 14, of mail hello@gronn.studio. Plan een kennismaking →",
+        "en": "Send me a message through the contact form, about your garden or pond.\nA few sentences is enough. I read along, ask a question if I need to, and we arrange to look together.\nAn introduction is free of obligation; you usually hear back within two working days.\nRather direct? Call or WhatsApp 06 181 180 14, or e-mail hello@gronn.studio. Book an introduction →"
+      },
+      "bron": "https://gronn.studio/faq"
+    }
+  ],
+  "vragen_op_dienstpaginas": [
+    {
+      "vraag": {
+        "nl": "Wat kost een vijver laten aanleggen?",
+        "en": "What does having a pond built cost?"
+      },
+      "antwoord": {
+        "nl": "De prijs hangt af van de grootte, de diepte en of er een filter en een waterval bij komen. Na een foto of een bezoek krijg je een vaste prijs, voordat er iets gebeurt. De vanaf-prijs staat op de prijspagina.",
+        "en": "The price depends on size, depth and whether a filter and a waterfall are added. After a photo or a visit you get a fixed price, before anything happens. The starting price is on the prices page."
+      },
+      "bron": "https://gronn.studio/vijvers/aanleggen"
+    },
+    {
+      "vraag": {
+        "nl": "Heeft een vijver een filter nodig?",
+        "en": "Does a pond need a filter?"
+      },
+      "antwoord": {
+        "nl": "Met vissen wel: vissen geven voeding aan algen. Een natuurvijver zonder vissen en met genoeg planten kan zonder filter helder blijven, als hij groot genoeg is.",
+        "en": "With fish, yes: fish feed the algae. A wildlife pond without fish and with enough plants can stay clear without a filter, if it is big enough."
+      },
+      "bron": "https://gronn.studio/vijvers/aanleggen"
+    },
+    {
+      "vraag": {
+        "nl": "Leg je ook zwemvijvers aan?",
+        "en": "Do you build swimming ponds too?"
+      },
+      "antwoord": {
+        "nl": "Ja, een zwemvijver of natuurzwembad kan, eventueel samen met een collega die daarin gespecialiseerd is. Je houdt één aanspreekpunt: mij. Stuur een foto van je tuin, dan bekijken we wat er past.",
+        "en": "Yes, a swimming pond or natural pool is possible, if needed together with a colleague who specialises in it. You keep one point of contact: me. Send a photo of your garden and we will look at what fits."
+      },
+      "bron": "https://gronn.studio/vijvers/aanleggen"
+    },
+    {
+      "vraag": {
+        "nl": "Waar laat je de grond?",
+        "en": "Where does the soil go?"
+      },
+      "antwoord": {
+        "nl": "Een vijver van een paar kuub geeft een paar kuub grond. We spreken vooraf af waar die heen gaat, bijvoorbeeld in een verhoogde border, of dat ik hem afvoer.",
+        "en": "A pond of a few cubic metres gives a few cubic metres of soil. We agree beforehand where it goes, for example into a raised border, or whether I take it away."
+      },
+      "bron": "https://gronn.studio/vijvers/aanleggen"
+    },
+    {
+      "vraag": {
+        "nl": "Mijn vijver is groen. Wat nu?",
+        "en": "My pond is green. What now?"
+      },
+      "antwoord": {
+        "nl": "Niet meteen een algenmiddel kopen. Alg is het symptoom van te veel voeding. Met een doorlichting meet ik wat er in het water zit en waar het vandaan komt, en krijg je drie scenario's: zelf doen, gedeeltelijk of volledig.",
+        "en": "Don’t reach for an algae product straight away. Algae are the symptom of too many nutrients. With a survey I measure what is in the water and where it comes from, and you get three scenarios: do it yourself, partly, or fully."
+      },
+      "bron": "https://gronn.studio/vijvers/renoveren-en-onderhoud"
+    },
+    {
+      "vraag": {
+        "nl": "Hoe vaak moet een vijver schoongemaakt worden?",
+        "en": "How often does a pond need cleaning?"
+      },
+      "antwoord": {
+        "nl": "Eén keer per jaar, in het najaar, is voor de meeste vijvers genoeg. Ik haal bewust 60 tot 70 procent van het slib weg: wie alles wegzuigt, gooit de biologie weg en heeft volgend jaar meer algen.",
+        "en": "Once a year, in autumn, is enough for most ponds. I deliberately remove 60 to 70 percent of the silt: take it all and you throw away the biology and get more algae next year."
+      },
+      "bron": "https://gronn.studio/vijvers/renoveren-en-onderhoud"
+    },
+    {
+      "vraag": {
+        "nl": "Kan ik alleen hulp met mijn vijver krijgen?",
+        "en": "Can I get help with just my pond?"
+      },
+      "antwoord": {
+        "nl": "Ja. Elke vijverdienst kun je los vragen, ook als ik de vijver niet zelf heb aangelegd.",
+        "en": "Yes. You can ask for each pond service on its own, also if I didn’t build the pond."
+      },
+      "bron": "https://gronn.studio/vijvers/renoveren-en-onderhoud"
+    },
+    {
+      "vraag": {
+        "nl": "Kan er een waterval bij mijn bestaande vijver?",
+        "en": "Can a waterfall be added to my existing pond?"
+      },
+      "antwoord": {
+        "nl": "Meestal wel. Ik kijk of de vijver het terugstromende water kan opvangen, waar het filter kan staan en waar de stroom vandaan komt. Stuur een foto, dan zeg ik wat er kan.",
+        "en": "Usually, yes. I check whether the pond can take the water that flows back, where the filter can go and where the power comes from. Send a photo and I will tell you what is possible."
+      },
+      "bron": "https://gronn.studio/vijvers/waterval-en-beekloop"
+    },
+    {
+      "vraag": {
+        "nl": "Hoeveel stroom kost een pomp?",
+        "en": "How much power does a pump use?"
+      },
+      "antwoord": {
+        "nl": "Dat hangt af van de pomp en hoe hoog het water moet. Ik kies liever een pomp die iets meer kan en rustig draait, dan een die op zijn tenen loopt: hij gaat dag en nacht mee.",
+        "en": "That depends on the pump and how high the water has to go. I would rather choose a pump that can do a bit more and runs calmly than one that runs flat out: it works day and night."
+      },
+      "bron": "https://gronn.studio/vijvers/waterval-en-beekloop"
+    }
+  ],
+  "dienstpaginas": [
+    {
+      "url": "https://gronn.studio/vijvers/aanleggen",
+      "titel": {
+        "nl": "Een vijver laten aanleggen.",
+        "en": "Having a pond built."
+      },
+      "intro": {
+        "nl": "Ik leg nieuwe vijvers aan voor huiseigenaren in Stein en omgeving: van natuurvijver tot vijver met vissen, met een vaste prijs vooraf.",
+        "en": "I build new ponds for homeowners in Stein and the surrounding area: from wildlife pond to fish pond, with a fixed price up front."
+      },
+      "tekst": [
+        {
+          "nl": "Een vijver is het mooiste wat je in een tuin kunt maken. Binnen een paar weken komt er leven op af: libellen, kikkers, vogels die komen drinken. Of het een heldere vijver wordt of een groene bak, beslis je vóór de schop de grond in gaat.",
+          "en": "A pond is the best thing you can make in a garden. Within weeks, life arrives: dragonflies, frogs, birds coming to drink. Whether it becomes a clear pond or a green tub is decided before the spade goes in."
+        },
+        {
+          "nl": "Daarom begin ik bij de plek: hoeveel zon, waar de bomen staan, waar het regenwater heen loopt en waar je de vijver vanuit huis ziet. Daarna pas de diepte, de folie, het filter en de rand. Je krijgt één plan en één prijs, en je spreekt de hele klus met mij.",
+          "en": "That is why I start with the place: how much sun, where the trees are, where the rainwater runs and where you see the pond from the house. Only then the depth, the liner, the filter and the edge. You get one plan and one price, and you deal with me for the whole job."
+        }
+      ],
+      "punten": [
+        {
+          "nl": "De plek kiezen: zon, bomen, afwatering",
+          "en": "Choosing the spot: sun, trees, drainage"
+        },
+        {
+          "nl": "Diepte op maat: met vissen minstens 80 cm tot een meter",
+          "en": "Depth to suit: at least 80 cm to a metre with fish"
+        },
+        {
+          "nl": "EPDM-folie met beschermvlies eronder",
+          "en": "EPDM liner with protective fleece underneath"
+        },
+        {
+          "nl": "Filter en pomp waar nodig, op een buitenstopcontact met aardlekschakelaar",
+          "en": "Filter and pump where needed, on an outdoor socket with RCD"
+        },
+        {
+          "nl": "Een flauwe rand met keien, grind en oeverplanten",
+          "en": "A gentle edge with boulders, gravel and marginal plants"
+        },
+        {
+          "nl": "KLIC-melding vooraf, bij elke klus",
+          "en": "A KLIC cable check beforehand, on every job"
+        }
+      ],
+      "kenmerken": [
+        {
+          "label": {
+            "nl": "Werkgebied",
+            "en": "Area"
+          },
+          "waarde": {
+            "nl": "Stein en omgeving, tot ongeveer 30 km",
+            "en": "Stein and surroundings, up to about 30 km"
+          }
+        },
+        {
+          "label": {
+            "nl": "Wie",
+            "en": "Who"
+          },
+          "waarde": {
+            "nl": "Nick, van eerste gesprek tot oplevering",
+            "en": "Nick, from first talk to handover"
+          }
+        },
+        {
+          "label": {
+            "nl": "Eerste stap",
+            "en": "First step"
+          },
+          "waarde": {
+            "nl": "Stuur een foto van de plek",
+            "en": "Send a photo of the spot"
+          }
+        }
+      ],
+      "fotos": [
+        {
+          "url": "https://gronn.studio/sfeer/waterval-vijver.jpg",
+          "alt": "Waterval die tussen grote keien in een vijver valt",
+          "onderschrift": null
+        }
+      ]
+    },
+    {
+      "url": "https://gronn.studio/vijvers/renoveren-en-onderhoud",
+      "titel": {
+        "nl": "Je vijver renoveren of onderhouden.",
+        "en": "Renovating or caring for your pond."
+      },
+      "intro": {
+        "nl": "Voor een vijver die groen is, lekt of stinkt, en voor wie zijn vijver gezond wil houden: renovatie, schoonmaken en vast onderhoud in Stein en omgeving.",
+        "en": "For a pond that is green, leaks or smells, and for anyone who wants to keep their pond healthy: renovation, cleaning and regular care in Stein and the surrounding area."
+      },
+      "tekst": [
+        {
+          "nl": "Groen water is geen ziekte, het is een teken: te veel voeding, te weinig planten of een filter dat het niet bijhoudt. Ik meet eerst, met druppeltests in plaats van strips, en kijk naar de hele vijver: water, techniek en beplanting. Dan weet je waarom het misgaat en wat het kost om het op te lossen.",
+          "en": "Green water is not a disease, it is a sign: too many nutrients, too few plants or a filter that can’t keep up. I measure first, with drop tests rather than strips, and look at the whole pond: water, technology and planting. Then you know why it goes wrong and what it costs to fix."
+        },
+        {
+          "nl": "Soms is een najaarsbeurt genoeg. Soms moet de vijver opnieuw: nieuwe folie, een ander filter, een betere rand. Zo ging het bij de vijverrenovatie in Elsloo: twee vijvers, een waterval en een beekloop, nu één systeem. Daarna houdt een onderhoudsabonnement hem in balans, met twee bezoeken per jaar.",
+          "en": "Sometimes an autumn service is enough. Sometimes the pond has to be redone: new liner, another filter, a better edge. That is how the pond renovation in Elsloo went: two ponds, a waterfall and a stream, now one system. After that, a maintenance plan keeps it in balance, with two visits a year."
+        }
+      ],
+      "punten": [
+        {
+          "nl": "Vijverdoorlichting: water gemeten, verslag met drie scenario's",
+          "en": "Pond survey: water measured, report with three scenarios"
+        },
+        {
+          "nl": "Vijverrenovatie: folie, filter, rand en beplanting opnieuw",
+          "en": "Pond renovation: liner, filter, edge and planting redone"
+        },
+        {
+          "nl": "Najaarsbeurt: slib eruit, filter gespoeld in vijverwater",
+          "en": "Autumn service: silt out, filter rinsed in pond water"
+        },
+        {
+          "nl": "Bladnet over de vijver, in december weer eraf",
+          "en": "Leaf net over the pond, off again in December"
+        },
+        {
+          "nl": "Winterklaar maken: techniek eruit, ijsvrijhouder erin",
+          "en": "Winterising: technology out, ice-free keeper in"
+        },
+        {
+          "nl": "Onderhoudsabonnement: twee bezoeken per jaar",
+          "en": "Maintenance plan: two visits a year"
+        }
+      ],
+      "kenmerken": [
+        {
+          "label": {
+            "nl": "Werkgebied",
+            "en": "Area"
+          },
+          "waarde": {
+            "nl": "Stein en omgeving, tot ongeveer 30 km",
+            "en": "Stein and surroundings, up to about 30 km"
+          }
+        },
+        {
+          "label": {
+            "nl": "Wie",
+            "en": "Who"
+          },
+          "waarde": {
+            "nl": "Nick, van eerste gesprek tot oplevering",
+            "en": "Nick, from first talk to handover"
+          }
+        }
+      ],
+      "fotos": [
+        {
+          "url": "https://gronn.studio/projecten/vijverrenovatie/F01.jpg",
+          "alt": "Overzicht van de tuin tijdens de afronding: een klinkerpad, een treurwilg, ronde stapstenen in de vijver en borders met keien en jonge beplanting.",
+          "onderschrift": null
+        }
+      ]
+    },
+    {
+      "url": "https://gronn.studio/vijvers/waterval-en-beekloop",
+      "titel": {
+        "nl": "Een waterval of beekloop bij je vijver.",
+        "en": "A waterfall or stream by your pond."
+      },
+      "intro": {
+        "nl": "Stromend water geeft geluid, zuurstof en beweging. Ik leg watervallen en beeklopen aan bij nieuwe en bestaande vijvers in Stein en omgeving.",
+        "en": "Moving water brings sound, oxygen and movement. I build waterfalls and streams for new and existing ponds in Stein and the surrounding area."
+      },
+      "tekst": [
+        {
+          "nl": "Een waterval of beekloop is meer dan mooi. Als het water eerst door het filter gaat en dan de beek af stroomt, werkt de beek zelf als extra filter: op de stenen groeien bacteriën die het water verder zuiveren. Zo krijg je helder water met minder schoonmaakwerk.",
+          "en": "A waterfall or stream is more than pretty. When the water passes the filter first and then runs down the stream, the stream itself works as an extra filter: bacteria on the stones clean the water further. That gives clear water with less cleaning."
+        },
+        {
+          "nl": "Het is ook het deel van een vijver waar het vaakst iets misgaat. Het meeste water verdwijnt niet door een gat, maar over een rand die net te laag ligt. Daarom let ik op de pomp, de leidingen, de volgorde van de folie en de hoogte van elke rand.",
+          "en": "It is also the part of a pond where things most often go wrong. Most water is not lost through a hole, but over an edge that sits just too low. That is why I watch the pump, the pipes, the order of the liner and the height of every edge."
+        }
+      ],
+      "punten": [
+        {
+          "nl": "Een pomp die rustig draait, geregeld met een kraan",
+          "en": "A pump that runs calmly, regulated with a valve"
+        },
+        {
+          "nl": "Het filter bovenaan, zodat schoon water naar beneden stroomt",
+          "en": "The filter at the top, so clean water flows down"
+        },
+        {
+          "nl": "Drukvaste leidingen met kogelkranen, in een sleuf",
+          "en": "Pressure-rated pipes with ball valves, in a trench"
+        },
+        {
+          "nl": "Folie met overlap als dakpannen, randen hoger dan het water komt",
+          "en": "Liner overlapping like roof tiles, edges higher than the water ever reaches"
+        },
+        {
+          "nl": "Grote platte stenen voor de val, keien en grind voor de rest",
+          "en": "Large flat stones for the fall, boulders and gravel for the rest"
+        },
+        {
+          "nl": "Ruimte in de vijver voor het water dat terugloopt als de pomp stopt",
+          "en": "Room in the pond for the water that runs back when the pump stops"
+        }
+      ],
+      "kenmerken": [
+        {
+          "label": {
+            "nl": "Prijs",
+            "en": "Price"
+          },
+          "waarde": {
+            "nl": "Vaste prijs na een foto of bezoek",
+            "en": "Fixed price after a photo or visit"
+          }
+        },
+        {
+          "label": {
+            "nl": "Werkgebied",
+            "en": "Area"
+          },
+          "waarde": {
+            "nl": "Stein en omgeving, tot ongeveer 30 km",
+            "en": "Stein and surroundings, up to about 30 km"
+          }
+        },
+        {
+          "label": {
+            "nl": "Wie",
+            "en": "Who"
+          },
+          "waarde": {
+            "nl": "Nick, van eerste gesprek tot oplevering",
+            "en": "Nick, from first talk to handover"
+          }
+        },
+        {
+          "label": {
+            "nl": "Gemaakt",
+            "en": "Built"
+          },
+          "waarde": {
+            "nl": "Waterval en beekloop in Elsloo",
+            "en": "Waterfall and stream in Elsloo"
+          }
+        }
+      ],
+      "fotos": [
+        {
+          "url": "https://gronn.studio/projecten/vijverrenovatie/F10.jpg",
+          "alt": "De waterval stroomt over natuursteen de vijver in, met een rood bloeiende canna ervoor en de leidingen met een kogelkraan erachter.",
+          "onderschrift": null
+        }
+      ]
+    }
+  ],
+  "materialen": {
+    "bron": "https://gronn.studio/tuinen/materialen",
+    "intro": {
+      "nl": "33 soorten steen en buitenmateriaal, elk in één zin. Zo zie je wat er in jouw tuin kan.",
+      "en": "33 kinds of stone and outdoor material, each in one sentence. So you can see what is possible in your garden."
+    },
+    "groepen": [
+      {
+        "groep": {
+          "nl": "Klinkers.",
+          "en": "Pavers."
+        },
+        "materialen": [
+          {
+            "nl": "Gebakken klinkersGebakken klei in warme kleuren, die met de jaren mooier wordt. In waalformaat of dikformaat.",
+            "en": "Clay paversFired clay in warm colours that improves with age. In slim or thick format."
+          },
+          {
+            "nl": "Getrommelde klinkersAfgeronde randen en een geleefde look, alsof ze er altijd al lagen.",
+            "en": "Tumbled paversRounded edges and a weathered look, as if they were always there."
+          },
+          {
+            "nl": "Kasseien en kinderkoppenBolle, oude straatstenen voor een landelijk pad of een erf.",
+            "en": "Cobbles and settsDomed old-style setts for a rural path or yard."
+          },
+          {
+            "nl": "Natuurstenen klinkersGraniet, basalt of porfier: elke steen anders, gaat een leven lang mee.",
+            "en": "Natural stone settsGranite, basalt or porphyry: every stone different, lasts a lifetime."
+          },
+          {
+            "nl": "BetonklinkersSterk en voordelig, in veel kleuren en formaten.",
+            "en": "Concrete paversStrong and affordable, in many colours and sizes."
+          },
+          {
+            "nl": "Kleurechte betonklinkersDe kleur zit door de hele steen en verbleekt niet in de zon.",
+            "en": "Colourfast concrete paversThe colour runs through the whole stone and does not fade in the sun."
+          }
+        ]
+      },
+      {
+        "groep": {
+          "nl": "Terrastegels.",
+          "en": "Patio tiles."
+        },
+        "materialen": [
+          {
+            "nl": "Keramische tegels, 2 cmVlekken en mos krijgen geen grip. In beton-, natuursteen- of houtlook; ook op tegeldragers.",
+            "en": "Ceramic tiles, 2 cmStains and moss find no grip. In concrete, stone or wood look; also on pedestals."
+          },
+          {
+            "nl": "Keramische tegels, 3 cmDikker en sterker, dus minder kans op breuk. Ook voor de oprit.",
+            "en": "Ceramic tiles, 3 cmThicker and stronger, so less risk of cracking. Also for driveways."
+          },
+          {
+            "nl": "Beton met keramiekEen keramische toplaag op beton: zo makkelijk te leggen als een gewone tegel.",
+            "en": "Concrete with ceramic topA ceramic top on concrete: as easy to lay as a normal tile."
+          },
+          {
+            "nl": "BetontegelsVoordelig, in veel formaten, vaak met een laag tegen vlekken.",
+            "en": "Concrete tilesAffordable, many sizes, often coated against stains."
+          },
+          {
+            "nl": "Kleurechte betontegelsKleur door en door, met een strakke of juist ruwe bovenkant.",
+            "en": "Colourfast concrete tilesColour all the way through, with a smooth or rough top."
+          },
+          {
+            "nl": "Natuursteen tegelsEchte steen, zoals hardsteen of leisteen. Geen tegel is hetzelfde.",
+            "en": "Natural stone tilesReal stone such as bluestone or slate. No two tiles alike."
+          },
+          {
+            "nl": "FlagstonesOnregelmatige platen natuursteen, los in gras of grind gelegd voor een natuurlijk pad of terras.",
+            "en": "FlagstonesIrregular slabs of natural stone, laid loose in grass or gravel for a natural path or patio."
+          },
+          {
+            "nl": "Oud-Hollandse tegelsGrijze tegels met een gebruikte look, passend bij een oud huis.",
+            "en": "Old Dutch tilesGrey tiles with a used look, suited to an old house."
+          },
+          {
+            "nl": "Tegels voor de opritExtra dik, zodat ze een auto dragen zonder te breken.",
+            "en": "Driveway tilesExtra thick, so they carry a car without breaking."
+          }
+        ]
+      },
+      {
+        "groep": {
+          "nl": "Regenwater en grind.",
+          "en": "Rainwater and gravel."
+        },
+        "materialen": [
+          {
+            "nl": "Waterdoorlatende bestratingStenen waar regen doorheen zakt, de grond in in plaats van het riool.",
+            "en": "Permeable pavingPavers that let rain soak into the ground instead of the sewer."
+          },
+          {
+            "nl": "Grind en splitVoor paden en plekken waar water moet wegzakken, in veel kleuren.",
+            "en": "Gravel and chippingsFor paths and spots where water should drain away, in many colours."
+          },
+          {
+            "nl": "GrindplatenHouden grind op zijn plek, zodat je er ook met een kruiwagen of fiets over kunt.",
+            "en": "Gravel gridsKeep gravel in place, so you can cross it with a wheelbarrow or bike."
+          },
+          {
+            "nl": "Keien en zwerfstenenVoor een vijverrand, een droge beek of als rustplek voor insecten.",
+            "en": "BouldersFor a pond edge, a dry stream bed or as a resting spot for insects."
+          },
+          {
+            "nl": "LijngotenEen smalle goot die regenwater van het terras afvoert.",
+            "en": "Channel drainsA narrow channel that carries rainwater off the patio."
+          }
+        ]
+      },
+      {
+        "groep": {
+          "nl": "Muren, trappen en randen.",
+          "en": "Walls, steps and edges."
+        },
+        "materialen": [
+          {
+            "nl": "StapelblokkenVoor een muurtje of verhoogde border; gekliefd, strak of getrommeld.",
+            "en": "Walling blocksFor a low wall or raised border; split, smooth or tumbled."
+          },
+          {
+            "nl": "Natuurstenen muurstenenLosse stenen voor een stapelmuur, met plek voor planten in de kieren.",
+            "en": "Natural walling stoneLoose stones for a dry wall, with room for plants in the gaps."
+          },
+          {
+            "nl": "Palissades en bielzenRechtop gezette paaltjes of balken om hoogteverschil op te vangen.",
+            "en": "Palisades and sleepersUpright posts or beams to hold a change in level."
+          },
+          {
+            "nl": "L-elementenBetonnen keerwanden voor een groot hoogteverschil.",
+            "en": "L-shaped retaining wallsConcrete retaining walls for a large change in level."
+          },
+          {
+            "nl": "TraptredenMassieve treden in beton of natuursteen.",
+            "en": "StepsSolid steps in concrete or stone."
+          },
+          {
+            "nl": "SteenkorvenDraadkorven vol steen: een muur die tegelijk schuilplek is voor egels en insecten.",
+            "en": "GabionsWire baskets filled with stone: a wall that also shelters hedgehogs and insects."
+          },
+          {
+            "nl": "Opsluitbanden en kantopsluitingHouden bestrating op zijn plek; in beton, natuursteen, cortenstaal of verzinkt staal.",
+            "en": "EdgingKeep paving in place; in concrete, stone, corten or galvanised steel."
+          },
+          {
+            "nl": "Cortenstaal bordersEen dunne roestbruine rand tussen gras en border.",
+            "en": "Corten steel edgingA thin rust-brown edge between lawn and border."
+          },
+          {
+            "nl": "PlantenbakkenVaste of modulaire bakken, ook als keerwand te gebruiken.",
+            "en": "PlantersFixed or modular planters, also usable as a retaining wall."
+          }
+        ]
+      },
+      {
+        "groep": {
+          "nl": "Licht en afwerking.",
+          "en": "Lighting and finishing."
+        },
+        "materialen": [
+          {
+            "nl": "TuinverlichtingSpots, wandlampen en grondlampjes op laagspanning, veilig om zelf te verplaatsen.",
+            "en": "Garden lightingSpots, wall lights and deck lights on low voltage, safe to move yourself."
+          },
+          {
+            "nl": "Voegzand en voegmiddelGewoon voegzand, of polymeer en epoxy waar geen onkruid meer doorheen komt.",
+            "en": "Jointing sand and mortarPlain jointing sand, or polymer and epoxy that weeds cannot get through."
+          },
+          {
+            "nl": "TegeldragersStelpootjes om tegels op te leggen, bijvoorbeeld op een dak of boven leidingen.",
+            "en": "Tile pedestalsAdjustable pedestals for tiles, for example on a roof or over pipes."
+          },
+          {
+            "nl": "OnderhoudsmiddelenOm tegels en steen schoon te houden en te beschermen.",
+            "en": "Care productsTo clean and protect tiles and stone."
+          }
+        ]
+      }
+    ],
+    "showtuin": {
+      "nl": "Bij Sittard ligt een showtuin met bijna alles van deze pagina. We gaan er samen kijken, dan kies je met de steen in je hand.",
+      "en": "Near Sittard there is a show garden with almost everything on this page. We go and look together, so you choose with the stone in your hand."
+    }
+  }
+}

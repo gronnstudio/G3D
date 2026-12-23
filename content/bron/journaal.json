@@ -1,0 +1,661 @@
+{
+  "opgehaald": "2026-12-23",
+  "bron": "https://gronn.studio/journaal",
+  "intro": {
+    "nl": "Wat ik zie in vijvers en tuinen, en wat jij nu kunt doen",
+    "en": "What I see in ponds and gardens, and what you can do now"
+  },
+  "aantal": 26,
+  "artikelen": [
+    {
+      "slug": "vogels-in-de-winter",
+      "nummer": 26,
+      "categorie": "Seizoen",
+      "titel": "Vogels in je tuin in de winter: zo help je ze echt",
+      "datum": "2026-12-15",
+      "datum_tekst": "15 december 2026",
+      "leestijd": "3 min lezen",
+      "samenvatting": "Een voederhuisje helpt, maar een tuin vol bessen, beschutting en water helpt meer. Zo help je tuinvogels de winter door, zonder dat de voerplek een ziektehaard wordt.",
+      "tussenkoppen": [
+        "Begin bij de tuin zelf",
+        "Bijvoeren: doe het goed",
+        "Vergeet het water niet",
+        "Kort samengevat",
+        "Bronnen"
+      ],
+      "auteur": "Nick Peters",
+      "foto": {
+        "url": "https://gronn.studio/blog/roodborst-in-de-winter.jpg",
+        "alt": "Een roodborst tussen besneeuwde takken in een tuin"
+      },
+      "taal": "nl",
+      "titel_en": null,
+      "url": "https://gronn.studio/journaal/vogels-in-de-winter"
+    },
+    {
+      "slug": "tuin-in-de-winter",
+      "nummer": 25,
+      "categorie": "Seizoen",
+      "titel": "Je tuin in de winter: wat je laat staan en wat je wel snoeit",
+      "datum": "2026-11-21",
+      "datum_tekst": "21 november 2026",
+      "leestijd": "3 min lezen",
+      "samenvatting": "Een kale tuin in de winter lijkt netjes, maar hij is leeg. Zo kies je wat je laat staan, wat je wel snoeit en wanneer je in het voorjaar opruimt.",
+      "tussenkoppen": [
+        "Waarom je beter wacht met opruimen",
+        "Wat je laat staan",
+        "Wat je wel snoeit of weghaalt",
+        "Wanneer ruim je dan wel op?",
+        "En de vijver?",
+        "Kort samengevat",
+        "Bronnen"
+      ],
+      "auteur": "Nick Peters",
+      "foto": {
+        "url": "https://gronn.studio/blog/winter-border-berijpt.jpg",
+        "alt": "Een tuin in de winter met berijpte siergrassen en bomen die zijn blijven staan"
+      },
+      "taal": "nl",
+      "titel_en": null,
+      "url": "https://gronn.studio/journaal/tuin-in-de-winter"
+    },
+    {
+      "slug": "paddenstoelen-in-de-tuin",
+      "nummer": 24,
+      "categorie": "Seizoen",
+      "titel": "Paddenstoelen in je tuin: goed teken of reden tot zorg?",
+      "datum": "2026-11-03",
+      "datum_tekst": "3 november 2026",
+      "leestijd": "3 min lezen",
+      "samenvatting": "Na een natte herfst schieten overal paddenstoelen op. Meestal betekent dat een gezonde bodem. Soms vertelt een paddenstoel je dat een boom ziek is.",
+      "tussenkoppen": [
+        "Wat een paddenstoel eigenlijk is",
+        "Laat ze gewoon staan",
+        "Wanneer een paddenstoel wél iets zegt",
+        "Dood hout is ook goed",
+        "Kort samengevat",
+        "Bronnen"
+      ],
+      "auteur": "Nick Peters",
+      "foto": {
+        "url": "https://gronn.studio/blog/paddenstoelen-op-mos.jpg",
+        "alt": "Twee bruine paddenstoelen op een bemoste stam, met herfstblad op de voorgrond"
+      },
+      "taal": "nl",
+      "titel_en": null,
+      "url": "https://gronn.studio/journaal/paddenstoelen-in-de-tuin"
+    },
+    {
+      "slug": "egelvriendelijke-tuin",
+      "nummer": 23,
+      "categorie": "Tuin",
+      "titel": "Een egelvriendelijke tuin: zo help je de egel de winter door",
+      "datum": "2026-11-02",
+      "datum_tekst": "2 november 2026",
+      "leestijd": "3 min lezen",
+      "samenvatting": "Egels gaan in november in winterslaap en hebben het moeilijk. Een gat in de schutting, een bladhoop en een veilige vijverrand helpen ze de winter door.",
+      "tussenkoppen": [
+        "De egel heeft het moeilijk",
+        "1. Maak een doorgang",
+        "2. Laat een rommelhoek liggen",
+        "3. Een vijver met een uitstapje",
+        "4. Pas op met machines",
+        "5. Geen gif",
+        "Bijvoeren: wel water, geen melk",
+        "Een egel overdag?",
+        "Hulp bij een egelvriendelijke tuin",
+        "Bronnen"
+      ],
+      "auteur": "Nick Peters",
+      "foto": {
+        "url": "https://gronn.studio/blog/egel-close.jpg",
+        "alt": "Een egel van dichtbij op een betonnen rand, 's avonds, met een hand op de achtergrond"
+      },
+      "taal": "nl",
+      "titel_en": null,
+      "url": "https://gronn.studio/journaal/egelvriendelijke-tuin"
+    },
+    {
+      "slug": "levende-tuin",
+      "nummer": 22,
+      "categorie": "Tuin",
+      "titel": "Werken mét de natuur: wat een levende tuin is",
+      "datum": "2026-10-22",
+      "datum_tekst": "22 oktober 2026",
+      "leestijd": "5 min lezen",
+      "samenvatting": "Een tuin die leeft, kost minder werk. Wat een levende tuin is, waarom bodem, water en planten samen horen, en hoe je begint.",
+      "tussenkoppen": [
+        "Wat is een levende tuin?",
+        "Bodem, water en planten als één geheel",
+        "Wat het jou oplevert",
+        "Hoe begin je?",
+        "Zo werk ik",
+        "Bronnen"
+      ],
+      "auteur": "Nick Peters",
+      "foto": {
+        "url": "https://gronn.studio/projecten/vijverrenovatie/F09-2.jpg",
+        "alt": "Nick Peters lachend tussen de oeverplanten, aan het werk in de vijver"
+      },
+      "taal": "nl",
+      "titel_en": null,
+      "url": "https://gronn.studio/journaal/levende-tuin"
+    },
+    {
+      "slug": "vijver-winterklaar-maken",
+      "nummer": 21,
+      "categorie": "Vijver",
+      "titel": "Je vijver winterklaar maken in Zuid-Limburg",
+      "datum": "2026-10-21",
+      "datum_tekst": "21 oktober 2026",
+      "leestijd": "4 min lezen",
+      "samenvatting": "Stoppen met voeren, pomp hoger, bladnet erop, wak openhouden. Zo komt je vijver gezond de winter door. Vijveronderhoud in Stein en omgeving.",
+      "tussenkoppen": [
+        "1. Stop met voeren onder de 10 °C",
+        "2. Het bladnet erop, vóór het blad valt",
+        "3. Filter schoon, pomp hoger, UV-lamp uit",
+        "4. Knip slim, niet alles",
+        "5. Houd een wak open als het vriest",
+        "Waarom het in Zuid-Limburg net anders is",
+        "Liever niet zelf?"
+      ],
+      "auteur": "Nick Peters",
+      "foto": {
+        "url": "https://gronn.studio/blog/waterval-na-herfstbeurt.jpg",
+        "alt": "Een kleine waterval van natuursteen met mos, helder water, en ernaast een canna met rode bloemen"
+      },
+      "taal": "nl",
+      "titel_en": null,
+      "url": "https://gronn.studio/journaal/vijver-winterklaar-maken"
+    },
+    {
+      "slug": "blad-laten-liggen",
+      "nummer": 20,
+      "categorie": "Seizoen",
+      "titel": "Blad laten liggen: waarom je tuin het nodig heeft",
+      "datum": "2026-10-08",
+      "datum_tekst": "8 oktober 2026",
+      "leestijd": "2 min lezen",
+      "samenvatting": "Herfstblad is geen afval. Het voedt je bodem en beschermt insecten en egels. Waar je het laat liggen, en waar beter niet.",
+      "tussenkoppen": [
+        "Blad is voedsel voor je bodem",
+        "Blad is een winterjas voor dieren",
+        "Waar laat je het liggen?",
+        "En de bladblazer?",
+        "Een rommelhoek is genoeg",
+        "Hulp nodig?",
+        "Bronnen"
+      ],
+      "auteur": "Nick Peters",
+      "foto": null,
+      "taal": "nl",
+      "titel_en": null,
+      "url": "https://gronn.studio/journaal/blad-laten-liggen"
+    },
+    {
+      "slug": "bladnet-vijver",
+      "nummer": 19,
+      "categorie": "Vijver",
+      "titel": "Een bladnet op je vijver: wanneer erop, wanneer eraf",
+      "datum": "2026-10-01",
+      "datum_tekst": "1 oktober 2026",
+      "leestijd": "2 min lezen",
+      "samenvatting": "Een bladnet houdt je vijver schoon in de herfst. Wanneer het erop moet, hoe je het spant, en wanneer het er weer af gaat.",
+      "tussenkoppen": [
+        "Waarom een net?",
+        "Wanneer erop?",
+        "Hoe span je het goed?",
+        "Bijhouden",
+        "Wanneer eraf?",
+        "Liever niet zelf?"
+      ],
+      "auteur": "Nick Peters",
+      "foto": {
+        "url": "https://gronn.studio/projecten/vijverrenovatie/F02-1.jpg",
+        "alt": "Een vijver afgedekt met een net, met een rand van natuursteen langs het klinkerpad."
+      },
+      "taal": "nl",
+      "titel_en": null,
+      "url": "https://gronn.studio/journaal/bladnet-vijver"
+    },
+    {
+      "slug": "planten-in-de-herfst",
+      "nummer": 18,
+      "categorie": "Seizoen",
+      "titel": "Planten in de herfst: waarom september en oktober de beste maanden zijn",
+      "datum": "2026-09-17",
+      "datum_tekst": "17 september 2026",
+      "leestijd": "2 min lezen",
+      "samenvatting": "De grond is nog warm en het regent vaker. Wat je in de herfst plant, heeft in het voorjaar een voorsprong. Vaste planten, bollen en struiken.",
+      "tussenkoppen": [
+        "Waarom de herfst",
+        "Wat plant je nu?",
+        "Zo plant je goed",
+        "Delen en verplaatsen"
+      ],
+      "auteur": "Nick Peters",
+      "foto": null,
+      "taal": "nl",
+      "titel_en": null,
+      "url": "https://gronn.studio/journaal/planten-in-de-herfst"
+    },
+    {
+      "slug": "terras-leggen-voorbereiding",
+      "nummer": 17,
+      "categorie": "Tuin",
+      "titel": "Een terras leggen: de voorbereiding bepaalt het resultaat",
+      "datum": "2026-09-03",
+      "datum_tekst": "3 september 2026",
+      "leestijd": "2 min lezen",
+      "samenvatting": "Een terras dat na een jaar nog strak ligt, begint onder de tegels. De stappen van ontgraven tot afschot, aan de hand van een terras in Geulle.",
+      "tussenkoppen": [
+        "1. Ontgraven",
+        "2. Ophogen en verdichten",
+        "3. Het zandbed",
+        "4. Banden stellen",
+        "5. Aantrillen en controleren",
+        "6. Leggen",
+        "7. Afschot",
+        "8. Afwerken",
+        "Minder steen, meer tuin"
+      ],
+      "auteur": "Nick Peters",
+      "foto": {
+        "url": "https://gronn.studio/projecten/terras-geulle/T01.jpg",
+        "alt": "Het nieuwe terras van lichte betontegels onder de overkapping, met de opsluitband langs de rand van het zandbed."
+      },
+      "taal": "nl",
+      "titel_en": null,
+      "url": "https://gronn.studio/journaal/terras-leggen-voorbereiding"
+    },
+    {
+      "slug": "regenwater-opvangen",
+      "nummer": 16,
+      "categorie": "Tuin",
+      "titel": "Regenwater opvangen: regenton, wadi of vijver",
+      "datum": "2026-08-20",
+      "datum_tekst": "20 augustus 2026",
+      "leestijd": "2 min lezen",
+      "samenvatting": "Een flinke bui op je dak is honderden liters water. Hoe je dat in je tuin houdt in plaats van in het riool, van regenton tot regentuin.",
+      "tussenkoppen": [
+        "Hoeveel water is het?",
+        "Regenton",
+        "Afkoppelen",
+        "Wadi of regentuin",
+        "Vijver met overloop",
+        "Minder verharding"
+      ],
+      "auteur": "Nick Peters",
+      "foto": null,
+      "taal": "nl",
+      "titel_en": null,
+      "url": "https://gronn.studio/journaal/regenwater-opvangen"
+    },
+    {
+      "slug": "vijver-in-een-hittegolf",
+      "nummer": 15,
+      "categorie": "Vijver",
+      "titel": "Je vijver in een hittegolf: zuurstof, schaduw en water bijvullen",
+      "datum": "2026-08-06",
+      "datum_tekst": "6 augustus 2026",
+      "leestijd": "2 min lezen",
+      "samenvatting": "Warm water houdt minder zuurstof vast. Hoe je ziet dat je vissen het moeilijk hebben, en wat je doet met de pomp, het voer en het bijvullen.",
+      "tussenkoppen": [
+        "Waarom zuurstof het probleem is",
+        "Wat je doet",
+        "Schaduw",
+        "Water bijvullen",
+        "Na de hitte",
+        "Ondiepe vijvers"
+      ],
+      "auteur": "Nick Peters",
+      "foto": {
+        "url": "https://gronn.studio/projecten/vijverrenovatie/F01.jpg",
+        "alt": "Overzicht van de tuin tijdens de afronding: een klinkerpad, een treurwilg, ronde stapstenen in de vijver en borders met keien en jonge beplanting."
+      },
+      "taal": "nl",
+      "titel_en": null,
+      "url": "https://gronn.studio/journaal/vijver-in-een-hittegolf"
+    },
+    {
+      "slug": "tuin-voor-bijen-en-vlinders",
+      "nummer": 14,
+      "categorie": "Tuin",
+      "titel": "Een tuin voor bijen en vlinders: zo maak je dat",
+      "datum": "2026-07-16",
+      "datum_tekst": "16 juli 2026",
+      "leestijd": "2 min lezen",
+      "samenvatting": "Bijen en vlinders hebben het hele seizoen nectar nodig, en vlinders ook planten voor hun rupsen. Welke planten helpen, en waarom een rommelhoek telt.",
+      "tussenkoppen": [
+        "Bloei van maart tot oktober",
+        "Enkelvoudige bloemen",
+        "Vlinders hebben ook rupsen",
+        "Een nest voor bijen",
+        "Geen gif",
+        "Water"
+      ],
+      "auteur": "Nick Peters",
+      "foto": null,
+      "taal": "nl",
+      "titel_en": null,
+      "url": "https://gronn.studio/journaal/tuin-voor-bijen-en-vlinders"
+    },
+    {
+      "slug": "beekloop-of-waterval",
+      "nummer": 13,
+      "categorie": "Vijver",
+      "titel": "Een beekloop of waterval bij je vijver: wat komt erbij kijken",
+      "datum": "2026-07-02",
+      "datum_tekst": "2 juli 2026",
+      "leestijd": "2 min lezen",
+      "samenvatting": "Stromend water geeft geluid, zuurstof en beweging. Waar je op let bij de pomp, de folie, de leidingen en de stenen van een beekloop of waterval.",
+      "tussenkoppen": [
+        "De pomp",
+        "Het filter bovenaan",
+        "Leidingen en kranen",
+        "Folie onder alles",
+        "Stenen",
+        "Als de pomp stopt",
+        "Stroom"
+      ],
+      "auteur": "Nick Peters",
+      "foto": {
+        "url": "https://gronn.studio/projecten/vijverrenovatie/F11.jpg",
+        "alt": "Nick zit op de keien bij de beekloop in aanbouw, met vijverfolie, grind en een zwarte slang om hem heen."
+      },
+      "taal": "nl",
+      "titel_en": null,
+      "url": "https://gronn.studio/journaal/beekloop-of-waterval"
+    },
+    {
+      "slug": "water-geven-in-de-zomer",
+      "nummer": 12,
+      "categorie": "Seizoen",
+      "titel": "Water geven in de zomer: minder vaak, maar goed",
+      "datum": "2026-06-18",
+      "datum_tekst": "18 juni 2026",
+      "leestijd": "2 min lezen",
+      "samenvatting": "Elke avond een beetje sproeien helpt je planten minder dan je denkt. Wanneer, hoeveel en waar je water geeft, en wat je kunt laten.",
+      "tussenkoppen": [
+        "Minder vaak, maar flink",
+        "'s Ochtends, aan de voet",
+        "Wie heeft het nodig?",
+        "Houd het water vast",
+        "De juiste plant op de juiste plek"
+      ],
+      "auteur": "Nick Peters",
+      "foto": null,
+      "taal": "nl",
+      "titel_en": null,
+      "url": "https://gronn.studio/journaal/water-geven-in-de-zomer"
+    },
+    {
+      "slug": "vijver-aanleggen-waar-begin-je",
+      "nummer": 11,
+      "categorie": "Vijver",
+      "titel": "Een vijver aanleggen: waar begin je?",
+      "datum": "2026-06-04",
+      "datum_tekst": "4 juni 2026",
+      "leestijd": "2 min lezen",
+      "samenvatting": "De plek, de diepte, de folie en de rand: vier keuzes die bepalen of je vijver helder en levendig wordt. Waar je op let voordat de schop de grond in gaat.",
+      "tussenkoppen": [
+        "1. De plek",
+        "2. De diepte",
+        "3. De folie",
+        "4. De rand",
+        "Voor je gaat graven",
+        "Filter of niet?"
+      ],
+      "auteur": "Nick Peters",
+      "foto": {
+        "url": "https://gronn.studio/projecten/vijverrenovatie/F03-1.jpg",
+        "alt": "Een lange baan vijverfolie uitgerold over het gazon om hem op maat te meten."
+      },
+      "taal": "nl",
+      "titel_en": null,
+      "url": "https://gronn.studio/journaal/vijver-aanleggen-waar-begin-je"
+    },
+    {
+      "slug": "permacultuur-in-een-gewone-tuin",
+      "nummer": 10,
+      "categorie": "Tuin",
+      "titel": "Permacultuur in een gewone tuin: eerst kijken, dan pas graven",
+      "datum": "2026-05-21",
+      "datum_tekst": "21 mei 2026",
+      "leestijd": "3 min lezen",
+      "samenvatting": "Permacultuur is geen lijst trucjes maar een manier van ontwerpen: kijk eerst hoe je tuin werkt en laat de onderdelen elkaar helpen.",
+      "tussenkoppen": [
+        "Waar het vandaan komt",
+        "Begin met een seizoen kijken",
+        "Zet dingen waar je ze nodig hebt",
+        "Laat elk onderdeel meer dan één ding doen",
+        "Sluit de kringloop in je eigen tuin",
+        "Klein en langzaam",
+        "Bronnen"
+      ],
+      "auteur": "Nick Peters",
+      "foto": null,
+      "taal": "nl",
+      "titel_en": null,
+      "url": "https://gronn.studio/journaal/permacultuur-in-een-gewone-tuin"
+    },
+    {
+      "slug": "inheemse-waterplanten",
+      "nummer": 9,
+      "categorie": "Vijver",
+      "titel": "Inheemse waterplanten voor een gezonde vijver",
+      "datum": "2026-05-07",
+      "datum_tekst": "7 mei 2026",
+      "leestijd": "2 min lezen",
+      "samenvatting": "Waterplanten houden je vijver helder. Welke inheemse planten je kiest voor de oever, het ondiepe en het diepe water, en welke exoten je beter niet plant.",
+      "tussenkoppen": [
+        "Plant per zone",
+        "Waarom inheems?",
+        "Deze exoten niet",
+        "Zo plant je",
+        "Hoeveel?"
+      ],
+      "auteur": "Nick Peters",
+      "foto": {
+        "url": "https://gronn.studio/projecten/vijverrenovatie/F09-1.jpg",
+        "alt": "Een hand zet een jong vijverplantje in een plantmand met grind, met het plantlabel ernaast."
+      },
+      "taal": "nl",
+      "titel_en": null,
+      "url": "https://gronn.studio/journaal/inheemse-waterplanten"
+    },
+    {
+      "slug": "regeneratief-tuinieren",
+      "nummer": 8,
+      "categorie": "Tuin",
+      "titel": "Regeneratief tuinieren: begin bij de bodem",
+      "datum": "2026-04-16",
+      "datum_tekst": "16 april 2026",
+      "leestijd": "3 min lezen",
+      "samenvatting": "Regeneratief tuinieren betekent je bodem beter maken in plaats van alleen bijhouden: minder spitten, de grond bedekt houden en wortels in de grond laten.",
+      "tussenkoppen": [
+        "1. Verstoor de bodem zo weinig mogelijk",
+        "2. Houd de grond bedekt",
+        "3. Zorg voor variatie",
+        "4. Laat er wortels in de grond",
+        "5. Laat het leven toe",
+        "Waarom het hier extra telt",
+        "Begin klein",
+        "Bronnen"
+      ],
+      "auteur": "Nick Peters",
+      "foto": null,
+      "taal": "nl",
+      "titel_en": null,
+      "url": "https://gronn.studio/journaal/regeneratief-tuinieren"
+    },
+    {
+      "slug": "vijver-voorjaarsklaar",
+      "nummer": 7,
+      "categorie": "Vijver",
+      "titel": "Je vijver voorjaarsklaar maken: pomp, filter en planten",
+      "datum": "2026-04-02",
+      "datum_tekst": "2 april 2026",
+      "leestijd": "2 min lezen",
+      "samenvatting": "Als het water boven de 10 °C komt, wordt je vijver wakker. Wat je dan doet met de pomp, het filter, het slib en de planten, in de goede volgorde.",
+      "tussenkoppen": [
+        "Wanneer?",
+        "1. Kijk eerst wat er leeft",
+        "2. Oude plantresten eruit",
+        "3. Slib: een deel, niet alles",
+        "4. Het filter",
+        "5. De UV-lamp",
+        "6. De pomp terug op zijn plek",
+        "7. Planten erbij",
+        "8. Voeren: rustig aan",
+        "En de folie?"
+      ],
+      "auteur": "Nick Peters",
+      "foto": {
+        "url": "https://gronn.studio/projecten/vijverrenovatie/F05.jpg",
+        "alt": "Een zwarte filterbak met drie kamers, rechtop gezet naast de haag tijdens de werkzaamheden."
+      },
+      "taal": "nl",
+      "titel_en": null,
+      "url": "https://gronn.studio/journaal/vijver-voorjaarsklaar"
+    },
+    {
+      "slug": "tegels-eruit",
+      "nummer": 6,
+      "categorie": "Tuin",
+      "titel": "Tegels eruit, groen erin: zo pak je het aan",
+      "datum": "2026-03-19",
+      "datum_tekst": "19 maart 2026",
+      "leestijd": "2 min lezen",
+      "samenvatting": "Minder tegels betekent minder wateroverlast, een koelere tuin en meer leven. Hoeveel je eruit haalt, wat je ervoor in de plaats zet en waar je op let.",
+      "tussenkoppen": [
+        "Waarom minder tegels?",
+        "Hoeveel haal je eruit?",
+        "Wat zet je ervoor in de plaats?",
+        "Waar je op let",
+        "Tegelwippen",
+        "Hulp nodig?",
+        "Bronnen"
+      ],
+      "auteur": "Nick Peters",
+      "foto": null,
+      "taal": "nl",
+      "titel_en": null,
+      "url": "https://gronn.studio/journaal/tegels-eruit"
+    },
+    {
+      "slug": "groen-water-in-het-voorjaar",
+      "nummer": 5,
+      "categorie": "Vijver",
+      "titel": "Groen water in het voorjaar: oorzaak en oplossing",
+      "datum": "2026-03-05",
+      "datum_tekst": "5 maart 2026",
+      "leestijd": "2 min lezen",
+      "samenvatting": "In maart en april kleurt veel vijverwater groen. Waarom dat gebeurt, waarom het vaak vanzelf overgaat en wat je wel en niet moet doen.",
+      "tussenkoppen": [
+        "Waarom het water groen wordt",
+        "Wat helpt",
+        "Wat niet helpt",
+        "Draadalg is iets anders"
+      ],
+      "auteur": "Nick Peters",
+      "foto": {
+        "url": "https://gronn.studio/projecten/vijverrenovatie/F07-2.jpg",
+        "alt": "Een hand vol slib uit de filterbak, boven het troebele water in de kamer."
+      },
+      "taal": "nl",
+      "titel_en": null,
+      "url": "https://gronn.studio/journaal/groen-water-in-het-voorjaar"
+    },
+    {
+      "slug": "snoeien-in-de-winter",
+      "nummer": 4,
+      "categorie": "Seizoen",
+      "titel": "Snoeien in de winter: wat wel, en wat beter niet",
+      "datum": "2026-02-19",
+      "datum_tekst": "19 februari 2026",
+      "leestijd": "2 min lezen",
+      "samenvatting": "Niet alles mag in de winter onder de schaar. Welke bomen en struiken je nu snoeit, welke je laat staan, en waarom je uitgebloeide planten laat staan.",
+      "tussenkoppen": [
+        "Wel nu",
+        "Beter niet nu",
+        "Laat staan wat uitgebloeid is",
+        "Let op de vogels",
+        "Goed gereedschap"
+      ],
+      "auteur": "Nick Peters",
+      "foto": null,
+      "taal": "nl",
+      "titel_en": null,
+      "url": "https://gronn.studio/journaal/snoeien-in-de-winter"
+    },
+    {
+      "slug": "voedselbos-in-je-tuin",
+      "nummer": 3,
+      "categorie": "Tuin",
+      "titel": "Een voedselbos in je tuin? Wat er wel en niet kan",
+      "datum": "2026-02-05",
+      "datum_tekst": "5 februari 2026",
+      "leestijd": "3 min lezen",
+      "samenvatting": "Een echt voedselbos is minstens een halve hectare, maar de ideeën erachter passen ook in een gewone tuin: plant in lagen en geef het tijd.",
+      "tussenkoppen": [
+        "Wat een voedselbos is",
+        "Wat je ervan kunt leren",
+        "Wat het oplevert",
+        "Geduld, en een beetje rommel",
+        "Hoe ik daarbij help",
+        "Bronnen"
+      ],
+      "auteur": "Nick Peters",
+      "foto": null,
+      "taal": "nl",
+      "titel_en": null,
+      "url": "https://gronn.studio/journaal/voedselbos-in-je-tuin"
+    },
+    {
+      "slug": "haag-planten-in-de-winter",
+      "nummer": 2,
+      "categorie": "Tuin",
+      "titel": "Een haag planten in de winter: zo doe je dat met wortelgoed",
+      "datum": "2026-01-22",
+      "datum_tekst": "22 januari 2026",
+      "leestijd": "2 min lezen",
+      "samenvatting": "De winter is de beste tijd om een haag te planten. Wat wortelgoed is, hoeveel planten je per meter zet en hoe je ze goed laat aanslaan.",
+      "tussenkoppen": [
+        "Wat is wortelgoed?",
+        "Welke haag?",
+        "Hoeveel per meter?",
+        "Zo plant je",
+        "Het eerste jaar"
+      ],
+      "auteur": "Nick Peters",
+      "foto": null,
+      "taal": "nl",
+      "titel_en": null,
+      "url": "https://gronn.studio/journaal/haag-planten-in-de-winter"
+    },
+    {
+      "slug": "vijver-bevroren",
+      "nummer": 1,
+      "categorie": "Vijver",
+      "titel": "Je vijver is bevroren: wat je wel en niet doet",
+      "datum": "2026-01-08",
+      "datum_tekst": "8 januari 2026",
+      "leestijd": "2 min lezen",
+      "samenvatting": "IJs op de vijver is niet erg, een vijver die helemaal dichtzit wel. Hoe je een wak openhoudt en waarom je het ijs nooit openhakt.",
+      "tussenkoppen": [
+        "Waarom een dichte vijver een risico is",
+        "Houd één plek open",
+        "Hak het ijs nooit open",
+        "Pomp hoog, voer weg",
+        "Sneeuw op het ijs",
+        "En daarna"
+      ],
+      "auteur": "Nick Peters",
+      "foto": null,
+      "taal": "nl",
+      "titel_en": null,
+      "url": "https://gronn.studio/journaal/vijver-bevroren"
+    }
+  ]
+}

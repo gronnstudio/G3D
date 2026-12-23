@@ -1,0 +1,321 @@
+{
+  "bestaat": true,
+  "opgehaald": "2026-12-23",
+  "bron": "https://gronn.studio/shop",
+  "intro": {
+    "nl": "Planten, bodem en cadeaus, uitgezocht zoals ik het in mijn eigen tuinen doe. Opgestuurd in Nederland en België, of door mij aangeplant in Stein en omgeving.",
+    "en": "Plants, soil and gifts, chosen the way I do in my own gardens. Shipped in the Netherlands and Belgium, or planted by me in and around Stein."
+  },
+  "borders_label": {
+    "nl": "Borders per 5, 10 of 15 m² · opgestuurd of aangeplant",
+    "en": "Borders per 5, 10 or 15 m² · shipped or planted"
+  },
+  "info": [
+    {
+      "nl": "BetaleniDEAL, Wero, Visa of Mastercard via Mollie",
+      "en": "PaymentiDEAL, Wero, Visa or Mastercard via Mollie"
+    },
+    {
+      "nl": "OpgestuurdThuisbezorgd in Nederland en België",
+      "en": "ShippedDelivered in the Netherlands and Belgium"
+    },
+    {
+      "nl": "AangeplantDoor mij, in Stein en omgeving",
+      "en": "PlantedBy me, in and around Stein"
+    },
+    {
+      "nl": "VragenApp 06 18 11 80 14",
+      "en": "QuestionsWhatsApp +31 6 18 11 80 14"
+    }
+  ],
+  "producten": [
+    {
+      "type": "borderpakket",
+      "naam": {
+        "nl": "Vlinderborder",
+        "en": "Butterfly border"
+      },
+      "prijs": {
+        "nl": "5 m²: €150 opgestuurd · €375 aangeplant",
+        "en": "5 m²: €150 shipped · €375 planted"
+      },
+      "omschrijving": {
+        "nl": "Zonnehoed, salie en siergras in de stijl van een prairie. Vol leven voor bijen en vlinders, en in de winter blijven de zaaddozen staan.",
+        "en": "Coneflower, sage and fountain grass in a prairie style. Full of bees and butterflies, and the seed heads stand through winter."
+      },
+      "foto": {
+        "url": "https://gronn.studio/borderpakketten/vlinderborder.jpg",
+        "alt": "Een bloeiende border met roze zonnehoed, duizendknoop en kleine witte asters.",
+        "soort": "sfeerbeeld (site: \"de foto’s zijn sfeerbeelden\")"
+      },
+      "bron": "https://gronn.studio/tuinen/borderpakketten"
+    },
+    {
+      "type": "borderpakket",
+      "naam": {
+        "nl": "Schaduwborder",
+        "en": "Shade border"
+      },
+      "prijs": {
+        "nl": "5 m²: €150 opgestuurd · €375 aangeplant",
+        "en": "5 m²: €150 shipped · €375 planted"
+      },
+      "omschrijving": {
+        "nl": "Varens, hosta en herfstanemoon voor de plek onder een boom of langs de noordgevel. Rustig groen dat licht brengt waar weinig zon komt.",
+        "en": "Ferns, hosta and Japanese anemone for the spot under a tree or along a north wall. Calm green that brings light where little sun reaches."
+      },
+      "foto": {
+        "url": "https://gronn.studio/borderpakketten/schaduwborder.jpg",
+        "alt": "Groot bont blad en varens in de schaduw langs een rand.",
+        "soort": "sfeerbeeld (site: \"de foto’s zijn sfeerbeelden\")"
+      },
+      "bron": "https://gronn.studio/tuinen/borderpakketten"
+    },
+    {
+      "type": "borderpakket",
+      "naam": {
+        "nl": "Vijverrand",
+        "en": "Pond edge"
+      },
+      "prijs": {
+        "nl": "5 m²: €150 opgestuurd · €375 aangeplant",
+        "en": "5 m²: €150 shipped · €375 planted"
+      },
+      "omschrijving": {
+        "nl": "De oever van droge rand tot ondiep water. Gele lis, kattenstaart en zegge maken de overgang zacht en geven kikkers en libellen een plek.",
+        "en": "The bank from dry edge to shallow water. Yellow iris, loosestrife and sedge soften the edge and give frogs and dragonflies a home."
+      },
+      "foto": {
+        "url": "https://gronn.studio/borderpakketten/vijverrand.jpg",
+        "alt": "Een pol oeverplant in ondiep water, tussen kleine waterplanten.",
+        "soort": "sfeerbeeld (site: \"de foto’s zijn sfeerbeelden\")"
+      },
+      "bron": "https://gronn.studio/tuinen/borderpakketten"
+    },
+    {
+      "type": "borderpakket",
+      "naam": {
+        "nl": "Droge border",
+        "en": "Dry border"
+      },
+      "prijs": {
+        "nl": "5 m²: €150 opgestuurd · €375 aangeplant",
+        "en": "5 m²: €150 shipped · €375 planted"
+      },
+      "omschrijving": {
+        "nl": "Lavendel, kruisdistel en vedergras tussen grind en keien. Gemaakt voor hete zomers en voor wie niet elke avond wil sproeien.",
+        "en": "Lavender, sea holly and feather grass between gravel and boulders. Made for hot summers and for anyone who doesn’t want to water every evening."
+      },
+      "foto": {
+        "url": "https://gronn.studio/borderpakketten/droge-border.jpg",
+        "alt": "Lavendel, zonnehoed en kruiden tussen grind en stenen in de zon.",
+        "soort": "sfeerbeeld (site: \"de foto’s zijn sfeerbeelden\")"
+      },
+      "bron": "https://gronn.studio/tuinen/borderpakketten"
+    },
+    {
+      "type": "borderpakket",
+      "naam": {
+        "nl": "Inheemse border",
+        "en": "Native border"
+      },
+      "prijs": {
+        "nl": "5 m²: €150 opgestuurd · €375 aangeplant",
+        "en": "5 m²: €150 shipped · €375 planted"
+      },
+      "omschrijving": {
+        "nl": "Margriet, knoopkruid en beemdkroon: wilde planten die hier van nature horen. Insecten kennen ze al, en ze vragen bijna geen zorg.",
+        "en": "Ox-eye daisy, knapweed and scabious: wild plants that belong here. Insects already know them, and they need almost no care."
+      },
+      "foto": {
+        "url": "https://gronn.studio/borderpakketten/inheemse.jpg",
+        "alt": "Een wilde bloemenweide met blauwe korenbloemen.",
+        "soort": "sfeerbeeld (site: \"de foto’s zijn sfeerbeelden\")"
+      },
+      "bron": "https://gronn.studio/tuinen/borderpakketten"
+    },
+    {
+      "type": "borderpakket",
+      "naam": {
+        "nl": "Plukborder",
+        "en": "Cutting border"
+      },
+      "prijs": {
+        "nl": "5 m²: €150 opgestuurd · €375 aangeplant",
+        "en": "5 m²: €150 shipped · €375 planted"
+      },
+      "omschrijving": {
+        "nl": "Rudbeckia, vlambloem en kandelaarsbloem in rijen die je kunt plukken. Een bos bloemen uit eigen tuin, de hele zomer lang.",
+        "en": "Black-eyed Susan, phlox and Culver’s root in rows you can pick. A bunch of flowers from your own garden, all summer long."
+      },
+      "foto": {
+        "url": "https://gronn.studio/borderpakketten/plukborder.jpg",
+        "alt": "Een border met gele rudbeckia en paarse bloemen langs een wit hek.",
+        "soort": "sfeerbeeld (site: \"de foto’s zijn sfeerbeelden\")"
+      },
+      "bron": "https://gronn.studio/tuinen/borderpakketten"
+    },
+    {
+      "type": "borderpakket",
+      "naam": {
+        "nl": "Witte border",
+        "en": "White border"
+      },
+      "prijs": {
+        "nl": "5 m²: €150 opgestuurd · €375 aangeplant",
+        "en": "5 m²: €150 shipped · €375 planted"
+      },
+      "omschrijving": {
+        "nl": "Hortensia ‘Annabelle’, herfstanemoon en wit vingerhoedskruid tussen fris groen. Overdag rustig, en ’s avonds licht het op.",
+        "en": "Hydrangea ‘Annabelle’, Japanese anemone and white foxglove among fresh green. Calm by day, glowing at dusk."
+      },
+      "foto": {
+        "url": "https://gronn.studio/borderpakketten/witte-border.jpg",
+        "alt": "Een groene border met witte bloeiaren.",
+        "soort": "sfeerbeeld (site: \"de foto’s zijn sfeerbeelden\")"
+      },
+      "bron": "https://gronn.studio/tuinen/borderpakketten"
+    },
+    {
+      "type": "borderpakket",
+      "naam": {
+        "nl": "Eetbare border",
+        "en": "Edible border"
+      },
+      "prijs": {
+        "nl": "5 m²: €150 opgestuurd · €375 aangeplant",
+        "en": "5 m²: €150 shipped · €375 planted"
+      },
+      "omschrijving": {
+        "nl": "Rode bes, rabarber en keukenkruiden in een border die er ook mooi uitziet. Plukken voor de keuken, vlak bij de deur.",
+        "en": "Redcurrant, rhubarb and kitchen herbs in a border that also looks good. Pick for the kitchen, right by the door."
+      },
+      "foto": {
+        "url": "https://gronn.studio/borderpakketten/eetbare-border.jpg",
+        "alt": "Verse keukenkruiden zoals rozemarijn en peterselie op een houten plank.",
+        "soort": "sfeerbeeld (site: \"de foto’s zijn sfeerbeelden\")"
+      },
+      "bron": "https://gronn.studio/tuinen/borderpakketten"
+    },
+    {
+      "type": "op maat",
+      "naam": {
+        "nl": "Border op maat",
+        "en": "A border made to measure"
+      },
+      "omschrijving": {
+        "nl": "Een lange smalle strook, een hoek met wortels van de buurboom, of alleen blauw? Ik kom kijken, meet op en stel een border samen die op die plek past. Je krijgt het plan op papier, en ik plant hem aan of stuur hem op.",
+        "en": "A long narrow strip, a corner full of the neighbour’s tree roots, or only blue? I come and look, measure up and put together a border that suits that spot. You get the plan on paper, and I plant it or ship it."
+      },
+      "prijs": {
+        "nl": "Op maatvanaf€30per m²Voor jouw plek",
+        "en": "Customfrom€30per m²For your spot"
+      },
+      "bron": "https://gronn.studio/tuinen/borderpakketten"
+    },
+    {
+      "type": "bodempakket",
+      "naam": {
+        "nl": "Compost + dennenschors",
+        "en": "Compost + pine bark"
+      },
+      "omschrijving": {
+        "nl": "Een laag compost met daarover dennenschors. Licht van kleur en zacht, een natuurlijke afdeklaag die na een paar jaar in de bodem opgaat.",
+        "en": "A layer of compost with pine bark on top. Light in colour and soft, a natural cover that works into the soil after a few years."
+      },
+      "prijs": {
+        "nl": "Prijs op aanvraag",
+        "en": "Price on request"
+      },
+      "bron": "https://gronn.studio/tuinen/borderpakketten"
+    },
+    {
+      "type": "bodempakket",
+      "naam": {
+        "nl": "Compost + Franse schors",
+        "en": "Compost + French bark"
+      },
+      "omschrijving": {
+        "nl": "Een laag compost met daarover Franse schors. Grover en roodbruin, blijft langer liggen en ziet er strak uit.",
+        "en": "A layer of compost with French maritime pine bark on top. Coarser and red-brown, it lasts longer and looks neat."
+      },
+      "prijs": {
+        "nl": "Prijs op aanvraag",
+        "en": "Price on request"
+      },
+      "bron": "https://gronn.studio/tuinen/borderpakketten"
+    },
+    {
+      "type": "cadeaubon",
+      "naam": {
+        "nl": "Cadeaubon",
+        "en": "Gift card"
+      },
+      "prijs": {
+        "nl": "Vanaf €50 of een eigen bedrag. Digitaal met eigen bonnummer, of als kaart in een luxe doosje per post.",
+        "en": "From €50 or an amount of your choice. Digital with its own number, or as a card in a gift box by post."
+      },
+      "bedragen": [
+        "€50",
+        "€100",
+        "€150",
+        "€250",
+        "Ander bedrag"
+      ],
+      "omschrijving": {
+        "nl": "Geef een vijverbeurt, een voorjaarsbeurt of een nieuwe border cadeau. Kies het bedrag, zet erop voor wie en van wie, en draai de kaart om te zien wat je geeft.",
+        "en": "Give a pond service, a spring tidy-up or a new border. Choose the amount, add who it’s for and from, and turn the card to see what you give."
+      },
+      "bron": "https://gronn.studio/tuinen/cadeaubon"
+    }
+  ],
+  "borderpakket_prijzen": {
+    "omschrijving": {
+      "nl": "Een kant-en-klare border voor jouw plek: kies op zon en grond, kies de maat. Ik plant hem aan, of stuur de planten met het plan naar je op.",
+      "en": "A ready-made border for your spot: choose by sun and soil, choose the size. I plant it, or send the plants with the plan to you."
+    },
+    "prijs_opgestuurd": {
+      "nl": "Opgestuurd €30per m²Zelf planten",
+      "en": "Shipped €30per m²You plant"
+    },
+    "prijs_aangeplant": {
+      "nl": "Aangeplant €75per m²Ik plant hem",
+      "en": "Planted €75per m²I plant it"
+    },
+    "op_maat": {
+      "nl": "Op maatvanaf€30per m²Voor jouw plek",
+      "en": "Customfrom€30per m²For your spot"
+    },
+    "voorwaarden": {
+      "nl": "Opgestuurd: de planten in P9-pot met het plan van boven, thuisbezorgd in Nederland en België. Aangeplant: ik maak de grond los, plant volgens plan en leg er compost over, in Stein en omgeving. Alle prijzen inclusief btw; de foto’s zijn sfeerbeelden.",
+      "en": "Shipped: the plants in 9 cm pots with the planting plan, delivered in the Netherlands and Belgium. Planted: I loosen the soil, plant to the plan and add compost, in and around Stein. All prices include VAT; the photos are mood images."
+    },
+    "bron": "https://gronn.studio/tuinen/borderpakketten"
+  },
+  "bestellen": {
+    "hoe": [
+      {
+        "nl": "Opgestuurd · €150",
+        "en": "Shipped · €150"
+      },
+      {
+        "nl": "Aangeplant · €375",
+        "en": "Planted · €375"
+      }
+    ],
+    "maten": [
+      "5 m²",
+      "10 m²",
+      "15 m²"
+    ],
+    "totaal_voorbeeld": {
+      "nl": "Totaal, incl. btw€150",
+      "en": "Total, incl. VAT€150"
+    },
+    "betaling": {
+      "nl": "Je betaalt veilig via Mollie: iDEAL, Wero, Visa of Mastercard.",
+      "en": "You pay securely via Mollie: iDEAL, Wero, Visa or Mastercard."
+    },
+    "bron": "https://gronn.studio/tuinen/borderpakketten/bestellen"
+  }
+}

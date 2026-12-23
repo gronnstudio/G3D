@@ -1,0 +1,1432 @@
+{
+  "opgehaald": "2026-12-23",
+  "bron": "https://gronn.studio/merk",
+  "naam": {
+    "merknaam": "GRØNN Studio",
+    "regel": {
+      "nl": "De naam wordt altijd in hoofdletters geschreven, met de Ø. Achter de naam staat Studio : het werk van één ontwerper en hovenier, Nick Peters.",
+      "en": "The name is always written in capitals, with the Ø. After the name comes Studio : the work of one designer and gardener, Nick Peters."
+    },
+    "belofte": {
+      "nl": "Een tuin die met je meegroeit.",
+      "en": "A garden that grows with you."
+    },
+    "ondertitel": "Designing Living Ecosystems"
+  },
+  "kleuren": [
+    {
+      "naam": {
+        "nl": "Gebroken wit",
+        "en": "Off-white"
+      },
+      "hex": "#EFEEEA",
+      "gebruik": {
+        "nl": "Grond · 60 %",
+        "en": "Ground · 60 %"
+      }
+    },
+    {
+      "naam": {
+        "nl": "Antraciet",
+        "en": "Anthracite"
+      },
+      "hex": "#202020",
+      "gebruik": {
+        "nl": "Tekst en donker · 30 %",
+        "en": "Text and dark · 30 %"
+      }
+    },
+    {
+      "naam": {
+        "nl": "Aarde-oranje",
+        "en": "Earth orange"
+      },
+      "hex": "#FF5B04",
+      "gebruik": {
+        "nl": "Het ene accent · 10 %",
+        "en": "The one accent · 10 %"
+      }
+    },
+    {
+      "naam": {
+        "nl": "Donker oranje",
+        "en": "Dark orange"
+      },
+      "hex": "#B84000",
+      "gebruik": {
+        "nl": "Oranje als tekst op licht",
+        "en": "Orange as text on light"
+      }
+    },
+    {
+      "naam": {
+        "nl": "Bosgroen",
+        "en": "Forest green"
+      },
+      "hex": "#23483A",
+      "gebruik": {
+        "nl": "Botanisch, in beeld en drukwerk",
+        "en": "Botanical, in imagery and print"
+      }
+    },
+    {
+      "naam": {
+        "nl": "Mosgroen",
+        "en": "Moss green"
+      },
+      "hex": "#607A59",
+      "gebruik": {
+        "nl": "Botanisch, in beeld en drukwerk",
+        "en": "Botanical, in imagery and print"
+      }
+    },
+    {
+      "naam": {
+        "nl": "Salie",
+        "en": "Sage"
+      },
+      "hex": "#B8C5A8",
+      "gebruik": {
+        "nl": "Botanisch, in beeld en drukwerk",
+        "en": "Botanical, in imagery and print"
+      }
+    }
+  ],
+  "verhouding": "60 · 30 · 10",
+  "kleurregel": {
+    "nl": "60 % licht, 30 % donker, 10 % accent. Op de website staan alleen de eerste drie; groen komt uit de foto's en uit wat ik maak. Licht en donker op de site heten intern Gouden Uur en Blauwe Uur.",
+    "en": "60 % light, 30 % dark, 10 % accent. The website uses only the first three; green comes from the photos and from what I make. Internally, light and dark on the site are called Golden Hour and Blue Hour."
+  },
+  "kleurschaal_editie_02": {
+    "kleuren": [
+      {
+        "naam": {
+          "nl": "Oranje",
+          "en": "Orange"
+        },
+        "waarden": [
+          "#B84000",
+          "#D18E69",
+          "#E8D9CE"
+        ]
+      },
+      {
+        "naam": {
+          "nl": "Bosgroen",
+          "en": "Forest green"
+        },
+        "waarden": [
+          "#23483A",
+          "#7F9389",
+          "#D7DAD5"
+        ]
+      },
+      {
+        "naam": {
+          "nl": "Mosgroen",
+          "en": "Moss green"
+        },
+        "waarden": [
+          "#607A59",
+          "#A0AE9A",
+          "#DEE0D9"
+        ]
+      },
+      {
+        "naam": {
+          "nl": "Antraciet",
+          "en": "Anthracite"
+        },
+        "waarden": [
+          "#202020",
+          "#7D7D7B",
+          "#D6D5D2"
+        ]
+      },
+      {
+        "naam": {
+          "nl": "Salie",
+          "en": "Sage"
+        },
+        "waarden": [
+          "#B8C5A8",
+          "#E8E9E2"
+        ]
+      }
+    ],
+    "regel": {
+      "nl": "Vol, midden en licht, en geen andere mengsels. Midden is 55 % en licht 12 % van de kleur in gebroken wit, zodat tinten van verschillende tegels altijd bij elkaar horen. In de schaal is oranje vol het donkere oranje #B84000; het felle aarde-oranje blijft voor knoppen en acties. Eén schaduw: mosgroen met 15 % antraciet (#566C50), alleen waar gebroken wit erop moet staan.",
+      "en": "Full, mid and light, and no other mixes. Mid is 55 % and light 12 % of the colour in off-white, so tints on different tiles always belong together. In the scale, full orange is the dark orange #B84000; the bright earth orange stays for buttons and actions. One shade: moss green with 15 % anthracite (#566C50), only where off-white has to sit on it."
+    }
+  },
+  "letters": {
+    "regel": {
+      "nl": "Alleen deze twee. Koppen in Syne Bold, al het andere in Montserrat: lopende tekst licht, labels in kleine hoofdletters met wat ruimte ertussen, knoppen vet.",
+      "en": "Only these two. Headings in Syne Bold, everything else in Montserrat: running text light, labels in small spaced capitals, buttons bold."
+    },
+    "families": [
+      {
+        "naam": "Syne",
+        "gewicht": "Bold",
+        "gebruik": "koppen",
+        "url": "https://fonts.google.com/specimen/Syne"
+      },
+      {
+        "naam": "Montserrat",
+        "gewicht": null,
+        "gebruik": "tekst, labels en knoppen",
+        "url": "https://fonts.google.com/specimen/Montserrat"
+      }
+    ],
+    "licentie": {
+      "nl": "Beide letters zijn vrij te gebruiken (SIL Open Font License) en komen van Google Fonts.",
+      "en": "Both typefaces are free to use (SIL Open Font License) and come from Google Fonts."
+    },
+    "schaal": [
+      {
+        "stijl": "Display",
+        "grootte": "44 → 88 px",
+        "regelhoogte": "46 → 92",
+        "voorbeeld": "Een tuin"
+      },
+      {
+        "stijl": "H1",
+        "grootte": "40 → 64 px",
+        "regelhoogte": "44 → 68",
+        "voorbeeld": "Vijvers"
+      },
+      {
+        "stijl": "H2",
+        "grootte": "30 → 44 px",
+        "regelhoogte": "34 → 48",
+        "voorbeeld": "Zo werk ik"
+      },
+      {
+        "stijl": "H3",
+        "grootte": "24 → 28 px",
+        "regelhoogte": "30 → 34",
+        "voorbeeld": "Advies op locatie"
+      },
+      {
+        "stijl": "Body",
+        "grootte": "16 → 18 px",
+        "regelhoogte": "26 → 29",
+        "voorbeeld": "Ik kijk naar de bodem, het water en het licht."
+      },
+      {
+        "stijl": "Knop",
+        "grootte": "15 px",
+        "regelhoogte": "20",
+        "voorbeeld": "KENNISMAKEN"
+      },
+      {
+        "stijl": "Annotatie",
+        "grootte": "12 px",
+        "regelhoogte": "18",
+        "voorbeeld": "VIJVERS EN TUINEN · STEIN"
+      }
+    ],
+    "schaal_toelichting": {
+      "nl": "De maten lopen vloeiend mee met de schermbreedte, van de telefoonmaat bij 390 px tot de desktopmaat bij 1280 px. Koppen in Syne Bold met iets krappere letterafstand, annotaties in kleine hoofdletters met wat lucht.",
+      "en": "Sizes scale fluidly with the screen, from the phone size at 390 px to the desktop size at 1280 px. Headings in Syne Bold with slightly tighter spacing, annotations in small capitals with some air."
+    }
+  },
+  "vormregels": {
+    "raster": [
+      {
+        "label": {
+          "nl": "Breedte",
+          "en": "Width"
+        },
+        "waarde": {
+          "nl": "Raster tot 1280 px breed",
+          "en": "Grid up to 1280 px wide"
+        }
+      },
+      {
+        "label": {
+          "nl": "Marge",
+          "en": "Margin"
+        },
+        "waarde": {
+          "nl": "24 px op de telefoon, 64 px op desktop",
+          "en": "24 px on phone, 64 px on desktop"
+        }
+      },
+      {
+        "label": {
+          "nl": "Knoppen",
+          "en": "Buttons"
+        },
+        "waarde": {
+          "nl": "Helemaal rond",
+          "en": "Fully round"
+        }
+      },
+      {
+        "label": {
+          "nl": "Kaarten",
+          "en": "Cards"
+        },
+        "waarde": {
+          "nl": "16 px hoeken",
+          "en": "16 px corners"
+        }
+      },
+      {
+        "label": {
+          "nl": "Foto's",
+          "en": "Photos"
+        },
+        "waarde": {
+          "nl": "6 px hoeken: zacht, niet rond",
+          "en": "6 px corners: soft, not round"
+        }
+      },
+      {
+        "label": {
+          "nl": "Iconen",
+          "en": "Icons"
+        },
+        "waarde": {
+          "nl": "Vierkant, nooit afgerond",
+          "en": "Square, never rounded"
+        }
+      }
+    ],
+    "regels": [
+      {
+        "titel": {
+          "nl": "Eén oranje accent",
+          "en": "One orange accent"
+        },
+        "tekst": {
+          "nl": "Per compositie één oranje accent, zonder gloed. Oranje is de kleur van actie en herkenning.",
+          "en": "One orange accent per composition, without glow. Orange is the colour of action and recognition."
+        }
+      },
+      {
+        "titel": {
+          "nl": "Oranje draagt antraciet",
+          "en": "Orange carries anthracite"
+        },
+        "tekst": {
+          "nl": "Op een oranje vlak staat antraciet tekst (5,24:1). Oranje als tekst op licht is donker oranje #B84000 (4,80:1); #FF5B04 op gebroken wit (2,68:1) is nooit een tekstpaar.",
+          "en": "Text on an orange fill is anthracite (5.24:1). Orange as text on light is dark orange #B84000 (4.80:1); #FF5B04 on off-white (2.68:1) is never a text pair."
+        }
+      },
+      {
+        "titel": {
+          "nl": "Vlakke kleuren",
+          "en": "Flat colours"
+        },
+        "tekst": {
+          "nl": "Vlakke kleuren, rust als herkenning. Geen verlopen, geen patronen achter tekst.",
+          "en": "Flat colours, calm as recognition. No gradients, no patterns behind text."
+        }
+      },
+      {
+        "titel": {
+          "nl": "Rond en zacht",
+          "en": "Round and soft"
+        },
+        "tekst": {
+          "nl": "Knoppen zijn helemaal rond. Kaarten en foto's hebben zachte hoeken.",
+          "en": "Buttons are fully round. Cards and photos have soft corners."
+        }
+      },
+      {
+        "titel": {
+          "nl": "Echt werk",
+          "en": "Real work"
+        },
+        "tekst": {
+          "nl": "Foto's tonen echt werk. Een sfeerbeeld draagt het label Sfeerbeeld en staat nooit bij een project; een AI-visualisatie wordt altijd zo genoemd.",
+          "en": "Photos show real work. A mood image carries the label Mood image and never sits with a project; an AI visualisation is always named as such."
+        }
+      }
+    ]
+  },
+  "logo": {
+    "regels": [
+      {
+        "nl": "Het woordmerk staat in één vlakke kleur; in de R zit de oranje P van Peters.",
+        "en": "The wordmark is set in one flat colour; the R holds the orange P of Peters."
+      },
+      {
+        "nl": "Op donker en op foto's het witte woordmerk, op licht het antraciet.",
+        "en": "On dark and on photos the white wordmark, on light the anthracite one."
+      },
+      {
+        "nl": "Nooit opnieuw tekenen, vervormen, uitrekken of een andere letter gebruiken.",
+        "en": "Never redraw, distort, stretch it or swap the lettering."
+      }
+    ],
+    "bestanden": [
+      "https://gronn.studio/brand/woordmerk-primair.svg",
+      "https://gronn.studio/brand/woordmerk-primair-antraciet.svg",
+      "https://gronn.studio/brand/woordmerk-antraciet.svg"
+    ],
+    "downloads_pagina": "https://gronn.studio/downloads"
+  },
+  "iconen": {
+    "regel": {
+      "nl": "Alle iconen komen uit één bouwsteen: de kwartcirkel uit de Ø van het woordmerk. Een raster van 4 × 4, elk vak een kwartcirkel in een van vier standen, het hele vlak of een blad. Twee tonen per tegel, de tegel zelf is de grond. Altijd vierkant, nooit afgerond, en zonder beweging.",
+      "en": "Every icon comes from one building block: the quarter circle from the Ø in the wordmark. A 4 × 4 grid, each cell a quarter circle in one of four positions, the whole cell or a leaf. Two tones per tile, the tile itself is the ground. Always square, never rounded, and without motion."
+    },
+    "diensten": [
+      {
+        "nl": "Ontwerp",
+        "en": "Design"
+      },
+      {
+        "nl": "Aanleg",
+        "en": "Build"
+      },
+      {
+        "nl": "Onderhoud",
+        "en": "Care"
+      }
+    ],
+    "plantgroepen": [
+      {
+        "nl": "Bomen",
+        "en": "Trees"
+      },
+      {
+        "nl": "Siergrassen",
+        "en": "Ornamental grasses"
+      },
+      {
+        "nl": "Heesters",
+        "en": "Shrubs"
+      },
+      {
+        "nl": "Vaste planten",
+        "en": "Perennials"
+      },
+      {
+        "nl": "Bodembedekkers",
+        "en": "Ground cover"
+      },
+      {
+        "nl": "Water- en oeverplanten",
+        "en": "Water and marginal plants"
+      },
+      {
+        "nl": "Bollen & knollen",
+        "en": "Bulbs & tubers"
+      },
+      {
+        "nl": "Klimplanten",
+        "en": "Climbers"
+      }
+    ]
+  },
+  "contrast": {
+    "eis": {
+      "nl": "minimaal 4,5 : 1",
+      "en": "at least 4.5 : 1"
+    },
+    "paren": [
+      {
+        "nl": "Aa5,24 : 1Antraciet op aarde-oranje (knop)",
+        "en": "Aa5,24 : 1Anthracite on earth orange (button)"
+      },
+      {
+        "nl": "Aa4,80 : 1Donker oranje op gebroken wit (link)",
+        "en": "Aa4,80 : 1Dark orange on off-white (link)"
+      },
+      {
+        "nl": "Aa8,78 : 1Gebroken wit op bosgroen",
+        "en": "Aa8,78 : 1Off-white on forest green"
+      },
+      {
+        "nl": "Aa14,03 : 1Gebroken wit op antraciet",
+        "en": "Aa14,03 : 1Off-white on anthracite"
+      },
+      {
+        "nl": "Aa5,24 : 1Aarde-oranje op antraciet",
+        "en": "Aa5,24 : 1Earth orange on anthracite"
+      }
+    ],
+    "regel": {
+      "nl": "Elke tekst haalt minstens 4,5 : 1. Aarde-oranje op gebroken wit haalt dat niet (2,99 : 1) en is daarom nooit een tekstpaar.",
+      "en": "All text reaches at least 4.5 : 1. Earth orange on off-white does not (2.99 : 1) and is therefore never a text pair."
+    }
+  },
+  "beeld": {
+    "regel": {
+      "nl": "Sfeerbeelden uit de gids zijn geen bewijs van werk: ze dragen altijd het label Sfeerbeeld. Projecten tonen alleen foto's van dat project, met toestemming van de klant en zonder locatiegegevens. Nooit minderjarigen in beeld.",
+      "en": "Mood images from the guide are not proof of work: they always carry the label Mood image. Projects show only photos of that project, with the client's consent and without location data. Never minors in frame."
+    },
+    "voorbeelden": [
+      {
+        "url": "https://gronn.studio/sfeer/weide-tegenlicht.jpg",
+        "alt": "Sfeerbeeld: een weide in tegenlicht.",
+        "onderschrift": {
+          "nl": "Sfeerbeeld",
+          "en": "Mood image"
+        }
+      },
+      {
+        "url": "https://gronn.studio/sfeer/grashalm.jpg",
+        "alt": "Sfeerbeeld: een grashalm van dichtbij.",
+        "onderschrift": {
+          "nl": "Sfeerbeeld",
+          "en": "Mood image"
+        }
+      }
+    ]
+  },
+  "toon": {
+    "regel": {
+      "nl": "Schrijf zoals ik praat in de tuin: kort, eerlijk en concreet. Eerst wat het is, dan wat het kost, dan hoe je begint.",
+      "en": "Write the way I talk in the garden: short, honest and concrete. First what it is, then what it costs, then how to start."
+    },
+    "afspraken": [
+      {
+        "titel": {
+          "nl": "Ik, niet wij",
+          "en": "I, not we"
+        },
+        "tekst": {
+          "nl": "GRØNN Studio is één persoon. De site spreekt in de ik-vorm en zegt je tegen de lezer.",
+          "en": "GRØNN Studio is one person. The site speaks in the first person and addresses the reader directly."
+        },
+        "voorbeeld": {
+          "nl": "Ik kom kijken, luister naar wat je wilt en zeg eerlijk wat ik zou doen.",
+          "en": "I come and look, listen to what you want and tell you honestly what I would do."
+        }
+      },
+      {
+        "titel": {
+          "nl": "Eerst wat en voor wie",
+          "en": "What and for whom first"
+        },
+        "tekst": {
+          "nl": "Eén zin zegt wat ik doe, voor wie en waar, voordat er iets anders komt.",
+          "en": "One sentence says what I do, for whom and where, before anything else."
+        },
+        "voorbeeld": {
+          "nl": "Ik maak en onderhoud vijvers en natuurlijke tuinen voor huiseigenaren in Stein en omgeving, met een vaste prijs vooraf.",
+          "en": "I build and maintain ponds and natural gardens for homeowners in Stein and the surrounding area, with a fixed price agreed up front."
+        }
+      },
+      {
+        "titel": {
+          "nl": "Eerlijk over geld",
+          "en": "Honest about money"
+        },
+        "tekst": {
+          "nl": "Prijzen staan erbij, inclusief btw. Wat verrekend wordt, staat er ook bij.",
+          "en": "Prices are shown, including VAT. What is offset later is shown too."
+        },
+        "voorbeeld": {
+          "nl": "Leidt de doorlichting tot werk, dan was de doorlichting gratis.",
+          "en": "If the survey leads to work, the survey was free."
+        }
+      },
+      {
+        "titel": {
+          "nl": "Alleen wat klopt",
+          "en": "Only what is true"
+        },
+        "tekst": {
+          "nl": "Geen verzonnen projecten, cijfers of reviews. Een visualisatie heet een visualisatie.",
+          "en": "No invented projects, figures or reviews. A visualisation is called a visualisation."
+        },
+        "voorbeeld": {
+          "nl": "Visualisatie, geen foto van het resultaat.",
+          "en": "Visualisation, not a photo of the result."
+        }
+      }
+    ]
+  },
+  "beweging": [
+    {
+      "titel": {
+        "nl": "Rustig",
+        "en": "Calm"
+      },
+      "tekst": {
+        "nl": "Beweging zit in openingen, foto's en grote tekst. Prijzen, formulieren en juridische tekst staan stil.",
+        "en": "Motion lives in openings, photos and large type. Prices, forms and legal text stay still."
+      }
+    },
+    {
+      "titel": {
+        "nl": "Klein en precies",
+        "en": "Small and precise"
+      },
+      "tekst": {
+        "nl": "Fijne lijnen, een dunne komeet, een ring die meeloopt. Niets groots of decoratiefs.",
+        "en": "Fine lines, a thin comet, a ring that follows along. Nothing big or decorative."
+      }
+    },
+    {
+      "titel": {
+        "nl": "Altijd een uitweg",
+        "en": "Always a way out"
+      },
+      "tekst": {
+        "nl": "Wie minder beweging kiest, op het toestel of in Weergave, krijgt alles meteen en stil.",
+        "en": "Anyone who chooses less motion, on the device or in Display, gets everything at once and still."
+      }
+    },
+    {
+      "titel": {
+        "nl": "Ook op de telefoon",
+        "en": "On the phone too"
+      },
+      "tekst": {
+        "nl": "De effecten van desktop draaien ook op mobiel, in een lichtere vorm, nooit verstopt.",
+        "en": "The desktop effects also run on mobile, in a lighter form, never hidden."
+      }
+    }
+  ],
+  "secties_volledig": [
+    {
+      "kop": {
+        "nl": "Naam en belofte",
+        "en": "Name and promise"
+      },
+      "inhoud": [
+        {
+          "nl": "GRØNN Studio",
+          "en": "GRØNN Studio"
+        },
+        {
+          "nl": "De naam wordt altijd in hoofdletters geschreven, met de Ø. Achter de naam staat Studio : het werk van één ontwerper en hovenier, Nick Peters.",
+          "en": "The name is always written in capitals, with the Ø. After the name comes Studio : the work of one designer and gardener, Nick Peters."
+        },
+        {
+          "nl": "Belofte",
+          "en": "Promise"
+        },
+        {
+          "nl": "Een tuin die met je meegroeit.",
+          "en": "A garden that grows with you."
+        },
+        {
+          "nl": "Ondertitel",
+          "en": "Tagline"
+        },
+        {
+          "nl": "Designing Living Ecosystems",
+          "en": "Designing Living Ecosystems"
+        }
+      ]
+    },
+    {
+      "kop": {
+        "nl": "Woordmerk",
+        "en": "Wordmark"
+      },
+      "inhoud": [
+        {
+          "soort": "li",
+          "nl": "Het woordmerk staat in één vlakke kleur; in de R zit de oranje P van Peters.",
+          "en": "The wordmark is set in one flat colour; the R holds the orange P of Peters."
+        },
+        {
+          "soort": "li",
+          "nl": "Op donker en op foto's het witte woordmerk, op licht het antraciet.",
+          "en": "On dark and on photos the white wordmark, on light the anthracite one."
+        },
+        {
+          "soort": "li",
+          "nl": "Nooit opnieuw tekenen, vervormen, uitrekken of een andere letter gebruiken.",
+          "en": "Never redraw, distort, stretch it or swap the lettering."
+        }
+      ]
+    },
+    {
+      "kop": {
+        "nl": "Kleur",
+        "en": "Colour"
+      },
+      "inhoud": [
+        {
+          "nl": "60 · 30 · 10",
+          "en": "60 · 30 · 10"
+        },
+        {
+          "nl": "Gebroken wit",
+          "en": "Off-white"
+        },
+        {
+          "nl": "HEX #EFEEEA",
+          "en": "HEX #EFEEEA"
+        },
+        {
+          "nl": "Grond · 60 %",
+          "en": "Ground · 60 %"
+        },
+        {
+          "nl": "Antraciet",
+          "en": "Anthracite"
+        },
+        {
+          "nl": "HEX #202020",
+          "en": "HEX #202020"
+        },
+        {
+          "nl": "Tekst en donker · 30 %",
+          "en": "Text and dark · 30 %"
+        },
+        {
+          "nl": "Aarde-oranje",
+          "en": "Earth orange"
+        },
+        {
+          "nl": "HEX #FF5B04",
+          "en": "HEX #FF5B04"
+        },
+        {
+          "nl": "Het ene accent · 10 %",
+          "en": "The one accent · 10 %"
+        },
+        {
+          "nl": "Donker oranje",
+          "en": "Dark orange"
+        },
+        {
+          "nl": "HEX #B84000",
+          "en": "HEX #B84000"
+        },
+        {
+          "nl": "Oranje als tekst op licht",
+          "en": "Orange as text on light"
+        },
+        {
+          "nl": "Bosgroen",
+          "en": "Forest green"
+        },
+        {
+          "nl": "HEX #23483A",
+          "en": "HEX #23483A"
+        },
+        {
+          "nl": "Botanisch, in beeld en drukwerk",
+          "en": "Botanical, in imagery and print"
+        },
+        {
+          "nl": "Mosgroen",
+          "en": "Moss green"
+        },
+        {
+          "nl": "HEX #607A59",
+          "en": "HEX #607A59"
+        },
+        {
+          "nl": "Botanisch, in beeld en drukwerk",
+          "en": "Botanical, in imagery and print"
+        },
+        {
+          "nl": "Salie",
+          "en": "Sage"
+        },
+        {
+          "nl": "HEX #B8C5A8",
+          "en": "HEX #B8C5A8"
+        },
+        {
+          "nl": "Botanisch, in beeld en drukwerk",
+          "en": "Botanical, in imagery and print"
+        },
+        {
+          "nl": "60 % licht, 30 % donker, 10 % accent. Op de website staan alleen de eerste drie; groen komt uit de foto's en uit wat ik maak. Licht en donker op de site heten intern Gouden Uur en Blauwe Uur.",
+          "en": "60 % light, 30 % dark, 10 % accent. The website uses only the first three; green comes from the photos and from what I make. Internally, light and dark on the site are called Golden Hour and Blue Hour."
+        }
+      ]
+    },
+    {
+      "kop": {
+        "nl": "Letters",
+        "en": "Type"
+      },
+      "inhoud": [
+        {
+          "nl": "2 families",
+          "en": "2 families"
+        },
+        {
+          "nl": "Syne Bold · koppen",
+          "en": "Syne Bold · headings"
+        },
+        {
+          "nl": "Aa Øø",
+          "en": "Aa Øø"
+        },
+        {
+          "nl": "ABCDEFGHIJKLMNOPQRSTUVWXYZ 0123456789",
+          "en": "ABCDEFGHIJKLMNOPQRSTUVWXYZ 0123456789"
+        },
+        {
+          "nl": "Montserrat · tekst, labels en knoppen",
+          "en": "Montserrat · text, labels and buttons"
+        },
+        {
+          "nl": "Aa Øø",
+          "en": "Aa Øø"
+        },
+        {
+          "nl": "ABCDEFGHIJKLMNOPQRSTUVWXYZ 0123456789",
+          "en": "ABCDEFGHIJKLMNOPQRSTUVWXYZ 0123456789"
+        },
+        {
+          "nl": "Alleen deze twee. Koppen in Syne Bold, al het andere in Montserrat: lopende tekst licht, labels in kleine hoofdletters met wat ruimte ertussen, knoppen vet.",
+          "en": "Only these two. Headings in Syne Bold, everything else in Montserrat: running text light, labels in small spaced capitals, buttons bold."
+        },
+        {
+          "nl": "Download Syne Download Montserrat",
+          "en": "Download Syne Download Montserrat"
+        },
+        {
+          "nl": "Beide letters zijn vrij te gebruiken (SIL Open Font License) en komen van Google Fonts.",
+          "en": "Both typefaces are free to use (SIL Open Font License) and come from Google Fonts."
+        }
+      ]
+    },
+    {
+      "kop": {
+        "nl": "Kleurschaal · Editie 02",
+        "en": "Colour scale · Edition 02"
+      },
+      "inhoud": [
+        {
+          "nl": "vol · midden · licht",
+          "en": "full · mid · light"
+        },
+        {
+          "nl": "#B84000",
+          "en": "#B84000"
+        },
+        {
+          "nl": "#D18E69",
+          "en": "#D18E69"
+        },
+        {
+          "nl": "#E8D9CE",
+          "en": "#E8D9CE"
+        },
+        {
+          "nl": "Oranje",
+          "en": "Orange"
+        },
+        {
+          "nl": "#23483A",
+          "en": "#23483A"
+        },
+        {
+          "nl": "#7F9389",
+          "en": "#7F9389"
+        },
+        {
+          "nl": "#D7DAD5",
+          "en": "#D7DAD5"
+        },
+        {
+          "nl": "Bosgroen",
+          "en": "Forest green"
+        },
+        {
+          "nl": "#607A59",
+          "en": "#607A59"
+        },
+        {
+          "nl": "#A0AE9A",
+          "en": "#A0AE9A"
+        },
+        {
+          "nl": "#DEE0D9",
+          "en": "#DEE0D9"
+        },
+        {
+          "nl": "Mosgroen",
+          "en": "Moss green"
+        },
+        {
+          "nl": "#202020",
+          "en": "#202020"
+        },
+        {
+          "nl": "#7D7D7B",
+          "en": "#7D7D7B"
+        },
+        {
+          "nl": "#D6D5D2",
+          "en": "#D6D5D2"
+        },
+        {
+          "nl": "Antraciet",
+          "en": "Anthracite"
+        },
+        {
+          "nl": "#B8C5A8",
+          "en": "#B8C5A8"
+        },
+        {
+          "nl": "#E8E9E2",
+          "en": "#E8E9E2"
+        },
+        {
+          "nl": "Salie",
+          "en": "Sage"
+        },
+        {
+          "nl": "Vol, midden en licht, en geen andere mengsels. Midden is 55 % en licht 12 % van de kleur in gebroken wit, zodat tinten van verschillende tegels altijd bij elkaar horen. In de schaal is oranje vol het donkere oranje #B84000; het felle aarde-oranje blijft voor knoppen en acties. Eén schaduw: mosgroen met 15 % antraciet (#566C50), alleen waar gebroken wit erop moet staan.",
+          "en": "Full, mid and light, and no other mixes. Mid is 55 % and light 12 % of the colour in off-white, so tints on different tiles always belong together. In the scale, full orange is the dark orange #B84000; the bright earth orange stays for buttons and actions. One shade: moss green with 15 % anthracite (#566C50), only where off-white has to sit on it."
+        }
+      ]
+    },
+    {
+      "kop": {
+        "nl": "Iconen",
+        "en": "Icons"
+      },
+      "inhoud": [
+        {
+          "nl": "3 diensten · 8 plantgroepen",
+          "en": "3 services · 8 plant groups"
+        },
+        {
+          "nl": "Alle iconen komen uit één bouwsteen: de kwartcirkel uit de Ø van het woordmerk. Een raster van 4 × 4, elk vak een kwartcirkel in een van vier standen, het hele vlak of een blad. Twee tonen per tegel, de tegel zelf is de grond. Altijd vierkant, nooit afgerond, en zonder beweging.",
+          "en": "Every icon comes from one building block: the quarter circle from the Ø in the wordmark. A 4 × 4 grid, each cell a quarter circle in one of four positions, the whole cell or a leaf. Two tones per tile, the tile itself is the ground. Always square, never rounded, and without motion."
+        },
+        {
+          "nl": "Diensten",
+          "en": "Services"
+        },
+        {
+          "soort": "li",
+          "nl": "Ontwerp",
+          "en": "Design"
+        },
+        {
+          "soort": "li",
+          "nl": "Aanleg",
+          "en": "Build"
+        },
+        {
+          "soort": "li",
+          "nl": "Onderhoud",
+          "en": "Care"
+        },
+        {
+          "nl": "Plantgroepen",
+          "en": "Plant groups"
+        },
+        {
+          "soort": "li",
+          "nl": "Bomen",
+          "en": "Trees"
+        },
+        {
+          "soort": "li",
+          "nl": "Siergrassen",
+          "en": "Ornamental grasses"
+        },
+        {
+          "soort": "li",
+          "nl": "Heesters",
+          "en": "Shrubs"
+        },
+        {
+          "soort": "li",
+          "nl": "Vaste planten",
+          "en": "Perennials"
+        },
+        {
+          "soort": "li",
+          "nl": "Bodembedekkers",
+          "en": "Ground cover"
+        },
+        {
+          "soort": "li",
+          "nl": "Water- en oeverplanten",
+          "en": "Water and marginal plants"
+        },
+        {
+          "soort": "li",
+          "nl": "Bollen & knollen",
+          "en": "Bulbs & tubers"
+        },
+        {
+          "soort": "li",
+          "nl": "Klimplanten",
+          "en": "Climbers"
+        }
+      ]
+    },
+    {
+      "kop": {
+        "nl": "Letterschaal",
+        "en": "Type scale"
+      },
+      "inhoud": [
+        {
+          "nl": "telefoon → desktop",
+          "en": "phone → desktop"
+        },
+        {
+          "soort": "li",
+          "nl": "Display44 → 88 px · regel 46 → 92Een tuin",
+          "en": "Display44 → 88 px · line 46 → 92A garden"
+        },
+        {
+          "soort": "li",
+          "nl": "H140 → 64 px · regel 44 → 68Vijvers",
+          "en": "H140 → 64 px · line 44 → 68Ponds"
+        },
+        {
+          "soort": "li",
+          "nl": "H230 → 44 px · regel 34 → 48Zo werk ik",
+          "en": "H230 → 44 px · line 34 → 48How I work"
+        },
+        {
+          "soort": "li",
+          "nl": "H324 → 28 px · regel 30 → 34Advies op locatie",
+          "en": "H324 → 28 px · line 30 → 34Advice on site"
+        },
+        {
+          "soort": "li",
+          "nl": "Body16 → 18 px · regel 26 → 29Ik kijk naar de bodem, het water en het licht.",
+          "en": "Body16 → 18 px · line 26 → 29I look at the soil, the water and the light."
+        },
+        {
+          "soort": "li",
+          "nl": "Knop15 px · regel 20KENNISMAKEN",
+          "en": "Button15 px · line 20GET IN TOUCH"
+        },
+        {
+          "soort": "li",
+          "nl": "Annotatie12 px · regel 18VIJVERS EN TUINEN · STEIN",
+          "en": "Annotation12 px · line 18PONDS AND GARDENS · STEIN"
+        },
+        {
+          "nl": "De maten lopen vloeiend mee met de schermbreedte, van de telefoonmaat bij 390 px tot de desktopmaat bij 1280 px. Koppen in Syne Bold met iets krappere letterafstand, annotaties in kleine hoofdletters met wat lucht.",
+          "en": "Sizes scale fluidly with the screen, from the phone size at 390 px to the desktop size at 1280 px. Headings in Syne Bold with slightly tighter spacing, annotations in small capitals with some air."
+        }
+      ]
+    },
+    {
+      "kop": {
+        "nl": "Raster en vorm",
+        "en": "Grid and form"
+      },
+      "inhoud": [
+        {
+          "soort": "dt",
+          "nl": "Breedte",
+          "en": "Width"
+        },
+        {
+          "soort": "dd",
+          "nl": "Raster tot 1280 px breed",
+          "en": "Grid up to 1280 px wide"
+        },
+        {
+          "soort": "dt",
+          "nl": "Marge",
+          "en": "Margin"
+        },
+        {
+          "soort": "dd",
+          "nl": "24 px op de telefoon, 64 px op desktop",
+          "en": "24 px on phone, 64 px on desktop"
+        },
+        {
+          "soort": "dt",
+          "nl": "Knoppen",
+          "en": "Buttons"
+        },
+        {
+          "soort": "dd",
+          "nl": "Helemaal rond",
+          "en": "Fully round"
+        },
+        {
+          "soort": "dt",
+          "nl": "Kaarten",
+          "en": "Cards"
+        },
+        {
+          "soort": "dd",
+          "nl": "16 px hoeken",
+          "en": "16 px corners"
+        },
+        {
+          "soort": "dt",
+          "nl": "Foto's",
+          "en": "Photos"
+        },
+        {
+          "soort": "dd",
+          "nl": "6 px hoeken: zacht, niet rond",
+          "en": "6 px corners: soft, not round"
+        },
+        {
+          "soort": "dt",
+          "nl": "Iconen",
+          "en": "Icons"
+        },
+        {
+          "soort": "dd",
+          "nl": "Vierkant, nooit afgerond",
+          "en": "Square, never rounded"
+        }
+      ]
+    },
+    {
+      "kop": {
+        "nl": "Contrast",
+        "en": "Contrast"
+      },
+      "inhoud": [
+        {
+          "nl": "minimaal 4,5 : 1",
+          "en": "at least 4.5 : 1"
+        },
+        {
+          "soort": "li",
+          "nl": "Aa5,24 : 1Antraciet op aarde-oranje (knop)",
+          "en": "Aa5,24 : 1Anthracite on earth orange (button)"
+        },
+        {
+          "soort": "li",
+          "nl": "Aa4,80 : 1Donker oranje op gebroken wit (link)",
+          "en": "Aa4,80 : 1Dark orange on off-white (link)"
+        },
+        {
+          "soort": "li",
+          "nl": "Aa8,78 : 1Gebroken wit op bosgroen",
+          "en": "Aa8,78 : 1Off-white on forest green"
+        },
+        {
+          "soort": "li",
+          "nl": "Aa14,03 : 1Gebroken wit op antraciet",
+          "en": "Aa14,03 : 1Off-white on anthracite"
+        },
+        {
+          "soort": "li",
+          "nl": "Aa5,24 : 1Aarde-oranje op antraciet",
+          "en": "Aa5,24 : 1Earth orange on anthracite"
+        },
+        {
+          "nl": "Elke tekst haalt minstens 4,5 : 1. Aarde-oranje op gebroken wit haalt dat niet (2,99 : 1) en is daarom nooit een tekstpaar.",
+          "en": "All text reaches at least 4.5 : 1. Earth orange on off-white does not (2.99 : 1) and is therefore never a text pair."
+        }
+      ]
+    },
+    {
+      "kop": {
+        "nl": "Beeld",
+        "en": "Imagery"
+      },
+      "inhoud": [
+        {
+          "soort": "figcaption",
+          "nl": "Sfeerbeeld",
+          "en": "Mood image"
+        },
+        {
+          "soort": "figcaption",
+          "nl": "Sfeerbeeld",
+          "en": "Mood image"
+        },
+        {
+          "nl": "Sfeerbeelden uit de gids zijn geen bewijs van werk: ze dragen altijd het label Sfeerbeeld. Projecten tonen alleen foto's van dat project, met toestemming van de klant en zonder locatiegegevens. Nooit minderjarigen in beeld.",
+          "en": "Mood images from the guide are not proof of work: they always carry the label Mood image. Projects show only photos of that project, with the client's consent and without location data. Never minors in frame."
+        }
+      ]
+    },
+    {
+      "kop": {
+        "nl": "Stem",
+        "en": "Voice"
+      },
+      "inhoud": [
+        {
+          "nl": "4 afspraken",
+          "en": "4 principles"
+        },
+        {
+          "nl": "Schrijf zoals ik praat in de tuin: kort, eerlijk en concreet. Eerst wat het is, dan wat het kost, dan hoe je begint.",
+          "en": "Write the way I talk in the garden: short, honest and concrete. First what it is, then what it costs, then how to start."
+        },
+        {
+          "soort": "h3",
+          "nl": "Ik, niet wij",
+          "en": "I, not we"
+        },
+        {
+          "nl": "GRØNN Studio is één persoon. De site spreekt in de ik-vorm en zegt je tegen de lezer.",
+          "en": "GRØNN Studio is one person. The site speaks in the first person and addresses the reader directly."
+        },
+        {
+          "nl": "Ik kom kijken, luister naar wat je wilt en zeg eerlijk wat ik zou doen.",
+          "en": "I come and look, listen to what you want and tell you honestly what I would do."
+        },
+        {
+          "soort": "h3",
+          "nl": "Eerst wat en voor wie",
+          "en": "What and for whom first"
+        },
+        {
+          "nl": "Eén zin zegt wat ik doe, voor wie en waar, voordat er iets anders komt.",
+          "en": "One sentence says what I do, for whom and where, before anything else."
+        },
+        {
+          "nl": "Ik maak en onderhoud vijvers en natuurlijke tuinen voor huiseigenaren in Stein en omgeving, met een vaste prijs vooraf.",
+          "en": "I build and maintain ponds and natural gardens for homeowners in Stein and the surrounding area, with a fixed price agreed up front."
+        },
+        {
+          "soort": "h3",
+          "nl": "Eerlijk over geld",
+          "en": "Honest about money"
+        },
+        {
+          "nl": "Prijzen staan erbij, inclusief btw. Wat verrekend wordt, staat er ook bij.",
+          "en": "Prices are shown, including VAT. What is offset later is shown too."
+        },
+        {
+          "nl": "Leidt de doorlichting tot werk, dan was de doorlichting gratis.",
+          "en": "If the survey leads to work, the survey was free."
+        },
+        {
+          "soort": "h3",
+          "nl": "Alleen wat klopt",
+          "en": "Only what is true"
+        },
+        {
+          "nl": "Geen verzonnen projecten, cijfers of reviews. Een visualisatie heet een visualisatie.",
+          "en": "No invented projects, figures or reviews. A visualisation is called a visualisation."
+        },
+        {
+          "nl": "Visualisatie, geen foto van het resultaat.",
+          "en": "Visualisation, not a photo of the result."
+        }
+      ]
+    },
+    {
+      "kop": {
+        "nl": "Website-elementen",
+        "en": "Website elements"
+      },
+      "inhoud": [
+        {
+          "nl": "echt, niet nagemaakt",
+          "en": "real, not mocked up"
+        },
+        {
+          "nl": "Hoofdknop · één per scherm",
+          "en": "Primary button · one per screen"
+        },
+        {
+          "nl": "KennismakenKennismaken",
+          "en": "Get in touchGet in touch"
+        },
+        {
+          "nl": "Tweede knop · omlijnd",
+          "en": "Secondary button · outlined"
+        },
+        {
+          "nl": "Bekijk het werk →",
+          "en": "See the work →"
+        },
+        {
+          "nl": "Tekstlink · lijn groeit aan",
+          "en": "Text link · line grows in"
+        },
+        {
+          "nl": "Meer over mij →",
+          "en": "More about me →"
+        },
+        {
+          "nl": "Kopieerchip",
+          "en": "Copy chip"
+        },
+        {
+          "nl": "HEX #FF5B04",
+          "en": "HEX #FF5B04"
+        },
+        {
+          "nl": "Menu · glazen pil met komeet",
+          "en": "Menu · glass pill with comet"
+        },
+        {
+          "nl": "VijversTuinenWerk",
+          "en": "VijversTuinenWerk"
+        },
+        {
+          "nl": "Pijl met voortgangsring",
+          "en": "Arrow with progress ring"
+        },
+        {
+          "nl": "De ring loopt vol met het scrollen.",
+          "en": "The ring fills as you scroll."
+        },
+        {
+          "nl": "Sectiekop · label en aantal",
+          "en": "Section header · label and count"
+        },
+        {
+          "nl": "Zo werk ik6 stappen",
+          "en": "How I work6 steps"
+        },
+        {
+          "nl": "Van eerste blik tot onderhoud.",
+          "en": "From first look to maintenance."
+        },
+        {
+          "nl": "Label",
+          "en": "Label"
+        },
+        {
+          "nl": "Vijvers en tuinen · SteinSfeerbeeld",
+          "en": "Ponds and gardens · SteinMood image"
+        }
+      ]
+    },
+    {
+      "kop": {
+        "nl": "Beweging",
+        "en": "Motion"
+      },
+      "inhoud": [
+        {
+          "nl": "4 regels",
+          "en": "4 rules"
+        },
+        {
+          "soort": "h3",
+          "nl": "Rustig",
+          "en": "Calm"
+        },
+        {
+          "nl": "Beweging zit in openingen, foto's en grote tekst. Prijzen, formulieren en juridische tekst staan stil.",
+          "en": "Motion lives in openings, photos and large type. Prices, forms and legal text stay still."
+        },
+        {
+          "soort": "h3",
+          "nl": "Klein en precies",
+          "en": "Small and precise"
+        },
+        {
+          "nl": "Fijne lijnen, een dunne komeet, een ring die meeloopt. Niets groots of decoratiefs.",
+          "en": "Fine lines, a thin comet, a ring that follows along. Nothing big or decorative."
+        },
+        {
+          "soort": "h3",
+          "nl": "Altijd een uitweg",
+          "en": "Always a way out"
+        },
+        {
+          "nl": "Wie minder beweging kiest, op het toestel of in Weergave, krijgt alles meteen en stil.",
+          "en": "Anyone who chooses less motion, on the device or in Display, gets everything at once and still."
+        },
+        {
+          "soort": "h3",
+          "nl": "Ook op de telefoon",
+          "en": "On the phone too"
+        },
+        {
+          "nl": "De effecten van desktop draaien ook op mobiel, in een lichtere vorm, nooit verstopt.",
+          "en": "The desktop effects also run on mobile, in a lighter form, never hidden."
+        },
+        {
+          "nl": "Wat je op deze pagina ziet bewegen, is wat de site gebruikt: tekst die woord voor woord oplicht, blokken die zacht opkomen, de komeet om de pil en het doek tussen pagina's. Zet in Weergave ‘Minder beweging’ aan om het stil te zien.",
+          "en": "What you see moving on this page is what the site uses: text that lights up word by word, blocks that rise softly, the comet around the pill and the curtain between pages. Turn on ‘Less motion’ in Display to see it still."
+        }
+      ]
+    },
+    {
+      "kop": {
+        "nl": "Vorm en gebruik",
+        "en": "Form and use"
+      },
+      "inhoud": [
+        {
+          "nl": "5 regels",
+          "en": "5 rules"
+        },
+        {
+          "soort": "li",
+          "nl": "01",
+          "en": "01"
+        },
+        {
+          "soort": "h3",
+          "nl": "Eén oranje accent",
+          "en": "One orange accent"
+        },
+        {
+          "nl": "Per compositie één oranje accent, zonder gloed. Oranje is de kleur van actie en herkenning.",
+          "en": "One orange accent per composition, without glow. Orange is the colour of action and recognition."
+        },
+        {
+          "soort": "li",
+          "nl": "02",
+          "en": "02"
+        },
+        {
+          "soort": "h3",
+          "nl": "Oranje draagt antraciet",
+          "en": "Orange carries anthracite"
+        },
+        {
+          "nl": "Op een oranje vlak staat antraciet tekst (5,24:1). Oranje als tekst op licht is donker oranje #B84000 (4,80:1); #FF5B04 op gebroken wit (2,68:1) is nooit een tekstpaar.",
+          "en": "Text on an orange fill is anthracite (5.24:1). Orange as text on light is dark orange #B84000 (4.80:1); #FF5B04 on off-white (2.68:1) is never a text pair."
+        },
+        {
+          "soort": "li",
+          "nl": "03",
+          "en": "03"
+        },
+        {
+          "soort": "h3",
+          "nl": "Vlakke kleuren",
+          "en": "Flat colours"
+        },
+        {
+          "nl": "Vlakke kleuren, rust als herkenning. Geen verlopen, geen patronen achter tekst.",
+          "en": "Flat colours, calm as recognition. No gradients, no patterns behind text."
+        },
+        {
+          "soort": "li",
+          "nl": "04",
+          "en": "04"
+        },
+        {
+          "soort": "h3",
+          "nl": "Rond en zacht",
+          "en": "Round and soft"
+        },
+        {
+          "nl": "Knoppen zijn helemaal rond. Kaarten en foto's hebben zachte hoeken.",
+          "en": "Buttons are fully round. Cards and photos have soft corners."
+        },
+        {
+          "soort": "li",
+          "nl": "05",
+          "en": "05"
+        },
+        {
+          "soort": "h3",
+          "nl": "Echt werk",
+          "en": "Real work"
+        },
+        {
+          "nl": "Foto's tonen echt werk. Een sfeerbeeld draagt het label Sfeerbeeld en staat nooit bij een project; een AI-visualisatie wordt altijd zo genoemd.",
+          "en": "Photos show real work. A mood image carries the label Mood image and never sits with a project; an AI visualisation is always named as such."
+        },
+        {
+          "nl": "Het woordmerk of de naam gebruiken in een publicatie? Mail naar hello@gronn.studio.",
+          "en": "Want to use the wordmark or the name in a publication? Email hello@gronn.studio."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1282 @@
+{
+  "opgehaald": "2026-12-23",
+  "bron_overzicht": "https://gronn.studio/werk",
+  "toelichting": {
+    "nl": "Uitsluitend eigen projectfotografie, met toestemming van de klant. Er komen projecten bij zodra ze af zijn.",
+    "en": "Only my own project photography, with the client's permission. More projects follow as they are finished."
+  },
+  "overzicht_kaarten": [
+    {
+      "nl": "Vijverrenovatie · Elsloo · 2026Twee vijvers. Eén samenhangend watersysteem.Bekijk het project",
+      "en": "Pond renovation · Elsloo · 2026Two ponds. One connected water system.View the project"
+    },
+    {
+      "nl": "Terrasaanleg · Geulle · 2026Een terras van 24 m², gelegd in twee dagen.Bekijk het project",
+      "en": "Patio construction · Geulle · 2026A 24 m² patio, laid in two days.View the project"
+    },
+    {
+      "nl": "Bestrating · Beek · 2026Een parkeerplaats van 77 m² in halfsteensverband.Bekijk het project",
+      "en": "Paving · Beek · 2026A 77 m² parking area in stretcher bond.View the project"
+    }
+  ],
+  "projecten": [
+    {
+      "slug": "vijverrenovatie",
+      "url": "https://gronn.studio/werk/vijverrenovatie",
+      "titel": {
+        "nl": "Twee vijvers. Eén samenhangend watersysteem",
+        "en": "Two ponds. One connected water system"
+      },
+      "intro": {
+        "nl": "Een vijverrenovatie waarin watertechniek, beplanting en natuurlijke afwerking samenkomen.",
+        "en": "A pond renovation in which water technology, planting and a natural finish come together."
+      },
+      "type": {
+        "nl": "Vijverrenovatie",
+        "en": "Pond renovation"
+      },
+      "plaats": {
+        "nl": "Elsloo",
+        "en": "Elsloo"
+      },
+      "datum": {
+        "nl": "2026",
+        "en": "2026"
+      },
+      "status": {
+        "nl": "In afronding",
+        "en": "Finishing"
+      },
+      "maten": [
+        {
+          "label": {
+            "nl": "Tijd",
+            "en": "Time"
+          },
+          "waarde": {
+            "nl": "circa 120 uur",
+            "en": "about 120 hours"
+          }
+        },
+        {
+          "label": {
+            "nl": "Water",
+            "en": "Water"
+          },
+          "waarde": {
+            "nl": "circa 5.000 l",
+            "en": "about 5,000 l"
+          }
+        },
+        {
+          "label": {
+            "nl": "Vijvers",
+            "en": "Ponds"
+          },
+          "waarde": {
+            "nl": "2, verbonden binnen één watersysteem",
+            "en": "2, connected within one water system"
+          }
+        },
+        {
+          "label": {
+            "nl": "Open water",
+            "en": "Open water"
+          },
+          "waarde": {
+            "nl": "Circa 5.000 liter",
+            "en": "About 5,000 litres"
+          }
+        },
+        {
+          "label": {
+            "nl": "Waterlijn",
+            "en": "Waterline"
+          },
+          "waarde": {
+            "nl": "Circa 12 meter",
+            "en": "About 12 metres"
+          }
+        },
+        {
+          "label": {
+            "nl": "Beekrand",
+            "en": "Stream edge"
+          },
+          "waarde": {
+            "nl": "Circa 6 meter",
+            "en": "About 6 metres"
+          }
+        },
+        {
+          "label": {
+            "nl": "Droge grind- en steenzone",
+            "en": "Dry gravel and stone zone"
+          },
+          "waarde": {
+            "nl": "Circa 3 m²",
+            "en": "About 3 m²"
+          }
+        },
+        {
+          "label": {
+            "nl": "Pvc-leidingwerk",
+            "en": "PVC pipework"
+          },
+          "waarde": {
+            "nl": "50 mm druk-pvc; toegepaste buis gespecificeerd tot 7,5 bar",
+            "en": "50 mm pressure PVC; pipe used rated up to 7.5 bar"
+          }
+        },
+        {
+          "label": {
+            "nl": "Bochten",
+            "en": "Bends"
+          },
+          "waarde": {
+            "nl": "2 tot maximaal 4 bochten van 90°; overige bochten 45°",
+            "en": "2 to at most 4 bends of 90°; other bends 45°"
+          }
+        },
+        {
+          "label": {
+            "nl": "Oppervlakteopvang",
+            "en": "Surface collection"
+          },
+          "waarde": {
+            "nl": "1 skimmer",
+            "en": "1 skimmer"
+          }
+        },
+        {
+          "label": {
+            "nl": "Onderhoudsaansluitingen",
+            "en": "Maintenance connections"
+          },
+          "waarde": {
+            "nl": "Losneembare koppelingen met schroefdraad",
+            "en": "Detachable threaded couplings"
+          }
+        },
+        {
+          "label": {
+            "nl": "Filter",
+            "en": "Filter"
+          },
+          "waarde": {
+            "nl": "3 kamers, met een bypass",
+            "en": "3 chambers, with a bypass"
+          }
+        },
+        {
+          "label": {
+            "nl": "Regelbare waterverdeling",
+            "en": "Adjustable water distribution"
+          },
+          "waarde": {
+            "nl": "2 takken: naar vijver A en naar de waterval",
+            "en": "2 branches: to pond A and to the waterfall"
+          }
+        },
+        {
+          "label": {
+            "nl": "Bestede tijd",
+            "en": "Time spent"
+          },
+          "waarde": {
+            "nl": "Circa 120 uur, inclusief voorbereiding en denkwerk",
+            "en": "About 120 hours, including preparation and thinking time"
+          }
+        },
+        {
+          "label": {
+            "nl": "Oorspronkelijk beplantingsplan",
+            "en": "Original planting plan"
+          },
+          "waarde": {
+            "nl": "11 manden, 44 planten en 7 soorten",
+            "en": "11 baskets, 44 plants and 7 species"
+          }
+        },
+        {
+          "label": {
+            "nl": "Projectstatus",
+            "en": "Project status"
+          },
+          "waarde": {
+            "nl": "In afronding; verdere aanplant voorzien voor voorjaar 2027",
+            "en": "Finishing; further planting planned for spring 2027"
+          }
+        }
+      ],
+      "quotes": [
+        {
+          "tekst": {
+            "nl": "“Ik heb ontzettend genoten van dit eerste project. Van het uitdenken van de waterstromen tot het moment waarop de onderdelen samenkomen. Het vertrouwen om dit te mogen maken was een belangrijke stap in het opbouwen van GRØNN Studio.”",
+            "en": "“I thoroughly enjoyed this first project. From thinking through the water flows to the moment the parts come together. Being trusted to build this was an important step in building GRØNN Studio.”"
+          },
+          "naam": "Nick Peters",
+          "toeschrijving": "Nick Peters, GRØNN Studio"
+        }
+      ],
+      "reviews": [
+        {
+          "tekst": {
+            "nl": "“Nick verbond onze bestaande vijvers tot één natuurlijk geheel. Helder in zijn offerte, secuur in het werk, en hij komt zijn afspraken na. Onze tuin is er echt op vooruitgegaan.”",
+            "en": "“Nick joined our existing ponds into one natural whole. Clear in his quote, meticulous in the work, and he keeps his promises. Our garden has truly moved up a level.”"
+          },
+          "naam": "Veronique",
+          "toeschrijving": "Veronique, opdrachtgever · Google-review"
+        }
+      ],
+      "inleiding": [
+        {
+          "nl": "Circa 5.000 liter water, twee vijvers, een waterval en een beekloop. Voor GRØNN Studio kwamen ze samen in een eerste vijverrenovatie waarin bijna ieder onderdeel invloed heeft op de rest. Van de route van een ondergrondse leiding tot de plek van een plantmand: achter het uiteindelijke beeld gaat veel uitzoekwerk, afstemming en aandacht schuil.",
+          "en": "About 5,000 litres of water, two ponds, a waterfall and a stream. For GRØNN Studio they came together in a first pond renovation in which almost every part affects the rest. From the route of an underground pipe to the spot for a planting basket: behind the final picture lies a lot of research, coordination and care."
+        },
+        {
+          "nl": "Inmiddels is ongeveer 120 uur besteed aan de voorbereiding en uitvoering. Het project bevindt zich in de afrondende fase. De basis krijgt zijn definitieve vorm; de beplanting zal het geheel daarna verder laten groeien.",
+          "en": "By now, about 120 hours have gone into the preparation and the work itself. The project is in its final phase. The foundation is taking its definitive shape; after that, the planting will let the whole keep growing."
+        },
+        {
+          "nl": "Nick Peters, GRØNN Studio",
+          "en": "Nick Peters, GRØNN Studio"
+        }
+      ],
+      "stappen": [
+        {
+          "kop": {
+            "nl": "De opgave: ieder onderdeel op elkaar afstemmen",
+            "en": "The brief: making every part work with the others"
+          },
+          "label": {
+            "nl": "De opgave",
+            "en": "The brief"
+          },
+          "tekst": [
+            {
+              "nl": "Een vijverrenovatie bestaat uit veel samenhangende keuzes. Waar stroomt het water heen? Hoe komt het terug? Hoe wordt het verdeeld tussen de waterval en de andere vijver? En hoe blijven het filter en de aansluitingen bereikbaar wanneer de randen eenmaal zijn afgewerkt?",
+              "en": "A pond renovation consists of many interrelated choices. Where does the water flow? How does it come back? How is it divided between the waterfall and the other pond? And how do the filter and the connections stay accessible once the edges have been finished?"
+            },
+            {
+              "nl": "Bij dit project vraagt vooral de combinatie van twee vijvers, een waterval en een beekloop om een doordachte inrichting. Ze moeten technisch op elkaar aansluiten en in de tuin als één geheel aanvoelen. Dat betekent voortdurend schakelen tussen leidingen, waterverdeling, beplanting en de zichtbare afwerking.",
+              "en": "In this project it is above all the combination of two ponds, a waterfall and a stream that calls for a well-thought-out layout. They have to connect technically and feel like one whole in the garden. That means constantly switching between pipes, water distribution, planting and the visible finish."
+            },
+            {
+              "nl": "De bestaande situatie vormt daarbij het vertrekpunt. De reconstructie richt zich op het verbinden en afstemmen van de onderdelen, met aandacht voor de plekken waar techniek overgaat in water, steen en groen.",
+              "en": "The existing situation is the starting point. The reconstruction focuses on connecting and aligning the parts, with attention to the places where technology gives way to water, stone and green."
+            }
+          ]
+        },
+        {
+          "kop": {
+            "nl": "Het onzichtbare werk: meten, tekenen en blijven puzzelen",
+            "en": "The invisible work: measuring, drawing and puzzling on"
+          },
+          "label": {
+            "nl": "Het denkwerk",
+            "en": "The thinking"
+          },
+          "tekst": [
+            {
+              "nl": "Een belangrijk deel van het werk gebeurt voordat een leiding wordt aangesloten. Het begint met kijken, meten en de route van het water stap voor stap doordenken.",
+              "en": "An important part of the work happens before a single pipe is connected. It starts with looking, measuring and thinking through the route of the water step by step."
+            },
+            {
+              "nl": "Waar kan een leiding lopen? Welke bochten en koppelingen zijn nodig? Op welke plek is een afsluiter nog bereikbaar? Hoe passen de aansluitingen op de pomp en het filter? En wat betekent een wijziging op één plek voor de rest van het systeem?",
+              "en": "Where can a pipe run? Which bends and couplings are needed? Where is a valve still within reach? How do the connections fit the pump and the filter? And what does a change in one place mean for the rest of the system?"
+            },
+            {
+              "nl": "Achter de schermen zijn de opstelling en aansluitingen steeds verder uitgewerkt. Daarbij zijn schema’s, materiaalkeuzes en de praktische mogelijkheden in de tuin naast elkaar gelegd. Tijdens de uitvoering vraagt de bestaande situatie soms opnieuw om afwegingen: een aansluiting komt anders uit, er is een extra bocht nodig of een kraan moet op een beter bereikbare plek worden gezet.",
+              "en": "Behind the scenes, the setup and connections were worked out in more and more detail. Diagrams, material choices and the practical possibilities in the garden were laid side by side. During the work, the existing situation sometimes calls for new decisions: a connection ends up differently, an extra bend is needed, or a valve has to move to a spot that is easier to reach."
+            },
+            {
+              "nl": "Dat is het puzzelwerk dat straks grotendeels uit beeld verdwijnt. Het bepaalt wel hoe het systeem functioneert en hoe prettig eraan gewerkt kan worden wanneer onderhoud nodig is.",
+              "en": "That is the puzzling that will largely disappear from view. But it determines how the system works and how pleasant it is to work on when maintenance is needed."
+            },
+            {
+              "nl": "De circa 120 bestede uren omvatten daarom zowel het zichtbare werk in de tuin als de voorbereiding, het uitzoeken en het uitdenken van het geheel. Omgerekend is dat ongeveer vijftien werkdagen van acht uur, verspreid over het traject.",
+              "en": "The roughly 120 hours spent therefore cover both the visible work in the garden and the preparation, the research and the thinking through of the whole. That comes to about fifteen eight-hour working days, spread over the project."
+            }
+          ]
+        },
+        {
+          "kop": {
+            "nl": "Hoe de twee vijvers samenwerken",
+            "en": "How the two ponds work together"
+          },
+          "label": {
+            "nl": "De waterroute",
+            "en": "The water route"
+          },
+          "tekst": [
+            {
+              "nl": "Voor de technische uitwerking zijn de vijvers aangeduid als vijver A en vijver B. Vijver B is het vertrekpunt van het opgepompte water.",
+              "en": "For the technical design, the ponds are referred to as pond A and pond B. Pond B is where the pumped water starts."
+            },
+            {
+              "nl": "Vanuit vijver B gaat het water via de pomp naar het driekamerfilter. Na de filtratie wordt het verdeeld over twee takken: één richting vijver A en één richting de waterval. Het water van de waterval loopt via de beekloop terug naar vijver B. Vijver A voert via de afvoer- en overloopverbinding terug naar vijver B.",
+              "en": "From pond B, the water goes through the pump to the three-chamber filter. After filtration it is divided over two branches: one towards pond A and one towards the waterfall. The water from the waterfall runs back to pond B via the stream. Pond A drains back to pond B via the outlet and overflow connection."
+            },
+            {
+              "nl": "Zo ontstaan twee routes binnen hetzelfde watersysteem. De verdeling is regelbaar, zodat de toevoer naar vijver A en naar de waterval op elkaar kan worden afgestemd.",
+              "en": "This creates two routes within the same water system. The distribution is adjustable, so the flow to pond A and to the waterfall can be balanced against each other."
+            },
+            {
+              "nl": "Het systeem is daarmee als geheel uitgedacht. De waterval, beekloop, vijvers en filteropstelling hebben ieder een eigen plek in de route van het water.",
+              "en": "The system has thus been thought through as a whole. The waterfall, stream, ponds and filter setup each have their own place in the route of the water."
+            },
+            {
+              "nl": "Vijver B is het vertrekpunt van het opgepompte water.",
+              "en": "Pond B is where the pumped water starts."
+            },
+            {
+              "nl": "Via de pomp gaat het water naar het driekamerfilter.",
+              "en": "Through the pump, the water goes to the three-chamber filter."
+            },
+            {
+              "nl": "Na de filtratie wordt het verdeeld over twee takken: één richting vijver A en één richting de waterval.",
+              "en": "After filtration it is divided over two branches: one towards pond A and one towards the waterfall."
+            },
+            {
+              "nl": "Het water van de waterval loopt via de beekloop terug naar vijver B.",
+              "en": "The water from the waterfall runs back to pond B via the stream."
+            },
+            {
+              "nl": "Vijver A voert via de afvoer- en overloopverbinding terug naar vijver B.",
+              "en": "Pond A drains back to pond B via the outlet and overflow connection."
+            }
+          ]
+        },
+        {
+          "kop": {
+            "nl": "Drukvast pvc en een zorgvuldig gekozen leidingroute",
+            "en": "Pressure-rated PVC and a carefully chosen pipe route"
+          },
+          "label": {
+            "nl": "Het leidingwerk",
+            "en": "The pipework"
+          },
+          "tekst": [
+            {
+              "nl": "Voor het vaste leidingwerk is gekozen voor druk-pvc met een diameter van 50 millimeter. De toegepaste buis is gespecificeerd tot een druk van 7,5 bar. Dat getal beschrijft de drukvastheid van de buis; de werkdruk van de vijverinstallatie is hier niet mee vastgesteld.",
+              "en": "For the fixed pipework, pressure PVC with a diameter of 50 millimetres was chosen. The pipe used is rated up to a pressure of 7.5 bar. That figure describes the pressure rating of the pipe; it does not establish the working pressure of the pond installation."
+            },
+            {
+              "nl": "Bij de leidingroute is bewust aandacht besteed aan de bochten. Het aantal bochten van 90 graden is beperkt gehouden tot twee à maximaal vier. De overige richtingsveranderingen worden met bochten van 45 graden gemaakt. Het doel is om het water zo geleidelijk mogelijk door de leidingen te laten stromen en onnodige weerstand te beperken.",
+              "en": "The bends in the pipe route were given deliberate attention. The number of 90-degree bends was kept to two, four at most. The other changes of direction are made with 45-degree bends. The aim is to let the water flow through the pipes as smoothly as possible and to limit unnecessary resistance."
+            },
+            {
+              "nl": "Daar gaat veel ruimtelijk puzzelwerk aan vooraf. Een leiding moet passen binnen de bestaande tuin, aansluiten op de apparatuur en voldoende ruimte laten om kranen en koppelingen te bedienen. Iedere bocht heeft daardoor een plaats in het ontwerp.",
+              "en": "That takes a lot of spatial puzzling. A pipe has to fit within the existing garden, connect to the equipment and leave enough room to operate valves and couplings. Every bend therefore has a place in the design."
+            },
+            {
+              "nl": "Naast de buizen en bochten zijn T-stukken, verloopstukken, koppelingen en afsluiters verwerkt. Een T-stuk maakt een vertakking mogelijk; een verloopstuk verbindt onderdelen met verschillende aansluitmaten. Samen vormen die kleine onderdelen het complete leidingstelsel.",
+              "en": "Besides the pipes and bends, T-pieces, reducers, couplings and valves were fitted. A T-piece makes a branch possible; a reducer connects parts with different connection sizes. Together, those small parts make up the complete pipe system."
+            },
+            {
+              "nl": "Bij deze renovatie bleken meer van die onderdelen nodig dan vooraf was voorzien. Het is een van de lessen uit het project: een globale route op papier moet op locatie worden vertaald naar alle afzonderlijke aansluitingen.",
+              "en": "In this renovation, more of those parts turned out to be needed than had been foreseen. It is one of the lessons of the project: a rough route on paper has to be translated on site into every individual connection."
+            }
+          ]
+        },
+        {
+          "kop": {
+            "nl": "Losneembare aansluitingen voor onderhoud",
+            "en": "Detachable connections for maintenance"
+          },
+          "label": {
+            "nl": "Onderhoud",
+            "en": "Maintenance"
+          },
+          "tekst": [
+            {
+              "nl": "Bij de technische opstelling zijn koppelingen met schroefdraad gebruikt om onderdelen te kunnen afkoppelen. Zo kan onder meer het filter worden losgenomen voor onderhoud of werkzaamheden aan de opstelling.",
+              "en": "In the technical setup, threaded couplings were used so that parts can be disconnected. That way the filter, among other things, can be removed for maintenance or for work on the setup."
+            },
+            {
+              "nl": "Die keuze vraagt al tijdens de aanleg om vooruitdenken. Er moet ruimte zijn om een koppeling los te draaien, een kraan te bedienen en een onderdeel daadwerkelijk uit de opstelling te halen.",
+              "en": "That choice calls for thinking ahead during construction. There has to be room to unscrew a coupling, operate a valve and actually take a part out of the setup."
+            },
+            {
+              "nl": "De bereikbaarheid is daarom meegenomen in het leidingontwerp en de afwerking. Ook wanneer het project klaar is, moet er aan de installatie gewerkt kunnen worden.",
+              "en": "Accessibility was therefore built into the pipe design and the finish. Even when the project is done, it must be possible to work on the installation."
+            }
+          ]
+        },
+        {
+          "kop": {
+            "nl": "Drie filterkamers, twee regelbare takken en een bypass",
+            "en": "Three filter chambers, two adjustable branches and a bypass"
+          },
+          "label": {
+            "nl": "Het filter",
+            "en": "The filter"
+          },
+          "tekst": [
+            {
+              "nl": "De technische opstelling combineert een AquaForte DM-10000 Vario S-pomp met een driekamerfilter. Rond het filter is een bypass opgenomen: een alternatieve route waarmee het water langs het filter kan worden geleid.",
+              "en": "The technical setup combines an AquaForte DM-10000 Vario S pump with a three-chamber filter. A bypass has been built around the filter: an alternative route that lets the water be led past the filter."
+            },
+            {
+              "nl": "Dat geeft mogelijkheden om de waterroute aan te passen wanneer aan het filter wordt gewerkt. Welke kranen daarbij open of dicht moeten staan, maakt deel uit van het gebruik van de installatie.",
+              "en": "That makes it possible to adjust the water route when work is being done on the filter. Which valves need to be open or closed for that is part of using the installation."
+            },
+            {
+              "nl": "De afsluiters en regelkranen hebben verschillende taken. Schuifafsluiters bij de onderste filterafvoeren dienen voor het openen en sluiten van die afvoeren. Kogelkranen in de leidingen maken het mogelijk om de waterverdeling over de twee uitgaande takken bij te stellen.",
+              "en": "The valves have different jobs. Slide valves at the lower filter outlets are for opening and closing those outlets. Ball valves in the pipes make it possible to adjust the water distribution over the two outgoing branches."
+            },
+            {
+              "nl": "Die functies zijn meegenomen in de inrichting. Zo krijgt onderhoud al tijdens de aanleg een plek en kan de waterverdeling na het aansluiten worden afgestemd.",
+              "en": "Those functions were built into the layout. That way maintenance has its place from the construction stage onwards, and the water distribution can be balanced once everything is connected."
+            }
+          ]
+        },
+        {
+          "kop": {
+            "nl": "Een skimmer voor het wateroppervlak",
+            "en": "A skimmer for the water surface"
+          },
+          "label": {
+            "nl": "De skimmer",
+            "en": "The skimmer"
+          },
+          "tekst": [
+            {
+              "nl": "Naast de filteropstelling is een skimmer opgenomen voor het opvangen van drijvend vuil, zoals bladeren en ander materiaal aan het wateroppervlak.",
+              "en": "Alongside the filter setup, a skimmer has been included to collect floating debris, such as leaves and other material on the water surface."
+            },
+            {
+              "nl": "Daarmee krijgt ook het oppervlak van de vijver een plek in het technische plan. De skimmer vormt een extra onderdeel om bij het gebruik en onderhoud van het geheel rekening mee te houden.",
+              "en": "That gives the surface of the pond a place in the technical plan too. The skimmer is one more part to take into account in the use and maintenance of the whole."
+            }
+          ]
+        },
+        {
+          "kop": {
+            "nl": "Een beschadigd filter herstellen: een project binnen het project",
+            "en": "Repairing a damaged filter: a project within the project"
+          },
+          "label": {
+            "nl": "Filterherstel",
+            "en": "Filter repair"
+          },
+          "tekst": [
+            {
+              "nl": "Een van de lastigere onderdelen was het herstellen van het beschadigde filter van polypropyleen, ook wel PP genoemd. Dat bleek in de praktijk geen eenvoudige reparatie.",
+              "en": "One of the trickier parts was repairing the damaged filter made of polypropylene, also called PP. In practice, that turned out to be no simple repair."
+            },
+            {
+              "nl": "Voor het herstel is tweecomponentenlijm gebruikt. Daarmee was het werk nog niet afgerond: naderhand bleek aanvullende afdichting met RubberSeal nodig. De reparatie vroeg daardoor meer aandacht en uitzoekwerk dan vooraf voorzien.",
+              "en": "Two-component adhesive was used for the repair. That did not finish the job: afterwards, additional sealing with RubberSeal turned out to be needed. The repair therefore took more attention and research than foreseen."
+            },
+            {
+              "nl": "Dit onderdeel laat goed zien wat renovatiewerk inhoudt. Bestaande materialen en beschadigingen brengen vragen met zich mee die pas tijdens de uitvoering volledig duidelijk worden. Hier moest de aanpak worden bijgesteld om het herstel verder uit te werken.",
+              "en": "This part shows well what renovation work involves. Existing materials and damage raise questions that only become fully clear during the work. Here the approach had to be adjusted to take the repair further."
+            },
+            {
+              "nl": "Het repareren van het filter is daarmee ook onderdeel van de ervaring die in dit project is opgedaan: zorgvuldig kijken naar het materiaal, beoordelen wat een ingreep oplevert en verder zoeken wanneer de eerste aanpak nog niet voldoende is.",
+              "en": "Repairing the filter is therefore also part of the experience gained in this project: looking carefully at the material, judging what an intervention achieves, and searching further when the first approach is not yet enough."
+            }
+          ]
+        },
+        {
+          "kop": {
+            "nl": "De overgang van water naar tuin",
+            "en": "The transition from water to garden"
+          },
+          "label": {
+            "nl": "Water naar tuin",
+            "en": "Water to garden"
+          },
+          "tekst": [
+            {
+              "nl": "Naast het technische werk krijgt de natuurlijke afwerking veel aandacht. Rond circa twaalf meter waterlijn en zes meter beekrand ontmoeten water, steen en planten elkaar.",
+              "en": "Alongside the technical work, the natural finish gets a lot of attention. Along about twelve metres of waterline and six metres of stream edge, water, stone and plants meet."
+            },
+            {
+              "nl": "Daar bepaalt de afwerking hoe de vijvers in de tuin liggen. De randen moeten aansluiten op de waterval en beekloop, terwijl er ruimte blijft voor beplanting. De droge grind- en steenzone van ongeveer drie vierkante meter maakt eveneens deel uit van die overgang.",
+              "en": "There, the finish determines how the ponds sit in the garden. The edges have to connect to the waterfall and stream, while leaving room for planting. The dry gravel and stone zone of about three square metres is also part of that transition."
+            },
+            {
+              "nl": "Het aanvullen met teelaarde hoort bij de laatste werkzaamheden rondom het project. Daarna kan de verdere aanplant de aansluiting op de tuin versterken. Het beeld zal dus ook na de technische afronding nog veranderen: planten moeten zich ontwikkelen en hun plek tussen het water en de stenen gaan innemen.",
+              "en": "Topping up with topsoil is among the last jobs around the project. After that, further planting can strengthen the connection with the garden. So the picture will keep changing after the technical work is finished: plants need to develop and take their place between the water and the stones."
+            }
+          ]
+        },
+        {
+          "kop": {
+            "nl": "Elf plantmanden en zeven soorten in het oorspronkelijke plan",
+            "en": "Eleven planting baskets and seven species in the original plan"
+          },
+          "label": {
+            "nl": "Beplanting",
+            "en": "Planting"
+          },
+          "tekst": [
+            {
+              "nl": "Voor de waterlijn en beekrand is een beplantingsplan opgesteld met in totaal elf manden, elk met vier planten. Dat komt neer op 44 planten, verdeeld over zeven soorten.",
+              "en": "For the waterline and stream edge, a planting plan was drawn up with eleven baskets in total, each with four plants. That comes to 44 plants, spread over seven species."
+            },
+            {
+              "nl": "De verdeling in het oorspronkelijke plan is:",
+              "en": "The distribution in the original plan is:"
+            },
+            {
+              "nl": "Oorspronkelijk beplantingsplan",
+              "en": "Original planting plan"
+            },
+            {
+              "nl": "Zone Soorten Manden Planten",
+              "en": "Zone Species Baskets Plants"
+            },
+            {
+              "nl": "Waterlijn Gele lis, zwanenbloem, egelskop, holpijp 6 24",
+              "en": "Waterline Yellow flag iris, flowering rush, bur-reed, water horsetail 6 24"
+            },
+            {
+              "nl": "Beekrand Penningkruid, beekpunge, watermunt 5 20",
+              "en": "Stream edge Creeping Jenny, brooklime, water mint 5 20"
+            },
+            {
+              "nl": "Totaal 7 soorten 11 44",
+              "en": "Total 7 species 11 44"
+            },
+            {
+              "nl": "De plantmanden bevatten naast de planten ook klei en substraat. Het plan maakt onderscheid tussen de waterlijn en de ondiepere beekrand, zodat de beplanting aansluit op de verschillende plekken in het systeem.",
+              "en": "Besides the plants, the planting baskets also contain clay and substrate. The plan distinguishes between the waterline and the shallower stream edge, so that the planting suits the different places in the system."
+            },
+            {
+              "nl": "Tijdens het project hebben de aanwezige vissen een deel van de vijverplanten beschadigd. Die planten worden vervangen. Het onderstreept dat de inrichting van een vijver ook moet passen bij de dieren die er al leven. De plaatsing en eventuele bescherming van vervangende planten verdienen daarom aandacht.",
+              "en": "During the project, the fish already living there damaged some of the pond plants. Those plants will be replaced. It underlines that the layout of a pond also has to suit the animals that already live in it. The placement and possible protection of replacement plants therefore deserve attention."
+            },
+            {
+              "nl": "De verdere aanplant rond het project is voorzien voor het voorjaar van 2027. Daarmee krijgt het groen een eigen vervolgstap na de afronding van het technische werk.",
+              "en": "Further planting around the project is planned for spring 2027. That gives the green its own next step after the technical work is finished."
+            }
+          ]
+        },
+        {
+          "kop": {
+            "nl": "De afronding: opruimen, aanvullen en verder laten groeien",
+            "en": "Finishing: clearing up, topping up and letting it grow"
+          },
+          "label": {
+            "nl": "De afronding",
+            "en": "Finishing"
+          },
+          "tekst": [
+            {
+              "nl": "Het project bevindt zich in de laatste fase. Het resterende hout en puin moeten worden afgevoerd en de omliggende delen worden aangevuld met teelaarde. De beschadigde vijverplanten kunnen worden vervangen; de aanvullende aanplant volgt naar verwachting in het voorjaar.",
+              "en": "The project is in its last phase. The remaining wood and rubble have to be removed and the surrounding areas topped up with topsoil. The damaged pond plants can be replaced; the additional planting is expected to follow in spring."
+            },
+            {
+              "nl": "Bij de afronding hoort ook aandacht voor het gebruik: de bediening van de kranen, de waterverdeling en de bereikbaarheid van de technische onderdelen. Een zorgvuldig aangelegd systeem moet voor de eigenaar ook begrijpelijk zijn.",
+              "en": "Finishing also means attention to use: operating the valves, the water distribution and the accessibility of the technical parts. A carefully built system must also make sense to its owner."
+            },
+            {
+              "nl": "Het resultaat tot nu toe is een gereconstrueerde samenhang tussen twee vijvers, een waterval, een beekloop en de technische opstelling. De komende aanplant zal die basis verder verbinden met de tuin.",
+              "en": "The result so far is a reconstructed connection between two ponds, a waterfall, a stream and the technical setup. The coming planting will tie that foundation further into the garden."
+            }
+          ]
+        },
+        {
+          "kop": {
+            "nl": "Een eerste project dat de basis legt voor GRØNN Studio",
+            "en": "A first project that lays the foundation for GRØNN Studio"
+          },
+          "label": {
+            "nl": "Een eerste project",
+            "en": "A first project"
+          },
+          "tekst": [
+            {
+              "nl": "Deze vijverrenovatie heeft een bijzondere plek binnen GRØNN Studio. Het is een eerste project waarin ontwerp, techniek, uitvoering en beplanting op deze schaal samenkomen.",
+              "en": "This pond renovation has a special place within GRØNN Studio. It is a first project in which design, technology, construction and planting come together on this scale."
+            },
+            {
+              "nl": "Het traject heeft veel geleerd over voorbereiding, materiaalgebruik, het herstellen van bestaande onderdelen en de tijd die nodig is om een bestaande situatie zorgvuldig aan te passen. Vooral het vertalen van een plan naar alle afzonderlijke aansluitingen en werkstappen heeft waardevolle ervaring opgeleverd.",
+              "en": "The project taught a lot about preparation, use of materials, repairing existing parts and the time it takes to adapt an existing situation carefully. Above all, translating a plan into every individual connection and work step has yielded valuable experience."
+            },
+            {
+              "nl": "Het uitgangspunt voor volgende projecten is daarmee verder aangescherpt: de werking van het watersysteem, het onderhoud en de inrichting van de tuin vanaf het begin samen bekijken. Met evenveel aandacht voor het zichtbare resultaat als voor de keuzes die achter de schermen nodig zijn.",
+              "en": "That has sharpened the starting point for future projects: looking at how the water system works, the maintenance and the layout of the garden together from the start. With as much attention for the visible result as for the choices needed behind the scenes."
+            }
+          ]
+        }
+      ],
+      "cijfers_toelichting": {
+        "nl": "Afmetingen, waterinhoud en uren zijn benaderingen. De plantenaantallen beschrijven het oorspronkelijke plan.",
+        "en": "Dimensions, water volume and hours are approximations. The plant numbers describe the original plan."
+      },
+      "afsluiting": [
+        {
+          "nl": "Een vijver die weer past bij de tuin",
+          "en": "A pond that fits the garden again"
+        },
+        {
+          "nl": "Heb je een bestaande vijver die aan renovatie toe is, of wil je onderzoeken hoe een waterval, beekloop en beplanting beter op elkaar kunnen aansluiten?",
+          "en": "Do you have an existing pond that is due for renovation, or would you like to explore how a waterfall, stream and planting could work better together?"
+        },
+        {
+          "nl": "GRØNN Studio bekijkt de bestaande situatie en denkt mee over de techniek, inrichting en uitvoering. Zo begint ieder project met een duidelijk beeld van wat er nodig is om water en tuin samen te laten werken.",
+          "en": "GRØNN Studio looks at the existing situation and thinks along about the technology, layout and construction. That way every project starts with a clear picture of what it takes to make water and garden work together."
+        },
+        {
+          "nl": "Bespreek jouw vijverproject met GRØNN Studio.",
+          "en": "Discuss your pond project with GRØNN Studio."
+        },
+        {
+          "nl": "Bespreek jouw vijverproject",
+          "en": "Discuss your pond project"
+        }
+      ],
+      "fotos": [
+        {
+          "url": "https://gronn.studio/projecten/vijverrenovatie/F10.jpg",
+          "alt": "De waterval stroomt over natuursteen de vijver in, met een rood bloeiende canna ervoor en de leidingen met een kogelkraan erachter.",
+          "onderschrift": null
+        },
+        {
+          "url": "https://gronn.studio/projecten/vijverrenovatie/F02-1.jpg",
+          "alt": "De bestaande vijver vóór de renovatie, afgedekt met een net, met een rand van natuursteen langs het klinkerpad.",
+          "onderschrift": {
+            "nl": "bestaande situatie",
+            "en": "existing situation"
+          }
+        },
+        {
+          "url": "https://gronn.studio/projecten/vijverrenovatie/F03-1.jpg",
+          "alt": "Een lange baan vijverfolie uitgerold over het gazon om hem op maat te meten.",
+          "onderschrift": {
+            "nl": "proces",
+            "en": "process"
+          }
+        },
+        {
+          "url": "https://gronn.studio/projecten/vijverrenovatie/F11.jpg",
+          "alt": "Nick zit op de keien bij de beekloop in aanbouw, met vijverfolie, grind en een zwarte slang om hem heen.",
+          "onderschrift": {
+            "nl": "uitvoeringDe beekloop in aanbouw, juli.",
+            "en": "constructionThe stream under construction, July."
+          }
+        },
+        {
+          "url": "https://gronn.studio/projecten/vijverrenovatie/F04-1.jpg",
+          "alt": "Een gegraven sleuf langs de haag met twee grijze pvc-leidingen, op weg naar het filter naast de vijver.",
+          "onderschrift": {
+            "nl": "uitvoering",
+            "en": "construction"
+          }
+        },
+        {
+          "url": "https://gronn.studio/projecten/vijverrenovatie/F05.jpg",
+          "alt": "Een zwarte filterbak met drie kamers, rechtop gezet naast de haag tijdens de werkzaamheden.",
+          "onderschrift": {
+            "nl": "uitvoering",
+            "en": "construction"
+          }
+        },
+        {
+          "url": "https://gronn.studio/projecten/vijverrenovatie/F07-1.jpg",
+          "alt": "De beschadigde filterbak van dichtbij, met een lijmpistool voor de reparatie en losse pvc-buizen eromheen.",
+          "onderschrift": {
+            "nl": "proces",
+            "en": "process"
+          }
+        },
+        {
+          "url": "https://gronn.studio/projecten/vijverrenovatie/F08-1.jpg",
+          "alt": "Keien en natuursteen op de vijverfolie aan de rand bij het terras, waar het water overgaat in de tuin.",
+          "onderschrift": {
+            "nl": "uitvoering",
+            "en": "construction"
+          }
+        },
+        {
+          "url": "https://gronn.studio/projecten/vijverrenovatie/F09-1.jpg",
+          "alt": "Een hand zet een jong vijverplantje in een plantmand met grind, met het plantlabel ernaast.",
+          "onderschrift": {
+            "nl": "uitvoering",
+            "en": "construction"
+          }
+        },
+        {
+          "url": "https://gronn.studio/projecten/vijverrenovatie/F02-2.jpg",
+          "alt": "De oude situatie: een vijver tegen een gemetselde muur onder een boom, met keien en beplanting langs het klinkerpad.",
+          "onderschrift": {
+            "nl": "bestaande situatie",
+            "en": "existing situation"
+          }
+        },
+        {
+          "url": "https://gronn.studio/projecten/vijverrenovatie/F04-2.jpg",
+          "alt": "Grijze drukvaste pvc-leidingen met twee blauwe kogelkranen tussen de keien bij de waterval.",
+          "onderschrift": {
+            "nl": "uitvoering",
+            "en": "construction"
+          }
+        },
+        {
+          "url": "https://gronn.studio/projecten/vijverrenovatie/F07-2.jpg",
+          "alt": "Een hand vol slib uit de filterbak, boven het troebele water in de kamer.",
+          "onderschrift": {
+            "nl": "proces",
+            "en": "process"
+          }
+        },
+        {
+          "url": "https://gronn.studio/projecten/vijverrenovatie/F08-2.jpg",
+          "alt": "Nick gehurkt tussen de keien aan de vijverrand, lachend, met een zwart onderdeel in de hand en een geopende doos naast zich.",
+          "onderschrift": {
+            "nl": "uitvoeringNick aan het werk, september.",
+            "en": "constructionNick at work, September."
+          }
+        },
+        {
+          "url": "https://gronn.studio/projecten/vijverrenovatie/F09-2.jpg",
+          "alt": "Nick Peters lachend tussen de oeverplanten, aan het werk in de vijver.",
+          "onderschrift": {
+            "nl": "uitvoeringNick aan het werk.",
+            "en": "constructionNick at work."
+          }
+        },
+        {
+          "url": "https://gronn.studio/projecten/vijverrenovatie/F01.jpg",
+          "alt": "Overzicht van de tuin tijdens de afronding: een klinkerpad, een treurwilg, ronde stapstenen in de vijver en borders met keien en jonge beplanting.",
+          "onderschrift": {
+            "nl": "uitvoering",
+            "en": "construction"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "terras-geulle",
+      "url": "https://gronn.studio/werk/terras-geulle",
+      "titel": {
+        "nl": "Een terras van 24 m², gelegd in twee dagen.",
+        "en": "A patio of 24 m², laid in two days."
+      },
+      "intro": {
+        "nl": "Van ruwe ondergrond naar een strak terras, met het water de goede kant op.",
+        "en": "From rough ground to a neat patio, with the water running the right way."
+      },
+      "type": {
+        "nl": "Terrasaanleg",
+        "en": "Patio construction"
+      },
+      "plaats": {
+        "nl": "Geulle",
+        "en": "Geulle"
+      },
+      "datum": {
+        "nl": "Augustus 2026",
+        "en": "August 2026"
+      },
+      "status": {
+        "nl": "Afgerond",
+        "en": "Completed"
+      },
+      "maten": [
+        {
+          "label": {
+            "nl": "Oppervlak",
+            "en": "Area"
+          },
+          "waarde": {
+            "nl": "24 m²",
+            "en": "24 m²"
+          }
+        },
+        {
+          "label": {
+            "nl": "Tegels",
+            "en": "Tiles"
+          },
+          "waarde": {
+            "nl": "60 × 60 × 4 cm",
+            "en": "60 × 60 × 4 cm"
+          }
+        },
+        {
+          "label": {
+            "nl": "Leggen",
+            "en": "Laying"
+          },
+          "waarde": {
+            "nl": "circa 8 uur",
+            "en": "about 8 hours"
+          }
+        },
+        {
+          "label": {
+            "nl": "Alles samen",
+            "en": "All in all"
+          },
+          "waarde": {
+            "nl": "2 dagen",
+            "en": "2 days"
+          }
+        }
+      ],
+      "quotes": [
+        {
+          "tekst": {
+            "nl": "“Een goed terras ziet er niet alleen waterpas uit. Het weet ook waar het water heen moet.”",
+            "en": "“A good patio doesn't just look level. It also knows where the water has to go.”"
+          },
+          "naam": "Nick Peters",
+          "toeschrijving": "Nick Peters, GRØNN Studio"
+        }
+      ],
+      "reviews": [],
+      "inleiding": [
+        {
+          "nl": "De vraag kwam op een kinderfeestje. Iemand vroeg naar mijn werk en vertelde over een terras dat er maar niet kwam: stratenmakers waren te duur, of pas de volgende zomer beschikbaar. De materialen lagen er al. Wat ontbrak, was iemand die het deed.",
+          "en": "The question came up at a children's birthday party. Someone asked about my work and told me about a patio that just never happened: paviours were too expensive, or not available until the following summer. The materials were already there. What was missing was someone to do it."
+        },
+        {
+          "nl": "Het werden 24 m² betontegels van 60 × 60 × 4 cm. Geen tegels erin en klaar: de voorbereiding bepaalt uiteindelijk het resultaat. Het leggen zelf kostte ongeveer 8 uur; met het grondwerk erbij waren het twee dagen.",
+          "en": "It became 24 m² of concrete tiles of 60 × 60 × 4 cm. Not just tiles in and done: in the end, the preparation determines the result. The laying itself took about 8 hours; with the groundwork included, it was two days."
+        }
+      ],
+      "stappen_periode": {
+        "nl": "Augustus 2026",
+        "en": "August 2026"
+      },
+      "stappen": [
+        {
+          "datum": {
+            "nl": "3 augustus",
+            "en": "3 August"
+          },
+          "titel": {
+            "nl": "De oude klinkers",
+            "en": "The old pavers"
+          },
+          "tekst": {
+            "nl": "Een terras van rood-grijze klinkers onder de overkapping; de materialen voor het nieuwe lagen al klaar.",
+            "en": "A patio of red-grey pavers under the canopy; the materials for the new one were already there."
+          },
+          "fotos": []
+        },
+        {
+          "datum": {
+            "nl": "4 augustus",
+            "en": "4 August"
+          },
+          "titel": {
+            "nl": "Ondergrond ontgraven en voorbereiden",
+            "en": "Excavating and preparing the ground"
+          },
+          "tekst": {
+            "nl": "Klinkers eruit, de grond eruit, en daarna ophogen en verdichten.",
+            "en": "Pavers out, soil out, then raising and compacting."
+          },
+          "fotos": [
+            "https://gronn.studio/projecten/terras-geulle/T06.jpg"
+          ]
+        },
+        {
+          "datum": {
+            "nl": "11 augustus",
+            "en": "11 August"
+          },
+          "titel": {
+            "nl": "Zandbed, banden en de tegels",
+            "en": "Sand bed, edging and the tiles"
+          },
+          "tekst": {
+            "nl": "Zandbed afrijen, banden stellen en uitlijnen, aantrillen, opnieuw controleren, en dan pas leggen.",
+            "en": "Screeding the sand bed, setting and aligning the edging, compacting, checking again, and only then laying."
+          },
+          "fotos": [
+            "https://gronn.studio/projecten/terras-geulle/T09.jpg"
+          ]
+        },
+        {
+          "datum": {
+            "nl": "12 augustus",
+            "en": "12 August"
+          },
+          "titel": {
+            "nl": "Alles zorgvuldig op afschot richting het gras",
+            "en": "Everything carefully laid to fall towards the lawn"
+          },
+          "tekst": {
+            "nl": "24 m² tegels van 60 × 60 × 4 cm, en al het water loopt naar het gras.",
+            "en": "24 m² of 60 × 60 × 4 cm tiles, and all the water runs to the lawn."
+          },
+          "fotos": [
+            "https://gronn.studio/projecten/terras-geulle/T07.jpg"
+          ]
+        },
+        {
+          "datum": {
+            "nl": "15 augustus",
+            "en": "15 August"
+          },
+          "titel": {
+            "nl": "Ingevoegd en klaar",
+            "en": "Jointed and done"
+          },
+          "tekst": null,
+          "fotos": [
+            "https://gronn.studio/projecten/terras-geulle/T06.jpg",
+            "https://gronn.studio/projecten/terras-geulle/T02.jpg",
+            "https://gronn.studio/projecten/terras-geulle/T09.jpg",
+            "https://gronn.studio/projecten/terras-geulle/T04.jpg",
+            "https://gronn.studio/projecten/terras-geulle/T01.jpg"
+          ]
+        }
+      ],
+      "afsluiting": [
+        {
+          "nl": "De basis bepaalt het resultaat",
+          "en": "The foundation determines the result"
+        },
+        {
+          "nl": "Een terras of pad dat al te lang op een vakman wacht? Vertel wat er ligt en wat je wilt; dan kijk ik of en wanneer het past.",
+          "en": "A patio or path that has been waiting for a professional for too long? Tell me what's there and what you want; then I'll see whether and when it fits."
+        },
+        {
+          "nl": "Bespreek jouw terras",
+          "en": "Discuss your patio"
+        }
+      ],
+      "fotos": [
+        {
+          "url": "https://gronn.studio/projecten/terras-geulle/T01.jpg",
+          "alt": "Het nieuwe terras van lichte betontegels onder de overkapping, met de opsluitband langs de rand van het zandbed.",
+          "onderschrift": null
+        },
+        {
+          "url": "https://gronn.studio/projecten/terras-geulle/T05.jpg",
+          "alt": "De oude situatie: een terras van rood-grijze betonklinkers met een tuintafel en stoelen onder de overkapping, langs de schutting een smalle strook kale grond.",
+          "onderschrift": null
+        },
+        {
+          "url": "https://gronn.studio/projecten/terras-geulle/T08.jpg",
+          "alt": "Het nieuwe terras van grote lichte tegels onder de overkapping, nat en glanzend na het invoegen, met dezelfde hangplanten aan de palen.",
+          "onderschrift": {
+            "nl": "Voor 3 augustus.Na 15 augustus, na het invoegen. Foto van de klant.",
+            "en": "Before 3 August.After 15 August, after jointing. Photo by the client."
+          }
+        },
+        {
+          "url": "https://gronn.studio/projecten/terras-geulle/T06.jpg",
+          "alt": "De klinkers zijn deels opgebroken; een kruiwagen staat op het overgebleven stuk, ernaast vlakke zandgrond en rijplaten langs de schutting.",
+          "onderschrift": {
+            "nl": "uitvoering4 augustus.",
+            "en": "construction4 August."
+          }
+        },
+        {
+          "url": "https://gronn.studio/projecten/terras-geulle/T09.jpg",
+          "alt": "Het terras is grotendeels gelegd; langs de rand liggen nog open stroken zand met rijbalken, een schop en de gereedschappen.",
+          "onderschrift": {
+            "nl": "uitvoering",
+            "en": "construction"
+          }
+        },
+        {
+          "url": "https://gronn.studio/projecten/terras-geulle/T07.jpg",
+          "alt": "Van bovenaf: de eerste rijen lichte tegels op het zandbed, met een tuinslang, een spaan en een waterpas ernaast.",
+          "onderschrift": {
+            "nl": "uitvoering12 augustus.",
+            "en": "construction12 August."
+          }
+        },
+        {
+          "url": "https://gronn.studio/projecten/terras-geulle/T02.jpg",
+          "alt": "Het smalle pad van betontegels langs de gevel en de schutting, strak uitgelijnd tot achter in de tuin.",
+          "onderschrift": null
+        },
+        {
+          "url": "https://gronn.studio/projecten/terras-geulle/T04.jpg",
+          "alt": "Het tegelpad vanaf de andere kant, doorlopend tot aan de achterdeur onder de overkapping.",
+          "onderschrift": null
+        },
+        {
+          "url": "https://gronn.studio/projecten/terras-geulle/T03.jpg",
+          "alt": "Nick staat op het nieuwe tegelpad, handen in de zij, met een schop en een waterpas bij de hand.",
+          "onderschrift": {
+            "nl": "uitvoeringKlaar, na twee dagen.",
+            "en": "constructionDone, after two days."
+          }
+        }
+      ]
+    },
+    {
+      "slug": "parkeerplaats-beek",
+      "url": "https://gronn.studio/werk/parkeerplaats-beek",
+      "titel": {
+        "nl": "Een parkeerplaats van 77 m² in halfsteens.",
+        "en": "A parking area of 77 m² in stretcher bond."
+      },
+      "intro": {
+        "nl": "Van tuin naar parkeerplaats, klinker voor klinker in halfsteensverband.",
+        "en": "From garden to parking area, paver by paver in stretcher bond."
+      },
+      "type": {
+        "nl": "Bestrating",
+        "en": "Paving"
+      },
+      "plaats": {
+        "nl": "Beek",
+        "en": "Beek"
+      },
+      "datum": {
+        "nl": "Oktober – december 2026",
+        "en": "October – December 2026"
+      },
+      "status": {
+        "nl": "Afgerond",
+        "en": "Completed"
+      },
+      "maten": [
+        {
+          "label": {
+            "nl": "Oppervlak",
+            "en": "Area"
+          },
+          "waarde": {
+            "nl": "circa 77 m²",
+            "en": "about 77 m²"
+          }
+        },
+        {
+          "label": {
+            "nl": "Klinkers",
+            "en": "Pavers"
+          },
+          "waarde": {
+            "nl": "Betonklinkers",
+            "en": "Concrete pavers"
+          }
+        },
+        {
+          "label": {
+            "nl": "Verband",
+            "en": "Pattern"
+          },
+          "waarde": {
+            "nl": "Halfsteensverband",
+            "en": "Stretcher bond"
+          }
+        },
+        {
+          "label": {
+            "nl": "Kleur",
+            "en": "Colour"
+          },
+          "waarde": {
+            "nl": "Rood en grijs, antraciet rand",
+            "en": "Red and grey, anthracite border"
+          }
+        }
+      ],
+      "quotes": [],
+      "reviews": [],
+      "inleiding": [
+        {
+          "nl": "Bij een kapsalon in Beek moest een deel van de tuin plaatsmaken voor parkeerplaatsen. In oktober ging de grond eruit, met een minigraver en pas na een KLIC-melding, en de planten die er stonden gingen mee.",
+          "en": "At a hair salon in Beek, part of the garden had to make way for parking spaces. In October the soil came out, with a mini excavator and only after a KLIC notification, and the plants that stood there went with it."
+        },
+        {
+          "nl": "De klant koos rode en grijze betonklinkers door elkaar, met een rand van antraciet, gelegd in halfsteensverband. In december was het klaar, met een beplante border langs de rand.",
+          "en": "The client chose red and grey concrete pavers mixed, with an anthracite border, laid in stretcher bond. It was finished in December, with a planted border along the edge."
+        }
+      ],
+      "stappen_periode": {
+        "nl": "Oktober – december 2026",
+        "en": "October – December 2026"
+      },
+      "stappen": [
+        {
+          "datum": {
+            "nl": "Oktober",
+            "en": "October"
+          },
+          "titel": {
+            "nl": "KLIC-melding, dan graven",
+            "en": "KLIC notification, then digging"
+          },
+          "tekst": {
+            "nl": "Een deel van de tuin afgegraven met de minigraver; de struiken kwamen er met kluit uit.",
+            "en": "Part of the garden dug out with the mini excavator; the shrubs came out with their root balls."
+          },
+          "fotos": []
+        },
+        {
+          "datum": {
+            "nl": "Oktober",
+            "en": "October"
+          },
+          "titel": {
+            "nl": "Ondergrond verdichten met de trilplaat",
+            "en": "Compacting the ground with the plate compactor"
+          },
+          "tekst": {
+            "nl": "Tussen gespannen draden, zodat het vlak straks op hoogte en op afschot ligt.",
+            "en": "Between taut lines, so the surface ends up at the right height and fall."
+          },
+          "fotos": [
+            "https://gronn.studio/projecten/parkeerplaats-beek/P04.jpg"
+          ]
+        },
+        {
+          "datum": {
+            "nl": "December",
+            "en": "December"
+          },
+          "titel": {
+            "nl": "Zandbed en de antraciet rand",
+            "en": "Sand bed and the anthracite border"
+          },
+          "tekst": null,
+          "fotos": [
+            "https://gronn.studio/projecten/parkeerplaats-beek/P05.jpg"
+          ]
+        },
+        {
+          "datum": {
+            "nl": "December",
+            "en": "December"
+          },
+          "titel": {
+            "nl": "Het vlak, rood en grijs door elkaar",
+            "en": "The field, red and grey mixed"
+          },
+          "tekst": {
+            "nl": "In halfsteensverband, klinker voor klinker vanaf de stapels.",
+            "en": "In stretcher bond, paver by paver from the stacks."
+          },
+          "fotos": [
+            "https://gronn.studio/projecten/parkeerplaats-beek/P02.jpg"
+          ]
+        },
+        {
+          "datum": {
+            "nl": "December",
+            "en": "December"
+          },
+          "titel": {
+            "nl": "De border langs de rand",
+            "en": "The border along the edge"
+          },
+          "tekst": {
+            "nl": "Siergrassen en vetmuur, afgedekt met boomschors.",
+            "en": "Ornamental grasses and pearlwort, covered with bark mulch."
+          },
+          "fotos": [
+            "https://gronn.studio/projecten/parkeerplaats-beek/E03.jpg",
+            "https://gronn.studio/projecten/parkeerplaats-beek/P03.jpg",
+            "https://gronn.studio/projecten/parkeerplaats-beek/P04.jpg",
+            "https://gronn.studio/projecten/parkeerplaats-beek/P02.jpg",
+            "https://gronn.studio/projecten/parkeerplaats-beek/P05.jpg",
+            "https://gronn.studio/projecten/parkeerplaats-beek/E05.jpg"
+          ]
+        }
+      ],
+      "hergebruik": [
+        {
+          "nl": "Wat eruit kwam, gaat niet weg",
+          "en": "What came out doesn't go to waste"
+        },
+        {
+          "nl": "De struiken die op deze plek stonden, gingen niet de container in. Ze kwamen er met de minigraver uit, met kluit en al, en gingen mee op de aanhanger om ergens anders opnieuw te groeien.",
+          "en": "The shrubs that stood here did not go into the skip. They came out with the mini excavator, root ball and all, and went onto the trailer to grow again somewhere else."
+        },
+        {
+          "nl": "Ook de lege big bags van het zand gaan mee, voor de volgende klus. Wat nog goed is, gebruik ik opnieuw.",
+          "en": "The empty big bags from the sand come along too, for the next job. What is still good, I use again."
+        }
+      ],
+      "afsluiting": [
+        {
+          "nl": "Strak liggen begint onder de klinker",
+          "en": "Lying straight starts beneath the paver"
+        },
+        {
+          "nl": "Een oprit, parkeerplek of pad dat strak moet liggen? Vertel wat er nu ligt en wat je wilt; dan kijk ik of en wanneer het past.",
+          "en": "A driveway, parking space or path that needs to lie straight? Tell me what's there now and what you want; then I'll see whether and when it fits."
+        },
+        {
+          "nl": "Bespreek jouw bestrating",
+          "en": "Discuss your paving"
+        }
+      ],
+      "fotos": [
+        {
+          "url": "https://gronn.studio/projecten/parkeerplaats-beek/P01.jpg",
+          "alt": "Het vlak van rode en grijze klinkers in halfsteensverband met een rand van antraciet, onder een blauwe lucht, met een loods en pampagras op de achtergrond.",
+          "onderschrift": null
+        },
+        {
+          "url": "https://gronn.studio/projecten/parkeerplaats-beek/E02.jpg",
+          "alt": "De afgeronde parkeerplaats vanaf de weg: rode en grijze klinkers met antraciet banen en een dubbele antraciet rand langs het asfalt, daarachter de border en een beukenhaag.",
+          "onderschrift": null
+        },
+        {
+          "url": "https://gronn.studio/projecten/parkeerplaats-beek/E04.jpg",
+          "alt": "De klinkers van dichtbij: antraciet banen verdelen het rood met grijze vlak, met zand nog in de voegen.",
+          "onderschrift": null
+        },
+        {
+          "url": "https://gronn.studio/projecten/parkeerplaats-beek/E01.jpg",
+          "alt": "De hoek van het vlak in de zon: de antraciet baan loopt de hoek om, met daarachter de border in boomschors en het bord van GRØNN.",
+          "onderschrift": null
+        },
+        {
+          "url": "https://gronn.studio/projecten/parkeerplaats-beek/P04.jpg",
+          "alt": "Nick, van achteren in een groene GRØNN-trui en met gehoorbescherming, verdicht de ondergrond met een trilplaat tussen de gespannen draden.",
+          "onderschrift": {
+            "nl": "uitvoering",
+            "en": "construction"
+          }
+        },
+        {
+          "url": "https://gronn.studio/projecten/parkeerplaats-beek/P05.jpg",
+          "alt": "Nick lacht in de camera met een thermosbeker in de hand, achter hem het half gelegde vlak in halfsteensverband en stapels klinkers.",
+          "onderschrift": {
+            "nl": "uitvoering",
+            "en": "construction"
+          }
+        },
+        {
+          "url": "https://gronn.studio/projecten/parkeerplaats-beek/P02.jpg",
+          "alt": "Overzicht vanaf de weg: het vlak is grotendeels gelegd, met stapels klinkers, een steekwagen en een rij nog open stroken aan de voorkant.",
+          "onderschrift": {
+            "nl": "uitvoering",
+            "en": "construction"
+          }
+        },
+        {
+          "url": "https://gronn.studio/projecten/parkeerplaats-beek/E03.jpg",
+          "alt": "De border langs de klinkers: zilvergrijze planten, jonge siergrassen en een rij vetmuur in boomschors, met een roestbruine stalen rand en het bord van GRØNN.",
+          "onderschrift": null
+        },
+        {
+          "url": "https://gronn.studio/projecten/parkeerplaats-beek/P03.jpg",
+          "alt": "Laag ochtendlicht over het halfsteensverband, met een richtdraad en stapels klinkers langs de rand.",
+          "onderschrift": null
+        },
+        {
+          "url": "https://gronn.studio/projecten/parkeerplaats-beek/E05.jpg",
+          "alt": "De parkeerplaats van opzij, met de betonnen opsluitband langs de oprit en de border erachter.",
+          "onderschrift": null
+        },
+        {
+          "url": "https://gronn.studio/projecten/parkeerplaats-beek/P06.jpg",
+          "alt": "Een aanhanger vol met uitgegraven struiken en een conifeer, plus opgevouwen lege big bags, naast een beukenhaag in herfstkleur.",
+          "onderschrift": {
+            "nl": "uitvoering",
+            "en": "construction"
+          }
+        }
+      ]
+    }
+  ]
+}
