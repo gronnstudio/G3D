@@ -36,3 +36,6 @@ Spreek Nederlands met Nick. De opdracht zelf staat in `MASTERPROMPT.md`.
 
 ## Downloads
 20. Voor dit project mogen gratis CC0-bestanden van polyhaven.com worden gedownload, tot 10 GB in totaal, naar `blender/assets/`. Voor andere bronnen eerst vragen.
+
+## Verbruik
+21. **Limiet bijna bereikt? Sla alles op, push, en plan zelf een hervatting in** kort na het moment waarop het verbruik weer vrijkomt. Ga dan verder waar het werk stopte, zonder dat Nick erom hoeft te vragen. Koop nooit extra verbruik en zet het niet aan. Beslissingen die op Nick wachten, blijven wachten.
