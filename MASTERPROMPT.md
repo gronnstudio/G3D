@@ -149,5 +149,6 @@ Een echte tuin op ooghoogte, geen maquette. Stapstenen leiden langs een border v
 - [x] Gescande modellen en materialen (`node blender/haal-assets.mjs`)
 - [x] Tuinwereld met zomerlicht, vier teststandpunten (`docs/beelden/`)
 - [ ] Borderbloemen geschikt maken voor dichtbij
-- [ ] Akkoord van Nick op de sfeer, daarna de camerarit
+- [x] Akkoord van Nick op de sfeer (24 december 2026)
+- [ ] Camerapad, ruwe voorvertoning en daarna de camerarit in volle kwaliteit
 - [ ] Site, tests en preview
