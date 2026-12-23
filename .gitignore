@@ -8,3 +8,4 @@ blender/uit/
 blender/assets/
 blender/renders/
 *.log
+__pycache__/

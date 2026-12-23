@@ -128,7 +128,7 @@ De opdracht hierboven is het vertrekpunt. Wijkt iets hieronder daarvan af, dan g
 - Tekst, menu en alle pagina's blijven gewone HTML en werken ook zonder JavaScript.
 
 ## Concept
-Een tuin op een plint van 14 bij 9 meter, open in doorsnede: teelaarde, löss en Maasgrind, de bodem van Stein. Twee niveaus met een muur van mergel, een vijver precies op de snede, een eiken vlonder, een kleine kas en vijf stapstenen voor de vijf stappen van de werkwijze.
+Een echte tuin op ooghoogte, geen maquette. Stapstenen leiden langs een border vol zomerbloei naar een vijver met keien en waterlelies, een vlonder en een muur van mergel, omsloten door een beukenhaag. Het script is `blender/wereld.py`. De eerdere proefopstelling op een plint (`blender/tuin.py`) is vervallen.
 
 ## Geleerd uit de video's
 - Geef een voorbeeld om mee te vergelijken, geen losse omschrijving.
@@ -137,9 +137,17 @@ Een tuin op een plint van 14 bij 9 meter, open in doorsnede: teelaarde, löss en
 - Houd de lucht en het licht apart instelbaar. Maak aarde ruw en laat haar niet glimmen.
 - Zware modellen dicht bij de camera, lichte versies verder weg. Wat buiten beeld valt, wordt niet gerenderd.
 
+## Geleerd bij het bouwen
+- Regel de zichtbare lucht en het licht dat ze geeft apart. Een lichte lucht overstemt de zon en haalt alle schaduw weg.
+- Gescande materialen verstoppen hun kleur soms in een nodegroep. Corrigeer dus direct achter de kleurfoto.
+- Losse graspollen geven een kaal gazon. Bundel ze tot zoden van 30 cm en leg die om de 17 cm.
+- Laat alleen planten samen bloeien die dat in het echt ook doen.
+- Zelfgemaakte bloemen werken op afstand, niet van dichtbij.
+
 ## Voortgang
-- [x] Kanalen bestudeerd, merk en live site uitgelezen
-- [x] Proefopstelling van de tuin in Blender: maten, hoogtes, vijver, muur, kas en looproute (`blender/tuin.py`). De planten hierin zijn plaatshouders.
-- [ ] Gescande modellen en materialen
-- [ ] Camerarit
+- [x] Kanalen bestudeerd, merk en live site uitgelezen (`content/bron/`, Nederlands en Engels)
+- [x] Gescande modellen en materialen (`node blender/haal-assets.mjs`)
+- [x] Tuinwereld met zomerlicht, vier teststandpunten (`docs/beelden/`)
+- [ ] Borderbloemen geschikt maken voor dichtbij
+- [ ] Akkoord van Nick op de sfeer, daarna de camerarit
 - [ ] Site, tests en preview

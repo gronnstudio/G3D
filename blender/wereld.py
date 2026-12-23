@@ -159,6 +159,15 @@ def bijkleuren(soort, tint, verz, licht):                            # scans op 
             l.new(t.outputs[0], h.inputs['Color']); [l.new(h.outputs[0], d_) for d_ in doel]
 bijkleuren('gras', .515, 1.12, 1.9); bijkleuren('varen', .51, 1., 1.15); bijkleuren('zwerf', .5, .45, 1.15); bijkleuren('boom', .505, 1.05, 1.35)
 for k in ('boom2', 'boom3'): bijkleuren(k, .51, .95, 1.2)
+def zode(i, n, maat, laag, hoog_):                                   # één graszode van losse pollen: licht voor het geheugen, dicht voor het oog
+    kort = [o for o in LIB['gras'] if .035 < o.dimensions.z < .16] or LIB['gras']; V, F, U, k0 = [], [], [], 0; mats = kort[0].data.materials[0]
+    for _ in range(n):
+        o = kort[int(rng.integers(len(kort)))]; me = o.data; c_ = np.empty(len(me.vertices) * 3); me.vertices.foreach_get('co', c_); c_ = c_.reshape(-1, 3) * np.array(o.scale); h_ = max(np.ptp(c_[:, 2]), .01); s_ = rng.uniform(laag, hoog_) / h_
+        c_[:, :2] -= c_[:, :2].mean(0); a_ = rng.uniform(0, 6.283); R = np.array([[math.cos(a_), -math.sin(a_), 0], [math.sin(a_), math.cos(a_), 0], [0, 0, 1]]); w_ = c_ * [min(s_, 1.3), min(s_, 1.3), s_] @ R.T; w_[:, 2] -= w_[:, 2].min(); w_[:, 0] += rng.uniform(-maat, maat) / 2; w_[:, 1] += rng.uniform(-maat, maat) / 2
+        uv = me.uv_layers.active.data; V.append(w_)
+        for g in me.polygons: F.append([q + k0 for q in g.vertices]); U += [uv[q].uv[:] for q in g.loop_indices]
+        k0 += len(w_)
+    me = bpy.data.meshes.new(f'zode.{i}'); me.from_pydata(np.concatenate(V).tolist(), [], F); me.uv_layers.new(name='UVMap').data.foreach_set('uv', np.array(U, np.float32).ravel()); me.materials.append(mats); me.update(); return bpy.data.objects.new(f'zode.{i}', me)
 def haagblok():                                                       # beukenhaag: 1 meter breed, 2 meter hoog, losse blaadjes
     q = planten.Plant(); n_ = 5200; vl = rng.random(n_); a_ = np.c_[rng.uniform(-.56, .56, n_), rng.uniform(0, 2.05, n_), np.where(rng.random(n_) < .5, -.32, .32) + rng.normal(size=n_) * .055]; nm = np.c_[np.zeros(n_), np.full(n_, .25), np.sign(a_[:, 2])]
     top = vl < .2; a_[top, 1] = 2.03 + rng.normal(size=top.sum()) * .05; a_[top, 2] = rng.uniform(-.34, .34, top.sum()); nm[top] = [0, 1, 0]; a_ += rng.normal(size=a_.shape) * .025
@@ -239,8 +248,8 @@ zet('gieter', 3.35, 5.8, 1., .176, 2.2, 0); tik('strooien ' + str(TEL))
 
 # ------------------------------------------------------------------ licht, camera en rendering
 wl = bpy.data.worlds.new('lucht'); S.world = wl; wl.use_nodes = True; n, l = wl.node_tree.nodes, wl.node_tree.links; bgk = next(q for q in n if q.type == 'BACKGROUND')
-L = dict(goud=('evening_meadow', 1.5, 9.0, (1., .80, .56), 36, -62), dag=('suburban_garden', 1.0, 3.5, (1., .93, .84), 42, -50))[LICHT]
-e = n.new('ShaderNodeTexEnvironment'); e.image = bpy.data.images.load(os.path.join(A, 'licht', L[0] + '.exr')); l.new(e.outputs[0], bgk.inputs[0]); bgk.inputs[1].default_value = L[1]
+L = dict(goud=('evening_meadow', .42, 26.0, (1., .79, .54), 33, -66), dag=('suburban_garden', 1.0, 3.5, (1., .93, .84), 42, -50))[LICHT]
+e = n.new('ShaderNodeTexEnvironment'); e.image = bpy.data.images.load(os.path.join(A, 'licht', L[0] + '.exr')); l.new(e.outputs[0], bgk.inputs[0]); lpw = n.new('ShaderNodeLightPath'); mw = n.new('ShaderNodeMapRange'); mw.inputs['To Min'].default_value = L[1]; mw.inputs['To Max'].default_value = 1.25 if LICHT == 'goud' else L[1]; l.new(lpw.outputs['Is Camera Ray'], mw.inputs[0]); l.new(mw.outputs[0], bgk.inputs[1])   # de lucht die je ziet staat los van het licht dat ze geeft
 z = bpy.data.objects.new('zon', bpy.data.lights.new('zon', 'SUN')); z.data.energy = L[2]; z.data.color = L[3]; z.data.angle = math.radians(.8); S.collection.objects.link(z)
 hg, az = math.radians(L[4]), math.radians(L[5]); richt = Vector((math.sin(az) * math.cos(hg), math.cos(az) * math.cos(hg), math.sin(hg))); z.rotation_euler = richt.to_track_quat('Z', 'Y').to_euler()
 CAMS = dict(entree=((-1.75, -7.6, 1.45), (.1, 2.2, .35), 28), oever=((-1.5, -1.3, .75), (2.2, 3.0, .0), 32), boven=((-1.5, -9., 9.), (.5, 2.5, 0), 26), border=((-1.9, 1.5, 1.2), (-5.6, 3.6, .55), 35))
@@ -250,8 +259,9 @@ S.render.use_simplify = True; cy.texture_limit_render = '2048' if BREED > 1300 e
 S.render.resolution_x = BREED; S.render.resolution_y = BREED * 9 // 16; S.view_settings.view_transform = 'AgX'
 try: S.view_settings.look = 'AgX - Medium High Contrast'
 except TypeError as f_: print(f_)
-S.view_settings.exposure = .45; S.render.image_settings.file_format = 'PNG'; os.makedirs(os.path.join(HIER, 'renders'), exist_ok=True)
+S.view_settings.exposure = .25; S.render.image_settings.file_format = 'PNG'; os.makedirs(os.path.join(HIER, 'renders'), exist_ok=True)
 if 'bewaar' in arg: bpy.ops.wm.save_as_mainfile(filepath=os.path.join(HIER, 'wereld.blend'), compress=True)
+if 'zonproef' in arg: l.remove(bgk.inputs[1].links[0]); bgk.inputs[1].default_value = 0; print('ZON', tuple(richt), tuple(z.matrix_world.to_3x3().col[2]), z.data.energy)
 for naam in CAM.split(','):
     p0, p1, lens = CAMS[naam]; c.location = p0; c.rotation_euler = (Vector(p1) - Vector(p0)).to_track_quat('-Z', 'Y').to_euler(); c.data.lens = lens
     c.data.dof.use_dof = naam != 'boven'; c.data.dof.focus_distance = (Vector(p1) - Vector(p0)).length * .75; c.data.dof.aperture_fstop = 5.6
