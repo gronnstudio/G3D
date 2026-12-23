@@ -119,6 +119,7 @@ De opdracht hierboven is het vertrekpunt. Wijkt iets hieronder daarvan af, dan g
 - Hyperrealistische wereld, op het niveau van roe.num77 en Mr omi. Tijd en rekenkracht zijn geen bezwaar.
 - Niets uit vorige projecten gebruiken.
 - Higgsfield alleen spaarzaam en na overleg over de kosten.
+- De websiteregels in `docs/regels-website.md` gelden, met extra routes `/shop` en `/merk` en een NL/EN-schakelaar.
 
 ## Gekozen techniek
 - De camerarit wordt in Blender (Cycles) gerenderd en in de browser aan het scrollen gekoppeld. Live 3D in de browser haalt dit niveau niet.

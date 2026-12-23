@@ -29,3 +29,10 @@ Spreek Nederlands met Nick. De opdracht zelf staat in `MASTERPROMPT.md`.
 15. De camera gaat nooit door planten, stenen of voorwerpen heen en duikt niet onder water.
 16. Het waterpeil is overal gelijk. Planten blijven op hun plaats staan.
 17. Veel rust en weinig tekst. Tekst staat nooit over planten.
+
+## Website
+18. **Lees `docs/regels-website.md` voordat je aan de site werkt.** Dat zijn Nicks vaste regels voor routes, merk, taal, weergave en 3D. Botsen ze met de masterprompt, dan gaan deze regels voor.
+19. De gerenderde camerarit is het hoofdbeeld. Daarnaast staat er op `/plattegrond`, `/vijvers` en `/tuinen` een lichtere draaibare 3D-weergave in Three.js. 3D mag tekst en navigatie nooit blokkeren.
+
+## Downloads
+20. Voor dit project mogen gratis CC0-bestanden van polyhaven.com worden gedownload, tot 10 GB in totaal, naar `blender/assets/`. Voor andere bronnen eerst vragen.
