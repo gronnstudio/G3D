@@ -148,6 +148,7 @@ Een echte tuin op ooghoogte, geen maquette. Stapstenen leiden langs een border v
 - Telefoons krijgen een eigen staande uitsnede. Een brede foto bijsnijden in de browser kost onnodig data.
 - Regels in `.vercelignore` zonder schuine streep vooraan gelden in elke map: `bron` liet ook `content/bron` weg.
 - `$$` in de vervangtekst van JavaScript `replace` wordt `$`. Geef de vervanging als functie mee.
+- Laat de rit altijd stoppen op een bestaand beeld. Stilstaan tussen twee beelden geeft een dubbel beeld.
 - Beeldsnelheid meten kan alleen als het browservenster zichtbaar is.
 
 ## Voortgang
@@ -157,8 +158,8 @@ Een echte tuin op ooghoogte, geen maquette. Stapstenen leiden langs een border v
 - [x] Borderbloemen geschikt gemaakt voor dichtbij
 - [x] Akkoord van Nick op de sfeer (24 december 2026)
 - [x] Camerapad: 0 van 241 beelden raken iets, kleinste afstand 0,52 m; ruwe voorvertoning staat in de site
-- [ ] Eindrender loopt (`sh blender/alles.sh`, hervatbaar): de acht groei- en seizoensbeelden zijn klaar en geplaatst (circa 4 minuten per beeld), nu de 241 beelden van de rit
+- [ ] Eindrender loopt (`sh blender/alles.sh`, hervatbaar): de acht groei- en seizoensbeelden zijn klaar en geplaatst (circa 4 minuten per beeld), nu de 241 beelden van de rit. De eerste 31 (stap 8) staan scherp in de site
 - [x] Site met alle routes, NL/EN, camerarit, 3D-maquette, Blueprint, zoeken en instellingen
 - [x] Preview op Vercel, tak `preview`: https://gronn-g3d-git-preview-gronn.vercel.app
-- [ ] Eindbeelden in de site zetten en opnieuw controleren
+- [ ] Fijnere stappen (4, 2, 1) in de site zetten en opnieuw controleren
 - [ ] Openstaande tests, zie `docs/overdracht.md`

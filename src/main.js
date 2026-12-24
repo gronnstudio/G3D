@@ -22,7 +22,7 @@ const doek = $('#beeld canvas'), klein = innerWidth < 900; let rit = null
 const spaar = navigator.connection?.saveData, body = D.body
 if (doek && $('#beeld img')) {
   try { rit = new Rit(doek, { laatste: G.laatste, map: '/rit', klein, stap: G.stap }) } catch { doek.remove() }
-  if (rit) { rit.nu = rit.doel = +body.dataset.halte; rit.rondom(rit.nu, 0) }
+  if (rit) { rit.nu = rit.doel = rit.rust(+body.dataset.halte); rit.rondom(rit.nu, 0) }
 }
 // plek van de camera op het kaartje: beeld, x, y, richting in graden (zelfde haltes als in blender/wereld.py)
 const PLEK = [[0, .6, 1.4, 0], [32, -1.5, -9, 10], [56, -2, -9.3, 11], [76, -2.2, -7.4, 13], [98, -2.5, -4.6, -10], [116, -2.35, -2.3, -40], [136, -2.05, -2, 9], [156, -1.5, -1.3, 41], [172, -1.62, .9, 52], [188, -1.45, 3.3, 73], [202, -.4, 3, 33], [214, 1, 2, 2], [228, .6, -2.4, 3], [240, .2, -7.6, 4]]
@@ -93,7 +93,7 @@ async function ga (url, { duw = true, y = 0 } = {}) {
   if (beurt !== teller) return
   const nb = nieuw.body, zonder = 'zonderBeeld' in nb.dataset || 'zonderBeeld' in body.dataset; if (uit) await new Promise(r => setTimeout(r, 260)); if (beurt !== teller) return
   if (uit && !zonder) scrollTo(0, Math.min(scrollY, 0))
-  const vlucht = rit && !zonder ? rit.vlieg(+nb.dataset.halte, rustig()) : Promise.resolve(); if (rit && zonder) rit.nu = rit.doel = +nb.dataset.halte
+  const vlucht = rit && !zonder ? rit.vlieg(+nb.dataset.halte, rustig()) : Promise.resolve(); if (rit && zonder) rit.nu = rit.doel = rit.rust(+nb.dataset.halte)
   await Promise.race([vlucht, new Promise(r => setTimeout(r, uit && !zonder ? 950 : 0))]); if (beurt !== teller) return
   hier = u.pathname; for (const k of ['pad', 'halte', 'code']) body.dataset[k] = nb.dataset[k]; 'zonderBeeld' in nb.dataset ? body.dataset.zonderBeeld = '' : delete body.dataset.zonderBeeld
   $('title').replaceWith(D.importNode($('title', nieuw), true)); for (const s of ['meta[name=description]', 'link[rel=canonical]']) { const a = $(s), b = $(s, nieuw); if (a && b) a.replaceWith(D.importNode(b, true)) }

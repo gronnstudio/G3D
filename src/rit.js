@@ -87,16 +87,19 @@ export class Rit {
 
   klaar () { if (this.canvas.dataset.klaar !== 'ja') this.canvas.dataset.klaar = 'ja' }
 
+  // de rit komt altijd tot stilstand op een bestaand beeld, anders blijft er een dubbel beeld staan
+  rust (f) { return Math.max(0, Math.min(this.laatste, Math.round(f / this.maas) * this.maas)) }
+
   // één stap per beeldverversing; dt in seconden
   stap (dt, rustig) {
-    if (this.vlucht) { const v = this.vlucht; v.t = Math.min(1, v.t + dt / v.duur); const e = v.t < .5 ? 4 * v.t ** 3 : 1 - (-2 * v.t + 2) ** 3 / 2; this.nu = v.van + (v.naar - v.van) * e; if (v.t === 1) { this.vlucht = null; v.af() } } else { const k = rustig ? 1 : 1 - Math.exp(-dt * 7); this.nu += (this.doel - this.nu) * k; if (Math.abs(this.doel - this.nu) < .01) this.nu = this.doel }
+    if (this.vlucht) { const v = this.vlucht; v.t = Math.min(1, v.t + dt / v.duur); const e = v.t < .5 ? 4 * v.t ** 3 : 1 - (-2 * v.t + 2) ** 3 / 2; this.nu = v.van + (v.naar - v.van) * e; if (v.t === 1) { this.vlucht = null; v.af() } } else { const k = rustig ? 1 : 1 - Math.exp(-dt * 7); const d = this.rust(this.doel); this.nu += (d - this.nu) * k; if (Math.abs(d - this.nu) < .02) this.nu = d }
     for (const n of ['blauw', 'nacht']) { const v = this[n], d = this[n + 'Doel'], s = rustig ? 1 : dt / 1.3; this[n] = v < d ? Math.min(d, v + s) : Math.max(d, v - s) }
     this.rondom(this.vlucht ? this.vlucht.naar : this.nu); this.teken()
   }
 
   // routewissel: de camera loopt over hetzelfde pad naar de andere plek
   vlieg (naar, rustig) {
-    this.doel = naar; if (rustig || Math.abs(naar - this.nu) < 1) { this.nu = naar; this.vlucht = null; this.rondom(naar, 2); return Promise.resolve() }
+    this.doel = naar = this.rust(naar); if (rustig || Math.abs(naar - this.nu) < 1) { this.nu = naar; this.vlucht = null; this.rondom(naar, 2); return Promise.resolve() }
     this.rondom(naar); return new Promise(af => { this.vlucht?.af(); this.vlucht = { van: this.nu, naar, t: 0, duur: Math.min(1.8, 1.2 + Math.abs(naar - this.nu) / 300), af } })
   }
 }

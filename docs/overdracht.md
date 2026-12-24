@@ -8,7 +8,7 @@
 
 ## Beelden renderen
 - Alles: `sh blender/alles.sh`. Stoppen mag; opnieuw starten gaat verder waar het bleef.
-- Naar de site: `node gereedschap-rit.mjs rit schoon` (de eerste keer, daarna zonder `schoon`), dan `npm run build`.
+- Naar de site: `node gereedschap-rit.mjs rit`, dan `npm run build`. Doe dit alleen als een hele stap klaar is (61, 121 of 241 beelden); bij een halve stap vraagt de site naar beelden die er nog niet zijn.
 
 ## Getest op 24 december 2026 (lokaal, ingebouwde browser)
 - Alle routes, directe adressen, terug en vooruit met behoud van plek, taalwissel, zoeken, sneltoetsen, 404
