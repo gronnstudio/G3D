@@ -157,7 +157,7 @@ Een echte tuin op ooghoogte, geen maquette. Stapstenen leiden langs een border v
 - [x] Borderbloemen geschikt gemaakt voor dichtbij
 - [x] Akkoord van Nick op de sfeer (24 december 2026)
 - [x] Camerapad: 0 van 241 beelden raken iets, kleinste afstand 0,52 m; ruwe voorvertoning staat in de site
-- [ ] Eindrender loopt (`sh blender/alles.sh`, hervatbaar): eerst acht groei- en seizoensbeelden, dan 241 beelden van de rit
+- [ ] Eindrender loopt (`sh blender/alles.sh`, hervatbaar): de acht groei- en seizoensbeelden zijn klaar en geplaatst (circa 4 minuten per beeld), nu de 241 beelden van de rit
 - [x] Site met alle routes, NL/EN, camerarit, 3D-maquette, Blueprint, zoeken en instellingen
 - [x] Preview op Vercel, tak `preview`: https://gronn-g3d-git-preview-gronn.vercel.app
 - [ ] Eindbeelden in de site zetten en opnieuw controleren

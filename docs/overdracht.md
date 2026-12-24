@@ -15,6 +15,7 @@
 - Geen horizontale overloop op 390, 768 en 1024 px; hoofdpagina's bekeken op 1440 en 390 px
 - Licht, donker, Blueprint, tekst op 150%, minder beweging, leesbaar zonder JavaScript
 - Formulier maakt het juiste WhatsApp-bericht; geluid start pas na een klik
+- Acht groei- en seizoensbeelden in volle kwaliteit bekeken en geplaatst; alle beeldverwijzingen nagelopen
 - Startpagina lokaal op 768 px: grootste beeld na 0,7 s, geen verschuiving van de opmaak
 
 ## Nog niet getest

@@ -53,7 +53,7 @@ ${t('a', L('Naar de inhoud', 'Skip to content'), 'class="overslaan" href="#inhou
 <script>if(document.documentElement.lang==='en')for(const e of document.querySelectorAll('[data-en]')){e.dataset.nl=e.tagName==='META'?e.content:e.textContent;e.tagName==='META'?e.content=e.dataset.en:e.textContent=e.dataset.en}</script>
 </body></html>`
 }
-for (const p of PAGINAS) { const f = p.pad === '/' ? 'dist/index.html' : p.pad === '/404' ? 'dist/404.html' : `dist${p.pad}/index.html`; mkdirSync(f.replace(/\/[^/]*$/, ''), { recursive: true }); writeFileSync(f, pagina(p)) }
+for (const p of PAGINAS) { const f = p.pad === '/' ? 'dist/index.html' : p.pad === '/404' ? 'dist/404.html' : `dist${p.pad}/index.html`; mkdirSync(f.replace(/\/[^/]*$/, ''), { recursive: true }); writeFileSync(f, pagina(p).replace(/(\/rit\/[gk]\/)(\d{4})(?=\.webp)/g, (_, m, n) => m + String(ritten.reduce((x, y) => Math.abs(y - n) < Math.abs(x - n) ? y : x, 1e6)).padStart(4, '0'))) }
 writeFileSync('dist/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${PAGINAS.filter(p => !p.verborgen).map(p => `<url><loc>${BASIS}${p.pad}</loc></url>`).join('')}</urlset>`)
 writeFileSync('dist/robots.txt', PREVIEW ? 'User-agent: *\nDisallow: /\n' : `User-agent: *\nAllow: /\nSitemap: ${BASIS}/sitemap.xml\n`)
 console.log(`${PAGINAS.length} pagina's, ${ritten.length} beelden van de rit (stap ${stap})`)
