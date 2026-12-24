@@ -161,7 +161,8 @@ Een echte tuin op ooghoogte, geen maquette. Stapstenen leiden langs een border v
 - [ ] Eindrender loopt (`sh blender/alles.sh`, hervatbaar): de acht groei- en seizoensbeelden zijn klaar en geplaatst (circa 4 minuten per beeld), nu de 241 beelden van de rit. De eerste 121 (stap 2) staan scherp in de site
 - [x] Proef: een steenrode heidelibel vliegt mee op de homepage (`src/libel.js`, live 3D over de gerenderde rit). Hij gebruikt hetzelfde camerapad als Blender (`src/baan.js`), rust op een lisdodde rond beeld 184 en zoekt zelf een plek waar geen tekst of knop staat. Nick wilde hem kleiner en natuurlijker: hij neemt nu zelf besluiten (stilhangen, wegschieten, landen) en volgt de scroll alleen op afstand. Geleerd: koppel een dier nooit star aan de scroll, geef het een doel en laat het er zelf heen vliegen
 - [x] Lisdodde, kattenstaart, gele lis en waterlelie opnieuw gemodelleerd uit echte plantdelen (`blender/oever.py`), op dezelfde plek en met dezelfde top, zodat de libel er nog op rust. Geleerd: laat de oude plaatshouder het toeval blijven verbruiken, dan verschuift er verder niets in de tuin; en neem bij een deelrender ook de omtrek van de oude plant mee, anders blijven er resten staan
-- [ ] De hele rit en de acht momentbeelden met deze planten renderen (`sh blender/alles.sh`, loopt), omzetten en publiceren
+- [x] De eerste helft van de rit (121 even beelden) en de acht momentbeelden met deze planten: gerenderd, nagekeken, omgezet en gepubliceerd (24 december)
+- [ ] De 120 oneven beelden renderen (`sh blender/alles.sh`, loopt), nakijken, omzetten naar 241 beelden, geheugen en laadtijd meten, publiceren
 - Geleerd: test tekstgrootte 150% ook op een breed scherm. Mediaquery's groeien niet mee met de tekst, daardoor viel het logo uit de menubalk
 - [x] Site met alle routes, NL/EN, camerarit, 3D-maquette, Blueprint, zoeken en instellingen
 - [x] Preview op Vercel, tak `preview`: https://gronn-g3d-git-preview-gronn.vercel.app
