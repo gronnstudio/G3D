@@ -41,28 +41,25 @@ function beeldBij (y) { if (!ankers.length) return +body.dataset.halte; if (y <=
 
 let lenis = null
 function rol () { if (lenis) { lenis.destroy(); lenis = null } if (!rustig() && matchMedia('(pointer:fine)').matches) lenis = new Lenis({ lerp: .11, anchors: { offset: -72 }, prevent: e => !!e.closest?.('dialog') }) }
-// het eerste venster laat het midden van het beeld zien: het beeld schuift mee tot het venster vol in beeld is
-const lagen = $$('#beeld img,#beeld>canvas'), BALK = 72; let schuifNu = -1
-function schuif () { const r = $('.raam'), y = r && !main.classList.contains('weg') ? Math.max(0, Math.min(innerHeight, r.getBoundingClientRect().top - BALK)) * .62 : 0; if (Math.abs(y - schuifNu) < .3) return; schuifNu = y; for (const l of lagen) l.style.transform = y ? `translate3d(0,${y.toFixed(1)}px,0)` : '' }
 const main = $('#inhoud'), modellen = new Set(); let vorige = performance.now(), zichtbaar = true
 function lus (nu) {
   const dt = Math.min(.05, (nu - vorige) / 1000); vorige = nu; lenis?.raf(nu)
   if (rit && !('zonderBeeld' in body.dataset)) {
     if (!rit.vlucht && !bezig) { const f = beeldBij(scrollY); rit.doel = rustig() ? Math.round(f / 40) * 40 === f ? f : dichtst(f) : f }
-    const r = $('.raam,.halte') ; if (rit.vlucht || !r || inBeeld) { rit.stap(dt, rustig()); wijs(rit.nu); schuif() }
+    rit.stap(dt, rustig()); wijs(rit.nu)
   }
   for (const m of modellen) m.stap(dt)
   if (zichtbaar) requestAnimationFrame(lus)
 }
 // bij minder beweging springt het beeld van halte naar halte in plaats van te rijden
 function dichtst (f) { const h = ankers.map(a => a[1]); return h.length ? h.reduce((a, b) => Math.abs(b - f) < Math.abs(a - f) ? b : a) : f }
-let inBeeld = true; const kijk = new IntersectionObserver(l => { for (const e of l) e.isIntersecting ? gezien.add(e.target) : gezien.delete(e.target); inBeeld = gezien.size > 0 }), gezien = new Set()
+const kijk = new IntersectionObserver(l => { for (const e of l) e.isIntersecting ? gezien.add(e.target) : gezien.delete(e.target); $('.beeld-info')?.classList.toggle('uit', !gezien.size) }), gezien = new Set()
 D.addEventListener('visibilitychange', () => { const w = zichtbaar; zichtbaar = !D.hidden; if (zichtbaar && !w) { vorige = performance.now(); requestAnimationFrame(lus) } geluid.stil(D.hidden) })
 
 // ------------------------------------------------------------------ inhoud tot leven brengen
 let ruim = []
 function leef () {
-  ruim.forEach(f => f()); ruim = []; modellen.clear(); kijk.disconnect(); gezien.clear(); $$('.raam,.halte').forEach(e => kijk.observe(e))
+  ruim.forEach(f => f()); ruim = []; modellen.clear(); kijk.disconnect(); gezien.clear(); $$('.opening,.raam,.halte').forEach(e => kijk.observe(e))
   for (const r of $$('.reeks')) {
     const s = $('input', r), kn = $$('[data-stand]', r); let anim = 0
     const zet = v => { r.style.setProperty('--stand', v); s.value = v; const n = Math.round(v); kn.forEach((k, i) => k.setAttribute('aria-pressed', i === n)); s.setAttribute('aria-valuetext', kn[n].textContent) }
@@ -76,9 +73,12 @@ function leef () {
   const f = $('[data-formulier]')
   if (f) { const o = new URLSearchParams(location.search).get('onderwerp'); if (o && [...f.Onderwerp.options].some(q => q.value === o)) f.Onderwerp.value = o
     f.addEventListener('submit', e => { e.preventDefault(); const kies = n => f[n].selectedOptions[0].textContent, r = [en() ? 'Hi Nick,' : 'Hoi Nick,', '', f.Bericht.value.trim(), '', `${en() ? 'About' : 'Onderwerp'}: ${kies('Onderwerp')}`]; if (f.Budget.value) r.push(`Budget: ${kies('Budget')}`); if (f.Plaats.value) r.push(`${en() ? 'Town' : 'Plaats'}: ${f.Plaats.value.trim()}`); r.push('', f.Naam.value.trim()); const t = encodeURIComponent(r.join('\n')); if (e.submitter?.value === 'mail') location.href = `mailto:hello@gronn.studio?subject=${encodeURIComponent((en() ? 'Introduction: ' : 'Kennismaken: ') + kies('Onderwerp'))}&body=${t}`; else open('https://wa.me/31618118014?text=' + t, '_blank', 'noopener') }) }
-  if (body.dataset.pad === '/' && rit && !spaar) { let af = false; ruim.push(() => { af = true }); const start = async () => { try { if (af) return; const { libel } = await import('./libel.js'); if (af) return; const m = await libel({ rit, rustig, klein, blauw: () => R.dataset.weergave === 'blueprint' }); if (af) return m.weg(); modellen.add(m); ruim.push(() => m.weg()) } catch (f) { console.info('De libel is niet beschikbaar.', f.message) } }; (window.requestIdleCallback || setTimeout)(start, { timeout: 4000 }) }
+  if (body.dataset.pad === '/' && rit && !spaar) { let af = false; ruim.push(() => { af = true }); const start = async () => { try { if (af) return; const { libel } = await import('./libel.js'); if (af) return; const m = await libel({ rit, rustig, klein, stilte, blauw: () => R.dataset.weergave === 'blueprint' }); if (af) return m.weg(); modellen.add(m); ruim.push(() => m.weg()) } catch (f) { console.info('De libel is niet beschikbaar.', f.message) } }; (window.requestIdleCallback || setTimeout)(start, { timeout: 4000 }) }
   requestAnimationFrame(meet)
 }
+// zwaar opstartwerk wacht tot er even niet gescrold wordt, anders hapert de rit
+let geschoven = 0; addEventListener('scroll', () => { geschoven = performance.now() }, { passive: true })
+async function stilte (ms = 450) { while (performance.now() - geschoven < ms) await new Promise(af => setTimeout(af, 120)) }
 new ResizeObserver(() => meet()).observe($('#inhoud'))
 addEventListener('resize', meet)
 

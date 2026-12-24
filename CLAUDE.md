@@ -28,7 +28,7 @@ Spreek Nederlands met Nick. De opdracht zelf staat in `MASTERPROMPT.md`.
 ## Beeld
 15. De camera gaat nooit door planten, stenen of voorwerpen heen en duikt niet onder water.
 16. Het waterpeil is overal gelijk. Planten blijven op hun plaats staan.
-17. Veel rust en weinig tekst. Tekst staat nooit over planten.
+17. Veel rust en weinig tekst. Het tuinbeeld vult altijd het hele scherm, zonder witte balken. Tekst staat op matglas (glassmorphism) over het beeld, nooit los over planten.
 
 ## Website
 18. **Lees `docs/regels-website.md` voordat je aan de site werkt.** Dat zijn Nicks vaste regels voor routes, merk, taal, weergave en 3D. Botsen ze met de masterprompt, dan gaan deze regels voor.

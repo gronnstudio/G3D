@@ -119,8 +119,8 @@ export const PAGINAS = [
   { pad: '/studio', code: 'B-06', halte: 188, sneltoets: 's', naam: L('Studio', 'Studio'), titel: L('Nick Peters, ontwerper en hovenier', 'Nick Peters, designer and gardener'), oms: S.over_nick.home_tekst, html: studio },
   { pad: '/journaal', code: 'B-07', halte: 64, sneltoets: 'j', naam: L('Journaal', 'Journal'), titel: L('Journaal over tuin, vijver en seizoen', 'Journal on garden, pond and season'), oms: J.intro, html: journaal },
   { pad: '/kennismaken', code: 'B-08', halte: 240, sneltoets: 'k', naam: L('Kennismaken', 'Get in touch'), titel: L('Kennismaken met GRØNN Studio', 'Get in touch with GRØNN Studio'), oms: L('Bel, app of mail Nick Peters van GRØNN Studio in Stein. Een kennismaking is vrijblijvend.', 'Call, message or e-mail Nick Peters of GRØNN Studio in Stein. An introduction is free of obligation.'), html: kennismaken },
-  { pad: '/merk', code: 'M-01', halte: 214, sneltoets: 'm', naam: L('Merk', 'Brand'), titel: L('Merk van GRØNN Studio', 'The GRØNN Studio brand'), oms: M.toon.regel, html: merk, zonderBeeld: true },
-  ...W.projecten.map((p, i) => ({ pad: '/werk/' + p.slug, code: 'B-05.' + (i + 1), halte: 214, naam: p.titel, titel: p.titel, oms: p.intro, html: zaak(p), zonderBeeld: true, ouder: '/werk', foto: beelden[p.slug][0] })),
+  { pad: '/merk', code: 'M-01', halte: 214, sneltoets: 'm', naam: L('Merk', 'Brand'), titel: L('Merk van GRØNN Studio', 'The GRØNN Studio brand'), oms: M.toon.regel, html: merk },
+  ...W.projecten.map((p, i) => ({ pad: '/werk/' + p.slug, code: 'B-05.' + (i + 1), halte: 214, naam: p.titel, titel: p.titel, oms: p.intro, html: zaak(p), ouder: '/werk', foto: beelden[p.slug][0] })),
   { pad: '/404', code: 'B-00', halte: 32, naam: L('Niet gevonden', 'Not found'), titel: L('Pagina niet gevonden', 'Page not found'), oms: L('Deze pagina bestaat niet.', 'This page doesn’t exist.'), html: weg, verborgen: true }
 ]
 export const JOURNAAL = J.artikelen.map(a => ({ t: a.titel, u: a.url }))

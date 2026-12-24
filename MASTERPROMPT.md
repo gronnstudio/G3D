@@ -165,6 +165,11 @@ Een echte tuin op ooghoogte, geen maquette. Stapstenen leiden langs een border v
 - [x] De hele rit van 241 beelden met deze planten: gerenderd, nagekeken, omgezet en gepubliceerd (24 december). Gemeten in Chrome op Nicks laptop: 60 beelden per seconde, p99 17 ms, LCP 0,4 s (lokaal). Zonder scrollen 15,7 MB, hele rit 60 MB. Spaarstand of trage verbinding (2g/3g) krijgt de helft van de beelden
 - Geleerd: meet na elke uitbreiding ook het dataverbruik in rust. Met 241 beelden paste raster (31) plus kring (29) niet meer in de geheugenlimiet (56), waardoor beelden eindeloos werden weggegooid en opnieuw geladen (53 MB zonder te scrollen). Raster plus kring moet altijd onder de limiet blijven
 - Geleerd: test tekstgrootte 150% ook op een breed scherm. Mediaquery's groeien niet mee met de tekst, daardoor viel het logo uit de menubalk
+- [x] Schermvullend tuinbeeld met matglas (24 december): menubalk, tekst en kaarten zijn glazen panelen, geen witte balken meer. Leesbaarheid gemeten over alle 241 beelden met `node gereedschap-contrast.mjs`: laagste waarde 5,29, nodig is 4,5
+- [x] Stotteren bij scrollen opgelost (24 december). Oorzaak: de camera verspringt 2 tot 60 cm per beeld en overvloeien gaf dubbele planten. Nu heeft elk beeld een dieptekaart (`wereld.py`, stand `diep`, nog geen seconde per beeld) en berekent `src/rit.js` elke camerastand ertussen. Gemeten tegen echte renders: 19 tot 26 dB, met overvloeien 14 tot 19 dB
+- Geleerd: 60 beelden per seconde zegt niets over soepelheid als de inhoud tussen twee beelden dubbel is. Kijk ook naar een tussenbeeld zelf
+- Geleerd: verandert de tuin of het camerapad, render dan ook de dieptekaarten opnieuw. Zwaar opstartwerk (de libel) wacht tot er niet gescrold wordt
+- [ ] Idee van Nick: tekentafel met planten aan beide zijden en foto's als voorwerpen in de tuin
 - [x] Site met alle routes, NL/EN, camerarit, 3D-maquette, Blueprint, zoeken en instellingen
 - [x] Preview op Vercel, tak `preview`: https://gronn-g3d-git-preview-gronn.vercel.app
 - [ ] Fijnere stappen (2, 1) in de site zetten en opnieuw controleren

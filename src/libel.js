@@ -58,8 +58,8 @@ function model (vlies) {
 // eenvoudige omgeving voor weerschijn: warme lucht, haag en gras
 function omgeving (gl) { const S = new Scene(), g = new SphereGeometry(10, 32, 24), c = [], q = g.attributes.position; for (let i = 0; i < q.count; i++) { const y = q.getY(i) / 10, k = y > .12 ? meng('#fff0d8', '#9fbfe6', y * 1.3) : y > -.08 ? new Color('#54683a') : new Color('#5b5f2c'); c.push(k.r, k.g, k.b) } g.setAttribute('color', new Float32BufferAttribute(c, 3)); S.add(new Mesh(g, new MeshBasicMaterial({ vertexColors: true, side: BackSide }))); const zon = new Mesh(new SphereGeometry(1.1, 16, 12), new MeshBasicMaterial({ color: new Color(14, 11, 7) })); zon.position.set(-7.66, 5.45, -3.41).multiplyScalar(.9); S.add(zon); const P = new PMREMGenerator(gl), t = P.fromScene(S, .02).texture; P.dispose(); return t }
 
-export async function libel ({ rit, rustig, klein, blauw }) {
-  const vlies = await new TextureLoader().loadAsync('/model/libel-vleugel.webp'); vlies.colorSpace = SRGBColorSpace; vlies.anisotropy = 4
+export async function libel ({ rit, rustig, klein, blauw, stilte = async () => {} }) {
+  const vlies = await new TextureLoader().loadAsync('/model/libel-vleugel.webp'); vlies.colorSpace = SRGBColorSpace; vlies.anisotropy = 4; await stilte()
   const gl = new WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'low-power' }), doek = gl.domElement; gl.setPixelRatio(Math.min(2, devicePixelRatio)); gl.setSize(VENSTER, VENSTER); gl.toneMapping = NeutralToneMapping; doek.id = 'libel'; doek.setAttribute('aria-hidden', 'true')
   const S = new Scene(), C = new PerspectiveCamera(40, 1, .02, 60), M = model(vlies), dier = M.L; C.up.set(0, 0, 1); S.add(dier); S.environment = omgeving(gl); S.environmentRotation.set(Math.PI / 2, 0, 0)
   const zon = new DirectionalLight('#FFDDB0', 3.4), lucht = new HemisphereLight('#DCE8FF', '#6A6A35', .7); zon.position.set(-.766, .341, .545); lucht.position.set(0, 0, 1); S.add(zon, lucht); document.body.append(doek)
@@ -75,14 +75,14 @@ export async function libel ({ rit, rustig, klein, blauw }) {
   const draai = (kop, rug, uit) => { const x = kop.clone().normalize(), y = rug.clone().cross(x).normalize(), z = x.clone().cross(y); return uit.setFromRotationMatrix(m4.makeBasis(x, y, z)) }
 
   function stap (dt) {
-    if (weg) return; tijd += dt;  const W = document.documentElement.clientWidth, H = innerHeight, balk = $('.balk').offsetHeight, Hb = H - balk, r = W / Hb, ritd = $('[data-rit]'), titel = $('.opening h1'), knop = $('.actie .knop.vol')
+    if (weg) return; tijd += dt;  const W = document.documentElement.clientWidth, H = innerHeight, balk = $('.balk').offsetHeight, Hb = H, r = W / Hb, ritd = $('[data-rit]'), titel = $('.opening h1'), knop = $('.actie .knop.vol')
     if (!ritd || !titel || blauw()) { doek.style.visibility = 'hidden'; eerste = true; return }
     // camera van de tuin, met dezelfde uitsnede als het beeld
     const b = baan(rit.nu), tv = r > 16 / 9 ? 18 / b[6] / r : 18 / b[6] * 9 / 16; C.fov = 2 * Math.atan(tv) * 180 / Math.PI; C.aspect = r; C.position.set(b[0], b[1], b[2]); C.lookAt(b[3], b[4], b[5]); C.updateMatrixWorld(); C.matrixWorld.extractBasis(R, U, B)
     const zak = parseFloat($('#beeld > canvas')?.style.transform.split(',')[1]) || 0, pxm = Hb / 2 / tv                         // px per meter op 1 m afstand
-    const naarTuin = (x, y, span) => { const d = SPAN * pxm / span, nx = (x / W * 2 - 1) * tv * r, ny = -((y - balk - zak) / Hb * 2 - 1) * tv; return C.position.clone().addScaledVector(R, nx * d).addScaledVector(U, ny * d).addScaledVector(B, -d) }
-    const maat = klein ? klem(W * .19, 64, 84) : klem(W * .065, 74, 104), opScherm = w => { const q = w.clone().applyMatrix4(C.matrixWorldInverse), d = -q.z; return [(q.x / d / tv / r + 1) / 2 * W, balk + zak + (1 - q.y / d / tv) / 2 * Hb, d] }
-    if (tijd > plekTot || plekMaat !== maat) { plekTot = tijd + .6; plekMaat = maat; start = vrijePlek($('.opening'), titel, maat, W); slot = knop ? vrijePlek($('.actie'), knop, maat, W) : null }
+    const naarTuin = (x, y, span) => { const d = SPAN * pxm / span, nx = (x / W * 2 - 1) * tv * r, ny = -((y - zak) / Hb * 2 - 1) * tv; return C.position.clone().addScaledVector(R, nx * d).addScaledVector(U, ny * d).addScaledVector(B, -d) }
+    const maat = klein ? klem(W * .19, 64, 84) : klem(W * .065, 74, 104), opScherm = w => { const q = w.clone().applyMatrix4(C.matrixWorldInverse), d = -q.z; return [(q.x / d / tv / r + 1) / 2 * W, zak + (1 - q.y / d / tv) / 2 * Hb, d] }
+    if (tijd > plekTot || plekMaat !== maat) { plekTot = tijd + .6; plekMaat = maat; start = vrijePlek($('.opening .maat'), titel, maat, W); slot = knop ? vrijePlek($('.actie'), knop, maat, W) : null }
 
     // 1. waar wil hij zijn? Een besluit, geen glijdende schaal: zitten bij de titel, rondvliegen in de tuin, op de lisdodde, weg, of landen bij de knop
     const onder = $('.opening').getBoundingClientRect().bottom, f = klem(rit.nu, 32, 240), einde = ritd.getBoundingClientRect().bottom, slotY = slot ? slot[1] - scrollY : 1e5, marge = soort === 'slot' ? .97 : .88
@@ -90,7 +90,7 @@ export async function libel ({ rit, rustig, klein, blauw }) {
     let zit = nieuw === 'start' || nieuw === 'slot' || nieuw === 'dodde', gx, gy, gm = maat
     if (nieuw === 'start') { gx = start[0]; gy = start[1] - scrollY } else if (nieuw === 'slot') { gx = slot[0]; gy = slotY } else if (nieuw === 'wacht') { gx = W + maat * 1.6; gy = slotY - H * .12 } else if (nieuw === 'dodde') { const q = opScherm(DODDE); gx = q[0]; gy = q[1]; gm = klem(SPAN * 1.7 * pxm / q[2], 34, maat * 1.2) } else {
       let i = 0; while (i < ROUTE.length - 2 && ROUTE[i + 1][0] <= f) i++; const a = ROUTE[i], c = ROUTE[i + 1], q = glad((f - a[0]) / (c[0] - a[0])), w = k => a[k] + (c[k] - a[k]) * q
-      gx = (w(1) * (klein ? .62 : 1) + 1) / 2 * W; gy = balk + (1 - w(2)) / 2 * Hb; gm = w(3) * W * GROOT * (klein ? 2.1 : 1); if (onder > balk) gy = Math.min(Math.max(gy, onder + gm * .7), H - gm * .5); if (nieuw === 'weg') { gx += W * .12; gy = balk - maat * 2.5 }
+      gx = (w(1) * (klein ? .62 : 1) + 1) / 2 * W; gy = (1 - w(2)) / 2 * Hb; gm = w(3) * W * GROOT * (klein ? 2.1 : 1); if (onder > balk) gy = Math.min(Math.max(gy, onder + gm * .7), H - gm * .5); if (nieuw === 'weg') { gx += W * .12; gy = balk - maat * 2.5 }
     }
     if (nieuw !== soort) { anker.tot = 0; sinds = 0; if (soort && rust > .5) aanloop = .17; soort = nieuw; vorig.x = gx; vorig.y = gy }
     const buiten = (x, y) => x < -maat || x > W + maat || y < balk - maat || y > H + maat, stil = rustig()
@@ -130,8 +130,9 @@ export async function libel ({ rit, rustig, klein, blauw }) {
 
     // het venster volgt de libel; boven papier ligt hij op de tekst-laag, boven de tuin eronder zodat kaarten altijd leesbaar blijven
     const x = Math.round(sx - VENSTER / 2), y = Math.round(sy - VENSTER / 2), uit = buiten(sx, sy) || (stil && soort !== 'start' && soort !== 'slot'); doek.style.visibility = uit ? 'hidden' : 'visible'; if (uit) return
-    C.setViewOffset(W, Hb, x, y - balk - zak, VENSTER, VENSTER); C.updateProjectionMatrix(); doek.style.transform = `translate3d(${x}px,${y}px,0)`; doek.dataset.laag = soort === 'start' || soort === 'slot' || soort === 'wacht' || (onder > balk && sy - p.m * .7 < onder) ? 'papier' : 'tuin'
+    C.setViewOffset(W, Hb, x, y - zak, VENSTER, VENSTER); C.updateProjectionMatrix(); doek.style.transform = `translate3d(${x}px,${y}px,0)`; doek.dataset.laag = soort === 'start' || soort === 'slot' || soort === 'wacht' || (onder > balk && sy - p.m * .7 < onder) ? 'papier' : 'tuin'
     const hoog = 2 + 20 * actief; doek.style.filter = papier > .02 ? `drop-shadow(${(hoog * .8).toFixed(1)}px ${hoog.toFixed(1)}px ${(1.5 + hoog * .45).toFixed(1)}px rgba(32,32,32,${(.34 * papier * (1 - .45 * actief)).toFixed(2)}))` : ''; gl.render(S, C)
   }
+  await gl.compileAsync(S, C); await stilte(250)
   return { stap, pas () {}, stand: () => ({ x: p.x, y: p.y, m: p.m, soort, rust, laag: doek.dataset.laag, zicht: doek.style.visibility }), weg () { weg = true; removeEventListener('pointermove', muisweg); S.traverse(o => { o.geometry?.dispose(); o.material?.dispose?.() }); vlies.dispose(); S.environment.dispose(); gl.dispose(); gl.forceContextLoss(); doek.remove() } }
 }

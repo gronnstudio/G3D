@@ -414,6 +414,20 @@ elif CAM == 'lap':                                                     # bestaan
                 if grens: rand = np.minimum(rand, ss(.15, 1, waarde / ver))
             u = o_ * (1 - rand[..., None]) + n_ * rand[..., None]; u[..., 3] = 1; i_ = bpy.data.images.new('lap', b_, h_); i_.colorspace_settings.name = 'Non-Color'; i_.pixels.foreach_set(u.astype(np.float32).ravel()); i_.filepath_raw = bezig; i_.file_format = 'PNG'; i_.save(); bpy.data.images.remove(i_)
         os.replace(bezig, doel); tik(f'BEELD {f} ' + ('heel' if heel else 'strook %.2f' % ((k[1] - k[0]) * (k[3] - k[2]))))
+elif CAM == 'diep':                                                    # diepte bij elk beeld van de rit, zodat de site tussen twee beelden echt kan bewegen: diep 480 1 goud <map> [beelden=..]
+    import OpenImageIO as oiio
+    uitmap = os.path.join(HIER, 'renders', arg[4]); os.makedirs(uitmap, exist_ok=True); bpy.context.view_layer.use_pass_z = True; cy.use_denoising = False; cy.use_adaptive_sampling = False; cy.max_bounces = 0
+    im_ = S.render.image_settings
+    if hasattr(im_, 'media_type'): im_.media_type = 'MULTI_LAYER_IMAGE'
+    im_.file_format = 'OPEN_EXR_MULTILAYER'; im_.color_depth = '32'
+    for f in [int(q) for q in OPT['beelden'].split(',')] if 'beelden' in OPT else range(241):
+        doel = os.path.join(uitmap, f'{f:04d}.png')
+        if os.path.exists(doel): continue
+        richten(*rit(f), dof=False); S.render.filepath = os.path.join(uitmap, 'bezig.exr'); bpy.ops.render.render(write_still=True)
+        b_ = next(q for q in (oiio.ImageBuf(S.render.filepath, n, 0) for n in range(9)) if q.spec().channelnames[0].endswith('Depth.Z')); z_ = b_.get_pixels(oiio.FLOAT)[..., 0]
+        if f == 0 or 'beelden' in OPT: print('[diep] nabij', z_.min(), 'midden', np.median(z_), flush=True)
+        v = (np.sqrt(np.clip(.2 / np.maximum(z_, .2), 0, 1)) * 65535).astype(np.uint16)       # wortel van omgekeerde diepte: fijn dichtbij en ver weg
+        w_ = oiio.ImageOutput.create(doel); w_.open(doel, oiio.ImageSpec(v.shape[1], v.shape[0], 1, 'uint16')); w_.write_image(v[..., None].copy()); w_.close(); tik(f'DIEPTE {f}')
 elif CAM == 'halte':                                                   # één beeld van de rit als variant: halte <breedte> <samples> <licht> beeld=116 naam=...
     richten(*rit(int(OPT['beeld'])), dof=60 < int(OPT['beeld']) < 226); S.render.filepath = os.path.join(HIER, 'renders', OPT['naam'] + '.png'); bpy.ops.render.render(write_still=True); tik('BEELD ' + OPT['naam'])
 elif CAM != 'niets':
