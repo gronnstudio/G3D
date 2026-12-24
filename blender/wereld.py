@@ -53,7 +53,7 @@ def obj(naam, v, f, m, glad=True):
 
 # ------------------------------------------------------------------ grond: aarde, bij het water overlopend in riviergrind
 def as_(a, b, c0, c1, n): return np.concatenate([-np.geomspace(-a, -c0, 80, endpoint=False), np.linspace(c0, c1, n, endpoint=False), np.geomspace(c1, b, 80)])      # rooster dat rond de vijver fijner is
-gx, gy = as_(-240, 240, -3, 11.5, 330), as_(-180, 260, -.5, 15.5, 370); X, Y = np.meshgrid(gx, gy, indexing='ij'); Z = H(X, Y)
+gx, gy = as_(-240, 240, -6.5, 13.5, 420), as_(-180, 260, -13.5, 15.5, 620); X, Y = np.meshgrid(gx, gy, indexing='ij'); Z = H(X, Y)
 Z += np.array([[ruis(x, y, 3.1) * .018 + ruis(x, y, 9.) * .007 for y in gy] for x in gx])
 nx, ny = len(gx), len(gy); i, j = np.meshgrid(np.arange(nx - 1), np.arange(ny - 1), indexing='ij'); b0 = (i * ny + j).ravel()
 aarde, pa, ka, ba = fotomat('aarde', 'brown_mud_leaves_01', 2.2, tint=(.72, .66, .6), ruwmin=.8, bobbel=.8)
@@ -67,8 +67,8 @@ def gf(k, kl): t = nt.new('ShaderNodeTexImage'); t.image = beeld(os.path.join(A,
 mx = nt.new('ShaderNodeMix'); mx.data_type = 'RGBA'; ing = [q for q in mx.inputs if q.type == 'RGBA']; lk.new(at.outputs['Fac'], mx.inputs[0]); lk.new(ka, ing[0]); lk.new(gf('Diffuse', True), ing[1]); lk.new(next(q for q in mx.outputs if q.type == 'RGBA'), pa.inputs['Base Color'])
 hm = nt.new('ShaderNodeMix'); oud = ba.inputs['Height'].links[0].from_socket; lk.new(at.outputs['Fac'], hm.inputs[0]); lk.new(oud, hm.inputs[2]); lk.new(gf('Displacement', False), hm.inputs[3]); lk.new(hm.outputs[0], ba.inputs['Height'])
 bu = grond.data.attributes.new('weide', 'FLOAT', 'POINT'); bu.data.foreach_set('value', np.maximum(np.maximum(ss(-15.2, -16.2, X), ss(16.3, 17.3, X)), np.maximum(np.maximum(ss(-13, -14, Y), ss(20.2, 21.5, Y)), .8 * ss(.6, 1.1, vd(X, Y)) * ss(-3.9, -3.3, X) * ss(10.8, 10.2, X) * ss(10., 9., Y))).ravel().astype(np.float32))
-bt = nt.new('ShaderNodeAttribute'); bt.attribute_name = 'weide'; c2 = nt.new('ShaderNodeTexCoord'); m2 = nt.new('ShaderNodeMapping'); m2.inputs['Scale'].default_value = (1 / 3.1,) * 3; lk.new(c2.outputs['Object'], m2.inputs[0]); gt_ = nt.new('ShaderNodeTexImage'); gt_.image = beeld(os.path.join(A, 'materialen', 'leafy_grass', 'Diffuse.jpg'), True); lk.new(m2.outputs[0], gt_.inputs[0])
-mb2 = nt.new('ShaderNodeMix'); mb2.data_type = 'RGBA'; ig2 = [q for q in mb2.inputs if q.type == 'RGBA']; lk.new(bt.outputs['Fac'], mb2.inputs[0]); lk.new(pa.inputs['Base Color'].links[0].from_socket, ig2[0]); gh_ = nt.new('ShaderNodeMix'); gh_.data_type = 'RGBA'; gh_.blend_type = 'MULTIPLY'; gh_.inputs[0].default_value = 1; ig3 = [q for q in gh_.inputs if q.type == 'RGBA']; ig3[1].default_value = (.26, .50, .20, 1); lk.new(gt_.outputs[0], ig3[0]); lk.new(next(q for q in gh_.outputs if q.type == 'RGBA'), ig2[1]); rt = grond.data.attributes.new('rots', 'FLOAT', 'POINT'); rt.data.foreach_set('value', (.9 * ss(.05, .35, waterval.heuvel(X, Y)) * ss(2.2, 1.0, np.abs(X - waterval.X))).ravel().astype(np.float32)); ra = nt.new('ShaderNodeAttribute'); ra.attribute_name = 'rots'      # natte donkere rots in de bedding van de waterval
+bt = nt.new('ShaderNodeAttribute'); bt.attribute_name = 'weide'; c2 = nt.new('ShaderNodeTexCoord'); m2 = nt.new('ShaderNodeMapping'); m2.inputs['Scale'].default_value = (1 / .85,) * 3; lk.new(c2.outputs['Object'], m2.inputs[0]); gt_ = nt.new('ShaderNodeTexImage'); gt_.image = beeld(os.path.join(A, 'materialen', 'leafy_grass', 'Diffuse.jpg'), True); lk.new(m2.outputs[0], gt_.inputs[0])
+mb2 = nt.new('ShaderNodeMix'); mb2.data_type = 'RGBA'; ig2 = [q for q in mb2.inputs if q.type == 'RGBA']; lk.new(bt.outputs['Fac'], mb2.inputs[0]); lk.new(pa.inputs['Base Color'].links[0].from_socket, ig2[0]); gh_ = nt.new('ShaderNodeMix'); gh_.data_type = 'RGBA'; gh_.blend_type = 'MULTIPLY'; gh_.inputs[0].default_value = 1; ig3 = [q for q in gh_.inputs if q.type == 'RGBA']; ig3[1].default_value = (.125, .235, .06, 1); rust = nt.new('ShaderNodeMix'); rust.data_type = 'RGBA'; rust.inputs[0].default_value = .55; ig5 = [q for q in rust.inputs if q.type == 'RGBA']; ig5[1].default_value = (.28, .22, .10, 1); lk.new(gt_.outputs[0], ig5[0]); lk.new(next(q for q in rust.outputs if q.type == 'RGBA'), ig3[0]); lk.new(next(q for q in gh_.outputs if q.type == 'RGBA'), ig2[1]); rt = grond.data.attributes.new('rots', 'FLOAT', 'POINT'); rt.data.foreach_set('value', (.9 * ss(.05, .35, waterval.heuvel(X, Y)) * ss(2.2, 1.0, np.abs(X - waterval.X))).ravel().astype(np.float32)); ra = nt.new('ShaderNodeAttribute'); ra.attribute_name = 'rots'      # natte donkere rots in de bedding van de waterval
 mr2 = nt.new('ShaderNodeMix'); mr2.data_type = 'RGBA'; ig4 = [q for q in mr2.inputs if q.type == 'RGBA']; lk.new(ra.outputs['Fac'], mr2.inputs[0]); lk.new(next(q for q in mb2.outputs if q.type == 'RGBA'), ig4[0]); ig4[1].default_value = (.030, .029, .022, 1); lk.new(next(q for q in mr2.outputs if q.type == 'RGBA'), pa.inputs['Base Color'])
 tik('grond')
 
@@ -191,13 +191,13 @@ def bijkleuren(soort, tint, verz, licht):                            # scans op 
         for t in [q for q in n if q.type == 'TEX_IMAGE' and q.image and 'diff' in q.image.name]:
             doel = [k.to_socket for k in t.outputs[0].links]; h = n.new('ShaderNodeHueSaturation'); h.inputs['Hue'].default_value = tint; h.inputs['Saturation'].default_value = verz; h.inputs['Value'].default_value = licht
             l.new(t.outputs[0], h.inputs['Color']); [l.new(h.outputs[0], d_) for d_ in doel]
-bijkleuren('gras', .515, 1.12, 1.9); bijkleuren('varen', .51, 1., 1.15); bijkleuren('zwerf', .5, .45, 1.15); bijkleuren('boom', .505, 1.05, 1.35)
+bijkleuren('gras', .527, 1.08, 1.9); bijkleuren('varen', .51, 1., 1.15); bijkleuren('zwerf', .5, .45, 1.15); bijkleuren('boom', .505, 1.05, 1.35)
 for k in ('boom2', 'boom3'): bijkleuren(k, .51, .95, 1.2)
-def zode(i, n, maat, laag, hoog_):                                   # één graszode van losse pollen: licht voor het geheugen, dicht voor het oog
+def zode(i, n, maat, laag, hoog_, fijn=1.):                                   # één graszode van losse pollen: licht voor het geheugen, dicht voor het oog
     kort = [o for o in LIB['gras'] if .035 < o.dimensions.z < .16] or LIB['gras']; V, F, U, k0 = [], [], [], 0; mats = kort[0].data.materials[0]
     for _ in range(n):
         o = kort[int(rng.integers(len(kort)))]; me = o.data; c_ = np.empty(len(me.vertices) * 3); me.vertices.foreach_get('co', c_); c_ = c_.reshape(-1, 3) * np.array(o.scale); h_ = max(np.ptp(c_[:, 2]), .01); s_ = rng.uniform(laag, hoog_) / h_
-        c_[:, :2] -= c_[:, :2].mean(0); a_ = rng.uniform(0, 6.283); R = np.array([[math.cos(a_), -math.sin(a_), 0], [math.sin(a_), math.cos(a_), 0], [0, 0, 1]]); w_ = c_ * [min(s_, 1.3), min(s_, 1.3), s_] @ R.T; w_[:, 2] -= w_[:, 2].min(); w_[:, 0] += rng.uniform(-maat, maat) / 2; w_[:, 1] += rng.uniform(-maat, maat) / 2
+        c_[:, :2] -= c_[:, :2].mean(0); a_ = rng.uniform(0, 6.283); R = np.array([[math.cos(a_), -math.sin(a_), 0], [math.sin(a_), math.cos(a_), 0], [0, 0, 1]]); w_ = c_ * [min(s_, 1.3) * fijn, min(s_, 1.3) * fijn, s_] @ R.T; w_[:, 2] -= w_[:, 2].min(); w_[:, 0] += rng.uniform(-maat, maat) / 2; w_[:, 1] += rng.uniform(-maat, maat) / 2
         uv = me.uv_layers.active.data; V.append(w_)
         for g in me.polygons: F.append([q + k0 for q in g.vertices]); U += [uv[q].uv[:] for q in g.loop_indices]
         k0 += len(w_)
@@ -208,7 +208,7 @@ def haagblok():                                                       # beukenha
     q.blad(a_, .036, nm, 0., .62, .75, schaduw=np.ones(n_)); return q.klaar('haag')
 hm_ = bloemmat('haag', (.045, .105, .018), (.105, .185, .035), G1, G2); LIB['haag'] = []
 for _ in range(3): o = haagblok(); o.data.materials.clear(); o.data.materials.append(hm_); LIB['haag'].append(o)
-LIB['zode'] = [zode(i, 46, .30, .035, .075) for i in range(5)]; LIB['ruig'] = [zode(i + 9, 34, .34, .07, .16) for i in range(3)]
+LIB['zode'] = [zode(i, 105, .27, .028, .058, .62) for i in range(6)]; LIB['ruig'] = [zode(i + 9, 34, .34, .07, .16) for i in range(3)]
 tik('bibliotheek zode %d vlakken' % len(LIB['zode'][0].data.polygons))
 
 # ------------------------------------------------------------------ strooien in lagen, dezelfde volgorde als in de natuur
@@ -276,7 +276,7 @@ for x, y, s in [(1.0, 4.2, 1.), (1.6, 3.7, .8), (1.7, 4.6, .9), (.6, 4.9, .75), 
 tik('borders')
 gn = 0                                                               # gazon: dicht, korter langs het pad, met klaver en madelief-achtig onkruid
 def gazon(x, y): return not border(x, y) and float(vd(x, y)) > .42 + ruis(x, y, 1.8) * .25 and y < float(muur_y(x)) - .25 and not opvl(x, y, .02) and not waterval.dicht(x, y) and Hs(x, y) < .3
-cel = .16
+cel = .145
 for x in np.arange(-6, 14, cel):
     for y in np.arange(-13, 12.2, cel):
         a, b_ = x + rng.uniform(-.06, .06), y + rng.uniform(-.06, .06); afst = math.hypot(a, b_ + 6)

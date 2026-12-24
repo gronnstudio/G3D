@@ -1,7 +1,7 @@
 # De waterval: drie treden tussen zwerfkeien, met een bekken per trede. Het water komt uit de verhoogde tuin achter de muur en valt in de vijver.
 import bpy, math
 import numpy as np
-from mathutils import Vector, noise
+from mathutils import Matrix, Vector, noise
 X, HALF = 1.6, .62                                                     # as van de stroom en halve breedte
 TREDEN = ((10.30, .52), (11.25, 1.12), (12.20, 1.74), (13.9, 1.74))     # (y van de overloop, waterhoogte) van onder naar boven; de laatste is de bron
 def ss(a, b, x): t = np.clip((np.asarray(x, float) - a) / (b - a), 0, 1); return t * t * (3 - 2 * t)
@@ -18,10 +18,12 @@ def bouw(S, obj, zet, LIB, water, Hs, PEIL, bezet):
     g = np.random.default_rng(77)
     def kei(x, y, z, maat, plat=1., kies=None, soort='kei'):
         o0 = LIB[soort][int(g.integers(len(LIB[soort]))) if kies is None else kies % len(LIB[soort])]; k = maat / max(o0.dimensions.x, o0.dimensions.y); o = zet(soort, x, y, k, z, helling=.12); o.scale[2] *= plat; return o
+    def onder(o, top, voor):                                           # steen zo schuiven dat hij niet door het water steekt
+        q = np.empty(len(o.data.vertices) * 3); o.data.vertices.foreach_get('co', q); q = q.reshape(-1, 3) @ np.array(Matrix.LocRotScale(o.location, o.rotation_euler, o.scale).to_3x3()).T + np.array(o.location); o.location.z += min(0, top - q[:, 2].max()); o.location.y += max(0, voor - q[:, 1].min())
     vorig = PEIL
     for n, (ly, lz) in enumerate(TREDEN[:3]):
-        for k, dx in enumerate((-.36, .10, .47)): kei(X + dx, ly + .20 + g.uniform(-.03, .03), lz - .17, g.uniform(.62, .78), .42, k + n * 3)      # overloop van platte stenen
-        for dx in np.arange(-.6, .7, .24): kei(X + dx, ly + .06, vorig - .12 + g.uniform(0, .18), g.uniform(.34, .5), 1.1)                            # rotswand achter het vallende water
+        for k, dx in enumerate((-.36, .10, .47)): onder(kei(X + dx, ly + .20 + g.uniform(-.03, .03), lz - .17, g.uniform(.62, .78), .42, k + n * 3), lz - .012, ly - .03)      # overloop van platte stenen
+        for dx in np.arange(-.6, .7, .24): onder(kei(X + dx, ly + .06, vorig - .12 + g.uniform(0, .18), g.uniform(.34, .5), 1.1), lz - .03, ly - .05)                            # rotswand achter het vallende water
         for dx in (-.34, .02, .30): kei(X + dx + g.uniform(-.06, .06), ly - .30 + g.uniform(-.05, .05), vorig - .15, g.uniform(.18, .30))              # stenen waar het water op breekt
         vorig = lz
     for kant in (-1, 1):                                               # flanken: groot tegen de stroom, kleiner naar buiten
@@ -57,22 +59,28 @@ def bouw(S, obj, zet, LIB, water, Hs, PEIL, bezet):
         for e, w in zip(q.inputs, (a, b)): L.new(w, e) if not isinstance(w, (int, float)) else setattr(e, 'default_value', w)
         return q.outputs[0]
     fijn, grof = ruis_(58, 3.2, 6), ruis_(7, 1.5, 3); mr = N.new('ShaderNodeMapRange'); mr.inputs['From Min'].default_value = .47; mr.inputs['From Max'].default_value = .70
-    L.new(reken('ADD', reken('ADD', reken('MULTIPLY', fijn, .48), reken('MULTIPLY', grof, .60)), reken('MULTIPLY', reken('SUBTRACT', sep.outputs[1], .45), .30)), mr.inputs[0])
-    p.inputs['Base Color'].default_value = (.86, .92, .94, 1); p.inputs['Roughness'].default_value = .22; p.inputs['IOR'].default_value = 1.33; p.inputs['Transmission Weight'].default_value = .35
-    tl = N.new('ShaderNodeBsdfTranslucent'); tl.inputs[0].default_value = (.85, .92, .95, 1); mw = N.new('ShaderNodeMixShader'); mw.inputs[0].default_value = .35; L.new(p.outputs[0], mw.inputs[1]); L.new(tl.outputs[0], mw.inputs[2])
+    dk = N.new('ShaderNodeAttribute'); dk.attribute_name = 'dekking'; L.new(reken('ADD', reken('ADD', reken('ADD', reken('MULTIPLY', fijn, .48), reken('MULTIPLY', grof, .60)), reken('MULTIPLY', reken('SUBTRACT', sep.outputs[1], .45), .22)), dk.outputs['Fac']), mr.inputs[0])
+    p.inputs['Base Color'].default_value = (.93, .94, .93, 1); p.inputs['Roughness'].default_value = .22; p.inputs['IOR'].default_value = 1.33; p.inputs['Transmission Weight'].default_value = .35
+    tl = N.new('ShaderNodeBsdfTranslucent'); tl.inputs[0].default_value = (.93, .94, .92, 1); mw = N.new('ShaderNodeMixShader'); mw.inputs[0].default_value = .35; L.new(p.outputs[0], mw.inputs[1]); L.new(tl.outputs[0], mw.inputs[2])
     gl = N.new('ShaderNodeBsdfGlossy'); gl.inputs['Roughness'].default_value = .06; tr = N.new('ShaderNodeBsdfTransparent'); tr.inputs[0].default_value = (.93, .97, .96, 1); mg = N.new('ShaderNodeMixShader'); mg.inputs[0].default_value = .14; L.new(tr.outputs[0], mg.inputs[1]); L.new(gl.outputs[0], mg.inputs[2])
     ms = N.new('ShaderNodeMixShader'); L.new(mr.outputs[0], ms.inputs[0]); L.new(mg.outputs[0], ms.inputs[1]); L.new(mw.outputs[0], ms.inputs[2]); L.new(ms.outputs[0], uit.inputs['Surface']); bp = N.new('ShaderNodeBump'); bp.inputs['Strength'].default_value = .5; bp.inputs['Distance'].default_value = .02; L.new(fijn, bp.inputs['Height']); L.new(bp.outputs[0], p.inputs['Normal'])
     vorig = PEIL; druppels = []
     for n, (ly, lz) in enumerate(TREDEN[:3]):
-        for laag in range(2):                                          # twee vliezen achter elkaar geven diepte
-            nx, nt = 90, 44; br = HALF * (1.45 - .25 * laag); v, uvs = [], []
+        # losse strengen van ongelijke breedte en worp, over een dun vlies tegen de rots: zo breekt het water in plaats van te hangen als een gordijn
+        strengen = [(0., 1.25, .0, 1.4, -.10)]; c = -.58
+        while c < .58: b_ = float(g.choice((.07, .11, .17, .27), p=(.3, .3, .25, .15))); strengen.append((c + b_ / 2, b_ * 1.5, g.uniform(.02, .17), g.uniform(.8, 1.25), g.uniform(-.04, .10))); c += b_ * g.uniform(.75, 1.25)
+        for laag, (cx, br, worp, macht, dekt) in enumerate(strengen):
+            nx, nt = (80 if laag == 0 else 16), 60; v, uvs, rnd = [], [], []; zwaai = g.uniform(-.05, .05)
             for j in range(nt + 1):
                 t = j / nt; loop = min(1, t / .22); val_ = max(0, (t - .22) / .78)
                 for i in range(nx + 1):
-                    a = i / nx - .5; r1 = noise.noise(Vector((a * 5.5, n * 5 + laag * 3, 0))) * 1.8; r2 = noise.noise(Vector((a * 26, t * 1.6, n * 7 + laag))); y = ly + .20 - .24 * loop - (.20 + .10 * r1 + .05 * laag) * math.sqrt(val_) * val_ ** .3; z = lz + .012 - .02 * loop + .030 * noise.noise(Vector((a * 5, n * 3, 1))) * (1 - val_) - (lz - vorig + .03) * val_ ** 1.7
-                    v.append((X + a * br * (1 - .16 * val_ + .10 * noise.noise(Vector((t * 3, n, laag + (a > 0) * 5)))) + r2 * .04 * val_, y + r2 * .035 * val_, z)); uvs.append((i / nx + n * .37 + laag * .5, t))
+                    a = i / nx - .5; r1 = noise.noise(Vector((cx * 5 + a * 3, n * 5 + laag * 3, 0))); r2 = noise.noise(Vector(((cx + a * br) * 17, t * 5.5, n * 7 + laag * 2.3)))
+                    smal = 1 - (.42 if laag else .12) * val_ ** .7 + .22 * noise.noise(Vector((t * 5, laag * 3.7, n))) * val_; y = ly + .20 - .24 * loop - (.11 + worp + .06 * r1) * math.sqrt(val_) * val_ ** .3; z = lz + .010 + .004 * (laag > 0) - .02 * loop + .022 * noise.noise(Vector(((cx + a * br) * 4, n * 3, 1))) * (1 - val_) - (lz - vorig + .03) * val_ ** 1.7
+                    v.append((X + cx + a * br * smal + zwaai * val_ + r2 * .030 * val_, y + r2 * .045 * val_, z)); uvs.append(((cx + a * br) * .85 + n * .37 + laag * .61, t)); rnd.append(dekt - .55 * abs(2 * a) ** 3 - .35 * max(0, 1 - t / .16) + .10 * val_)
             f = [[j * (nx + 1) + i, j * (nx + 1) + i + 1, (j + 1) * (nx + 1) + i + 1, (j + 1) * (nx + 1) + i] for j in range(nt) for i in range(nx)]; o = obj(f'val.{n}.{laag}', v, f, m); me = o.data; lg = me.uv_layers.new(name='UV')
-            idx = np.empty(len(me.loops), int); me.loops.foreach_get('vertex_index', idx); lg.data.foreach_set('uv', np.array(uvs, np.float32)[idx].ravel())
+            idx = np.empty(len(me.loops), int); me.loops.foreach_get('vertex_index', idx); lg.data.foreach_set('uv', np.array(uvs, np.float32)[idx].ravel()); me.attributes.new('dekking', 'FLOAT', 'POINT').data.foreach_set('value', np.array(rnd, np.float32))
+            if laag:                                                   # losse druppels die van de streng af springen
+                for _ in range(130): t = g.uniform(.15, 1) ** .6; druppels.append((X + cx + zwaai * t + g.normal() * (.02 + br * .42), ly - .04 - (.11 + worp) * t ** .8 - abs(g.normal()) * .05, lz - (lz - vorig) * t ** 1.7, g.uniform(.0010, .0034)))
         for _ in range(4200): w = abs(g.normal()) * .20; druppels.append((X + g.uniform(-.5, .5) * HALF * 1.5, ly - .24 + g.normal() * .13, vorig + .008 + w * g.random(), g.uniform(.0012, .0042)))
         vorig = lz
     # spatten en schuim aan de voet
