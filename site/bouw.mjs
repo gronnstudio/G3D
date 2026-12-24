@@ -1,6 +1,6 @@
 // Bouwt de hele site: vite bundelt script en stijl, daarna krijgt elke route zijn eigen volledige HTML.  node site/bouw.mjs
 import { build } from 'vite'
-import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync } from 'node:fs'
+import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync, statSync } from 'node:fs'
 import { esc, L, t, lees } from './hulp.mjs'
 import { PAGINAS, JOURNAAL } from './paginas.mjs'
 const BASIS = (process.env.SITE_URL || (process.env.VERCEL_URL ? 'https://' + process.env.VERCEL_URL : 'http://localhost:4173')).replace(/\/$/, '')
@@ -9,6 +9,8 @@ await build({ configFile: false, logLevel: 'warn', publicDir: 'public', build: {
 const man = JSON.parse(readFileSync('dist/manifest.json')), ing = man['src/main.js'], js = '/' + ing.file, css = (ing.css || []).map(c => '/' + c)
 const lettertypen = readdirSync('dist/assets').filter(f => /(syne-latin-700|montserrat-latin-wght-normal).*woff2$/.test(f))
 const ritten = existsSync('public/rit/g') ? readdirSync('public/rit/g').map(f => parseInt(f)).sort((a, b) => a - b) : []
+// versie van de gerenderde beelden: verandert er een beeld, dan haalt elke browser de hele reeks opnieuw op en lopen oud en nieuw nooit door elkaar
+const versie = [...['public/rit/g', 'public/moment'].filter(existsSync).flatMap(m => readdirSync(m).sort().map(f => f + statSync(`${m}/${f}`).size)).join()].reduce((h, c) => Math.imul(h ^ c.charCodeAt(0), 16777619) >>> 0, 2166136261).toString(36)
 const stap = ritten.length > 1 ? Math.min(...ritten.slice(1).map((f, i) => f - ritten[i])) : 8
 const pad = JSON.stringify({ laatste: 240, stap, paginas: PAGINAS.filter(p => !p.verborgen).map(p => ({ pad: p.pad, halte: p.halte, code: p.code, toets: p.sneltoets, naam: p.naam })), journaal: JOURNAAL }).replace(/</g, '\\u003c')
 const maq = existsSync('public/model/maquette.json') ? lees('public/model/maquette.json') : null
@@ -36,7 +38,7 @@ ${css.map(c => `<link rel="stylesheet" href="${c}">`).join('')}
 <script type="module" src="${js}"></script>
 <script type="application/ld+json">${JSON.stringify(ld.length > 1 ? ld : ld[0]).replace(/</g, '\\u003c')}</script>
 </head>
-<body data-pad="${p.pad}" data-halte="${p.halte}" data-code="${p.code}"${p.zonderBeeld ? ' data-zonder-beeld' : ''}>
+<body data-versie="${versie}" data-pad="${p.pad}" data-halte="${p.halte}" data-code="${p.code}"${p.zonderBeeld ? ' data-zonder-beeld' : ''}>
 ${t('a', L('Naar de inhoud', 'Skip to content'), 'class="overslaan" href="#inhoud"')}
 <header class="balk"><a class="merk" href="/" aria-label="GRØNN Studio, home"><img class="m-licht" src="/merk/woordmerk-antraciet.svg" width="131" height="28" alt=""><img class="m-donker" src="/merk/woordmerk-wit.svg" width="131" height="28" alt=""></a>
 <nav aria-label="Hoofdmenu" data-en-aria-label="Main menu">${nav.map(q => t('a', q.naam, `href="${q.pad}"${q.pad === p.pad || q.pad === p.ouder ? ' aria-current="page"' : ''}`)).join('')}</nav>
@@ -53,7 +55,7 @@ ${t('a', L('Naar de inhoud', 'Skip to content'), 'class="overslaan" href="#inhou
 <script>if(document.documentElement.lang==='en')for(const e of document.querySelectorAll('[data-en]')){e.dataset.nl=e.tagName==='META'?e.content:e.textContent;e.tagName==='META'?e.content=e.dataset.en:e.textContent=e.dataset.en}</script>
 </body></html>`
 }
-for (const p of PAGINAS) { const f = p.pad === '/' ? 'dist/index.html' : p.pad === '/404' ? 'dist/404.html' : `dist${p.pad}/index.html`; mkdirSync(f.replace(/\/[^/]*$/, ''), { recursive: true }); writeFileSync(f, pagina(p).replace(/(\/rit\/[gk]\/)(\d{4})(?=\.webp)/g, (_, m, n) => m + String(ritten.reduce((x, y) => Math.abs(y - n) < Math.abs(x - n) ? y : x, 1e6)).padStart(4, '0'))) }
+for (const p of PAGINAS) { const f = p.pad === '/' ? 'dist/index.html' : p.pad === '/404' ? 'dist/404.html' : `dist${p.pad}/index.html`; mkdirSync(f.replace(/\/[^/]*$/, ''), { recursive: true }); writeFileSync(f, pagina(p).replace(/(\/rit\/[gk]\/)(\d{4})(?=\.webp)/g, (_, m, n) => m + String(ritten.reduce((x, y) => Math.abs(y - n) < Math.abs(x - n) ? y : x, 1e6)).padStart(4, '0')).replace(/(\/(?:rit|moment)\/[\w\/-]+\.webp)/g, `$1?v=${versie}`)) }
 writeFileSync('dist/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${PAGINAS.filter(p => !p.verborgen).map(p => `<url><loc>${BASIS}${p.pad}</loc></url>`).join('')}</urlset>`)
 writeFileSync('dist/robots.txt', PREVIEW ? 'User-agent: *\nDisallow: /\n' : `User-agent: *\nAllow: /\nSitemap: ${BASIS}/sitemap.xml\n`)
 console.log(`${PAGINAS.length} pagina's, ${ritten.length} beelden van de rit (stap ${stap})`)

@@ -80,13 +80,13 @@ def varen(p):                              # Dryopteris filix-mas
         for s in (-1, 1): b = .15 * np.sin(np.pi * np.clip(t * .92 + .05, 0, 1)) ** .8; p.blad(as_ + zij * s * b[:, None] * .5, b * .55 + .008, op(m_) + d * .3, 0., .24, .08, anker=as_, schaduw=.45 + .55 * t, wind=t, om=np.tile(zij * s + d * .35, (m_, 1)))
 def carex(p): q, w = rondom(95, .06); p.halm(q, w, rng.uniform(.28, .5, 95), rng.uniform(.12, .4, 95), .0042, seg=4, zak=.45)
 def iris(p):                               # Iris pseudacorus, gele lis
-    q, w = rondom(30, .1); p.halm(q, w, rng.uniform(.7, 1.1, 30), rng.uniform(.04, .28, 30), .0125, seg=4, boog=2.6, zak=.1); n = 5; q, w = rondom(n, .07); t = p.halm(q, w, rng.uniform(.85, 1.08, n), .07, .006, .5, seg=3, zak=0, tip=.8)
+    q, w = rondom(30, .1); p.halm(q, w, rng.uniform(.7, 1.1, 30), rng.uniform(.04, .28, 30), .0125, seg=4, boog=2.6, zak=.1); n = 5; q, w = rondom(n, .07); t = p.halm(q, w, rng.uniform(.85, 1.08, n), .07, .006, .5, seg=3, zak=0, tip=.8); p.merk = (q, t)
     for k in range(6): a = k / 6 * 6.283; r = np.array([math.cos(a), -.35 if k % 2 else .9, math.sin(a)]); p.blad(t + r * .034, .038, np.tile([math.cos(a), .8, math.sin(a)], (n, 1)), 1., .55, .15, anker=t, wind=.7, om=np.tile(r, (n, 1)))
 def lisdodde(p):                           # Typha angustifolia
-    q, w = rondom(24, .1); p.halm(q, w, rng.uniform(1.0, 1.55, 24), rng.uniform(.04, .3, 24), .008, seg=4, boog=2.6, zak=.05); q, w = rondom(5, .08); t = p.halm(q, w, rng.uniform(1.15, 1.45, 5), .05, .004, .5, seg=3, zak=0, tip=.8)
+    q, w = rondom(24, .1); p.halm(q, w, rng.uniform(1.0, 1.55, 24), rng.uniform(.04, .3, 24), .008, seg=4, boog=2.6, zak=.05); q, w = rondom(5, .08); t = p.halm(q, w, rng.uniform(1.15, 1.45, 5), .05, .004, .5, seg=3, zak=0, tip=.8); p.merk = (q, t)      # voeten en toppen: oever.py bouwt hierop verder
     for e in t: p.buis(e - [0, .19, 0], e, .013, .013, 6, .45, (.9, 1.), tint=0)
 def kattenstaart(p):                       # Lythrum salicaria
-    n = 13; q, w = rondom(n, .1); t = p.halm(q, w, rng.uniform(.9, 1.2, n), rng.uniform(.05, .22, n), .005, .5, seg=3, zak=.03, tip=.6)
+    n = 13; q, w = rondom(n, .1); t = p.halm(q, w, rng.uniform(.9, 1.2, n), rng.uniform(.05, .22, n), .005, .5, seg=3, zak=.03, tip=.6); p.merk = (q, t)
     for k in range(9): h = .15 + k * .06; c = q + (t - q) * h; a = w + k * 2.2; r = np.c_[np.cos(a), np.full(n, .35), np.sin(a)]; p.blad(c + r * .045, .045, op(n), 0., .24, .2, anker=c, schaduw=np.full(n, .45 + .05 * k), om=r)
     for k in range(17): h = k / 17; c = q + (t - q) * (1 - h * .34) + rng.normal(size=(n, 3)) * [.014, .005, .014]; p.blad(c, .0165, op(n) * .4, 1., .75, .9, anker=c, wind=.9)
 def taxus(p):                              # Taxus baccata, geschoren bol: groen in elk seizoen

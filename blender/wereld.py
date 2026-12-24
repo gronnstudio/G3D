@@ -9,7 +9,7 @@ arg = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else []
 CAM = arg[0] if arg else 'entree'; BREED = int(arg[1]) if len(arg) > 1 else 960; SMP = int(arg[2]) if len(arg) > 2 else 48; LICHT = arg[3] if len(arg) > 3 else 'goud'
 OPT = dict(a.split('=') for a in arg if '=' in a); GROEI = float(OPT.get('groei', 1)); SEIZOEN = OPT.get('seizoen', 'zomer')    # varianten vanaf hetzelfde standpunt
 bpy.ops.wm.read_factory_settings(use_empty=True); S = bpy.context.scene; rng = np.random.default_rng(7); T0 = time.time()
-import planten, bloemen
+import planten, bloemen, oever
 def tik(t): print('[%5.1fs] %s' % (time.time() - T0, t), flush=True)
 def ss(a, b, x): t = np.clip((np.asarray(x, float) - a) / (b - a), 0, 1); return t * t * (3 - 2 * t)
 def ruis(x, y, f=1., z=0.): return noise.noise(Vector((x * f, y * f, z)))
@@ -149,11 +149,16 @@ def bloemmat(naam, blad, blad2, bloem, bloem2):
 G1, G2 = (.055, .115, .022), (.12, .20, .045)
 KL = dict(salvia=(G1, (.08, .15, .05), (.085, .05, .20), (.17, .10, .33)), echinacea=(G1, G2, (.50, .10, .25), (.62, .20, .36)), achillea=((.09, .14, .05), (.15, .21, .08), (.62, .40, .05), (.75, .55, .12)), verbena=(G1, G2, (.24, .12, .34), (.38, .22, .48)),
     molinia=((.13, .19, .04), (.26, .28, .07), (.36, .24, .10), (.50, .36, .16)), alchemilla=((.09, .17, .04), (.15, .25, .06), (.42, .46, .06), (.55, .55, .12)), carex=((.07, .13, .03), (.14, .20, .05), G1, G2), iris=((.06, .14, .04), (.11, .21, .06), (.12, .16, .05), (.16, .15, .05)), lisdodde=((.08, .15, .05), (.13, .21, .07), G1, G2), kattenstaart=(G1, G2, (.42, .07, .33), (.55, .14, .45)), lelie=((.04, .10, .03), (.08, .16, .05), (.80, .75, .70), (.85, .70, .72)))
+MERK = {}
 for naam, k in KL.items():
     m = bloemmat(naam, *k); LIB[naam] = []
-    for i in range(3): q = planten.Plant(); getattr(planten, naam)(q); o = q.klaar(f'{naam}.{i}'); o.data.materials.clear(); o.data.materials.append(m); LIB[naam].append(o)
+    for i in range(3): q = planten.Plant(); getattr(planten, naam)(q); MERK[naam, i] = getattr(q, 'merk', ([[0, 0, 0]], [[0, 1, 0]])); o = q.klaar(f'{naam}.{i}'); o.data.materials.clear(); o.data.materials.append(m); LIB[naam].append(o)
 mb_ = bloemen.materiaal()                                            # deze soorten staan dicht op de camera en zijn tot in de bloem uitgewerkt
 for naam in bloemen.SOORTEN: LIB[naam] = bloemen.bouw(naam, 4 if naam != 'alchemilla' else 3, mb_)
+mo_, mw_ = oever.materiaal(), oever.wasmateriaal()                    # waterplanten: de eenvoudige versie hierboven blijft de maat (en houdt het toeval gelijk), deze komt in beeld
+OUD_ = {}
+if 'oud' not in arg:
+    for naam in oever.SOORTEN: OUD_.update({f'{naam}.oever.{i}': o.data for i, o in enumerate(LIB[naam])}); LIB[naam] = [oever.bouw(naam, i, MERK[naam, i], mw_ if naam == 'lelie' else mo_) for i in range(3)]
 tik('bloemen')
 def bijkleuren(soort, tint, verz, licht):                            # scans op elkaar afstemmen: direct achter elke kleurfoto
     for m in {q for o in LIB[soort] for q in o.data.materials if q}:
@@ -333,13 +338,26 @@ if LICHT == 'avond':                                                  # blauwe u
     for x, y in ((-6.5, 3.5), (6.6, 8.7), (-3.3, 9.6)):
         q = bpy.data.objects.new('boomlicht', bpy.data.lights.new('boomlicht', 'SPOT')); q.data.energy = 90; q.data.color = (1, .68, .38); q.data.spot_size = 1.1; q.location = (x + .5, y - .7, Hs(x, y) + .1); q.rotation_euler = (math.radians(180), 0, 0); S.collection.objects.link(q)
 # loopruimte vrijhouden: wat tegen de lens zou komen gaat weg, zoals een hovenier het pad vrijknipt
-PAD = [rit(f)[0] for f in range(0, 241)]; weg = 0
+PAD = [rit(f)[0] for f in range(0, 241)]; weg = 0; WEG = []
 for o in list(COL.objects):
     if o.name.split('.')[0] in ('zode', 'ruig', 'zwerf', 'mos', 'klaver', 'lelie'): continue
     b_ = [o.matrix_basis @ Vector(q) for q in o.bound_box]; lo = [min(q[k] for q in b_) for k in range(3)]; hi = [max(q[k] for q in b_) for k in range(3)]; mid_ = [(a + e_) / 2 for a, e_ in zip(lo, hi)]; half = [(e_ - a) / 2 * .8 for a, e_ in zip(lo, hi)]
     if o.name.startswith(('boom', 'haag')): continue
-    if any(q.z < hi[2] + .22 and q.z > lo[2] and math.hypot(max(0, abs(q.x - mid_[0]) - half[0]), max(0, abs(q.y - mid_[1]) - half[1])) < .30 for q in PAD): bpy.data.objects.remove(o); weg += 1
-tik(f'pad vrijgehouden, {weg} planten weg')
+    if any(q.z < hi[2] + .22 and q.z > lo[2] and math.hypot(max(0, abs(q.x - mid_[0]) - half[0]), max(0, abs(q.y - mid_[1]) - half[1])) < .30 for q in PAD):
+        if o.name.split('.')[0] in oever.SOORTEN: WEG.append((o.data, np.array(o.matrix_basis)))
+        bpy.data.objects.remove(o); weg += 1
+tik(f'pad vrijgehouden, {weg} planten weg'); print('OEVER', sorted((o.name.split('.')[0], round(o.location.x, 2), round(o.location.y, 2)) for o in COL.objects if o.name.split('.')[0] in oever.SOORTEN))
+def strook(f, marge=.012):                                             # uitsnede van een beeld waarin waterplanten, hun schaduw of spiegeling kunnen staan: (x0, x1, y0, y1) van 0 tot 1
+    p0, p1, lens = rit(f); R = np.array((p1 - p0).to_track_quat('-Z', 'Y').to_matrix()); P = []
+    for me, M in [(o.data, np.array(o.matrix_basis)) for o in COL.objects if o.name.split('.')[0] in oever.SOORTEN] + WEG:
+      for me in (me, OUD_.get(me.name, me)):                             # ook de plek van de oude plant moet overschilderd worden
+        if me.name not in PUNT: q = np.empty(len(me.vertices) * 3, np.float32); me.vertices.foreach_get('co', q); PUNT[me.name] = q.reshape(-1, 3)[::max(1, len(me.vertices) // 1500)]
+        v = PUNT[me.name] @ M[:3, :3].T + M[:3, 3]; P += [v, v * [1, 1, -1] + [0, 0, 2 * PEIL], v - np.array(richt) * np.maximum(0, v[:, 2:] - PEIL) / richt.z]
+    q = (np.concatenate(P) - np.array(p0)) @ R; q = q[q[:, 2] < -.05]; x, y = -q[:, 0] / q[:, 2] * lens / 36 + .5, -q[:, 1] / q[:, 2] * lens / 36 * 16 / 9 + .5; m_ = (x > -.01) & (x < 1.01) & (y > -.01) & (y < 1.01)
+    return None if not m_.any() else tuple(float(np.clip(k, 0, 1)) for k in (x[m_].min() - marge, x[m_].max() + marge, y[m_].min() - marge * 1.8, y[m_].max() + marge * 1.8))
+PUNT = {}
+if 'stroken' in arg:
+    for f in range(0, 241, 4): k = strook(f); print('STROOK', f, None if k is None else [round(q, 2) for q in k], 0 if k is None else round((k[1] - k[0]) * (k[3] - k[2]), 2))
 if 'maquette' in arg:                                                  # dezelfde tuin als lichte gegevens voor de draaibare weergave in de browser
     import json
     ob = {}
@@ -378,6 +396,24 @@ if CAM == 'rit':                                                       # grof na
         doel = os.path.join(uitmap, f'{f:04d}.png')
         if os.path.exists(doel): continue
         richten(*rit(f), dof=f > 60 and f < 226); S.render.filepath = os.path.join(uitmap, f'bezig-{f:04d}.png'); bpy.ops.render.render(write_still=True); os.replace(S.render.filepath, doel); tik(f'BEELD {f}')
+elif CAM == 'lap':                                                     # bestaande beelden bijwerken na een wijziging aan de waterplanten: alleen de uitsnede, met zachte naad: lap <breedte> <samples> goud <van> <naar>
+    VAN, NAAR = (os.path.join(HIER, 'renders', q) for q in arg[4:6]); os.makedirs(NAAR, exist_ok=True); import shutil
+    def pix(pad): i_ = bpy.data.images.load(pad, check_existing=False); i_.colorspace_settings.name = 'Non-Color'; b_, h_ = i_.size; q = np.empty(b_ * h_ * 4, np.float32); i_.pixels.foreach_get(q); bpy.data.images.remove(i_); return q.reshape(h_, b_, 4)
+    rij = [int(q) for q in OPT['beelden'].split(',')] if 'beelden' in OPT else [188, 176, 196, 140, 216] + [f for st in (32, 16, 8, 4, 2, 1) for f in range(0, 241, st)]
+    for f in dict.fromkeys(rij):
+        doel, oud_ = os.path.join(NAAR, f'{f:04d}.png'), os.path.join(VAN, f'{f:04d}.png')
+        if os.path.exists(doel): continue
+        k = strook(f); bezig = os.path.join(NAAR, f'bezig-{f:04d}.png')
+        if k is None and os.path.exists(oud_): shutil.copyfile(oud_, doel); tik(f'BEELD {f} gelijk'); continue
+        heel = k is None or not os.path.exists(oud_) or (k[1] - k[0]) * (k[3] - k[2]) > .82; richten(*rit(f), dof=f > 60 and f < 226); S.render.use_border = not heel
+        if not heel: S.render.border_min_x, S.render.border_max_x, S.render.border_min_y, S.render.border_max_y = k
+        S.render.use_crop_to_border = False; S.render.filepath = bezig; bpy.ops.render.render(write_still=True)
+        if not heel:
+            n_, o_ = pix(bezig), pix(oud_); h_, b_ = n_.shape[:2]; X_, Y_ = np.meshgrid((np.arange(b_) + .5) / b_, (np.arange(h_) + .5) / h_); rand = np.ones((h_, b_)); zacht = 14 / b_
+            for waarde, grens, ver in ((X_ - k[0], k[0] > 0, zacht), (k[1] - X_, k[1] < 1, zacht), (Y_ - k[2], k[2] > 0, zacht * 16 / 9), (k[3] - Y_, k[3] < 1, zacht * 16 / 9)):
+                if grens: rand = np.minimum(rand, ss(.15, 1, waarde / ver))
+            u = o_ * (1 - rand[..., None]) + n_ * rand[..., None]; u[..., 3] = 1; i_ = bpy.data.images.new('lap', b_, h_); i_.colorspace_settings.name = 'Non-Color'; i_.pixels.foreach_set(u.astype(np.float32).ravel()); i_.filepath_raw = bezig; i_.file_format = 'PNG'; i_.save(); bpy.data.images.remove(i_)
+        os.replace(bezig, doel); tik(f'BEELD {f} ' + ('heel' if heel else 'strook %.2f' % ((k[1] - k[0]) * (k[3] - k[2]))))
 elif CAM == 'halte':                                                   # één beeld van de rit als variant: halte <breedte> <samples> <licht> beeld=116 naam=...
     richten(*rit(int(OPT['beeld'])), dof=60 < int(OPT['beeld']) < 226); S.render.filepath = os.path.join(HIER, 'renders', OPT['naam'] + '.png'); bpy.ops.render.render(write_still=True); tik('BEELD ' + OPT['naam'])
 elif CAM != 'niets':

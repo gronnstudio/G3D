@@ -50,7 +50,7 @@ export class Rit {
     if (i < 0 || i > this.laatste || i % this.maas || this.beelden.has(i) || this.bezig.has(i)) return
     this.bezig.add(i)
     try {
-      const r = await fetch(`${this.pad}/${String(i).padStart(4, '0')}.webp`); if (!r.ok) throw 0
+      const r = await fetch(`${this.pad}/${String(i).padStart(4, '0')}.webp?v=${document.body.dataset.versie}`); if (!r.ok) throw 0
       this.beelden.set(i, await createImageBitmap(await r.blob())); this.vorig = ''; this.snoei()
     } catch { /* ontbreekt een beeld, dan mengt de rit de buren */ }
     this.bezig.delete(i)
