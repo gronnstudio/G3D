@@ -42,7 +42,7 @@ function beeldBij (y) { if (!ankers.length) return +body.dataset.halte; if (y <=
 let lenis = null
 function rol () { if (lenis) { lenis.destroy(); lenis = null } if (!rustig() && matchMedia('(pointer:fine)').matches) lenis = new Lenis({ lerp: .11, anchors: { offset: -72 }, prevent: e => !!e.closest?.('dialog') }) }
 // het eerste venster laat het midden van het beeld zien: het beeld schuift mee tot het venster vol in beeld is
-const lagen = $('#beeld img,#beeld>canvas'), BALK = 72; let schuifNu = -1
+const lagen = $$('#beeld img,#beeld>canvas'), BALK = 72; let schuifNu = -1
 function schuif () { const r = $('.raam'), y = r && !main.classList.contains('weg') ? Math.max(0, Math.min(innerHeight, r.getBoundingClientRect().top - BALK)) * .62 : 0; if (Math.abs(y - schuifNu) < .3) return; schuifNu = y; for (const l of lagen) l.style.transform = y ? `translate3d(0,${y.toFixed(1)}px,0)` : '' }
 const main = $('#inhoud'), modellen = new Set(); let vorige = performance.now(), zichtbaar = true
 function lus (nu) {
