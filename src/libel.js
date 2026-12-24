@@ -18,8 +18,9 @@ function vrijePlek(blok, eerst, maat, W) {
 
 const klem = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), glad = t => { t = klem(t); return t * t * (3 - 2 * t) }, V = (x = 0, y = 0, z = 0) => new Vector3(x, y, z)
 const VENSTER = 460, SPAN = .058, DODDE = V(-.286, 3.757, 1.032)      // venster in px, spanwijdte in m, top van de lisdodde in de tuin
-// vliegroute op de homepage: beeld, plek in het venster (-1 tot 1), spanwijdte als deel van de schermbreedte
-const ROUTE = [[32, .24, .18, .15], [56, -.05, .10, .21], [76, .46, -.24, .17], [98, .12, .34, .20], [116, .50, .30, .17], [136, .16, .44, .20], [156, .22, -.22, .16], [168, -.22, .16, .18], [178, 0], [192, 0], [203, .46, .30, .17], [216, .12, .16, .21], [240, .40, .10, .18]]
+// vliegroute op de homepage: beeld, plek in het venster (-1 tot 1), spanwijdte (maal GROOT) als deel van de schermbreedte. Tussen ZIT rust hij op de lisdodde
+const GROOT = .36, ZIT = [177, 193]
+const ROUTE = [[32, .24, .18, .15], [56, -.05, .10, .21], [76, .46, -.24, .17], [98, .12, .34, .20], [116, .50, .30, .17], [136, .16, .44, .20], [156, .22, -.22, .16], [168, -.22, .16, .18], [203, .46, .30, .17], [216, .12, .16, .21], [240, .40, .10, .18]]
 
 // ------------------------------------------------------------------ het model, in millimeters. Kop naar +x, rug naar +z
 function schaal (ringen, n, straal, kleur) {
@@ -62,8 +63,12 @@ export async function libel ({ rit, rustig, klein, blauw }) {
   const gl = new WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'low-power' }), doek = gl.domElement; gl.setPixelRatio(Math.min(2, devicePixelRatio)); gl.setSize(VENSTER, VENSTER); gl.toneMapping = NeutralToneMapping; doek.id = 'libel'; doek.setAttribute('aria-hidden', 'true')
   const S = new Scene(), C = new PerspectiveCamera(40, 1, .02, 60), M = model(vlies), dier = M.L; C.up.set(0, 0, 1); S.add(dier); S.environment = omgeving(gl); S.environmentRotation.set(Math.PI / 2, 0, 0)
   const zon = new DirectionalLight('#FFDDB0', 3.4), lucht = new HemisphereLight('#DCE8FF', '#6A6A35', .7); zon.position.set(-.766, .341, .545); lucht.position.set(0, 0, 1); S.add(zon, lucht); document.body.append(doek)
-  const R = V(), U = V(), B = V(), plek = V(), was = V(), snel = V(), stand = new Quaternion(), doelStand = new Quaternion(), m4 = new Matrix4(), schrik = { x: 0, y: 0, vx: 0, vy: 0 }, muis = { x: -999, y: -999, t: 0 }
-  let tijd = 0, eerste = true, koers = V(1, 0, 0), zicht = 1, weg = false, start = null, slot = null, plekTot = -1, plekMaat = 0
+  const R = V(), U = V(), B = V(), stand = new Quaternion(), doelStand = new Quaternion(), m4 = new Matrix4(), muis = { x: -999, y: -999 }
+  // plek op het scherm in px (x, y), spanwijdte in px, en wat hij aan het doen is
+  const p = { x: 0, y: 0, vx: 0, vy: 0, m: 100, ax: 0, ay: 0 }, anker = { x: 0, y: 0, tot: 0 }, vorig = { x: 0, y: 0 }, hoofd = { x: 0, z: 0, dx: 0, dz: 0, tot: 0 }
+  let tijd = 0, eerste = true, koers = V(1, 0, 0), wil = V(1, 0, 0), weg = false, start = null, slot = null, plekTot = -1, plekMaat = 0, soort = '', rust = 1, sinds = 0, aanloop = 0, bangTot = 0, uitstap = 8, uitTot = 0
+  const tussenin = (a, b) => a + Math.random() * (b - a), kant = () => Math.random() < .5 ? -1 : 1, naar = (t, dt) => 1 - Math.exp(-dt * t)
+  const ruis = (t, k) => { const h = i => { const q = Math.sin(i * 127.1 + k * 311.7) * 43758.5453; return (q - Math.floor(q)) * 2 - 1 }, i = Math.floor(t); return h(i) + (h(i + 1) - h(i)) * glad(t - i) }
   const muisweg = e => { if (e.pointerType === 'mouse') { muis.x = e.clientX; muis.y = e.clientY } }; addEventListener('pointermove', muisweg, { passive: true })
   const $ = s => document.querySelector(s)
   // richting uit twee assen: kop en rug
@@ -76,45 +81,57 @@ export async function libel ({ rit, rustig, klein, blauw }) {
     const b = baan(rit.nu), tv = r > 16 / 9 ? 18 / b[6] / r : 18 / b[6] * 9 / 16; C.fov = 2 * Math.atan(tv) * 180 / Math.PI; C.aspect = r; C.position.set(b[0], b[1], b[2]); C.lookAt(b[3], b[4], b[5]); C.updateMatrixWorld(); C.matrixWorld.extractBasis(R, U, B)
     const zak = parseFloat($('#beeld > canvas')?.style.transform.split(',')[1]) || 0, pxm = Hb / 2 / tv                         // px per meter op 1 m afstand
     const naarTuin = (x, y, span) => { const d = SPAN * pxm / span, nx = (x / W * 2 - 1) * tv * r, ny = -((y - balk - zak) / Hb * 2 - 1) * tv; return C.position.clone().addScaledVector(R, nx * d).addScaledVector(U, ny * d).addScaledVector(B, -d) }
-    const maat = klein ? klem(W * .30, 96, 132) : klem(W * .11, 110, 190)
-
-    // 1. op het papier naast de titel: de regel met de meeste ruimte rechts
+    const maat = klein ? klem(W * .19, 64, 84) : klem(W * .065, 74, 104), opScherm = w => { const q = w.clone().applyMatrix4(C.matrixWorldInverse), d = -q.z; return [(q.x / d / tv / r + 1) / 2 * W, balk + zak + (1 - q.y / d / tv) / 2 * Hb, d] }
     if (tijd > plekTot || plekMaat !== maat) { plekTot = tijd + .6; plekMaat = maat; start = vrijePlek($('.opening'), titel, maat, W); slot = knop ? vrijePlek($('.actie'), knop, maat, W) : null }
-    const t0 = start && [start[0], start[1] - scrollY]
-    const onder = $('.opening').getBoundingClientRect().bottom, los = rustig() ? 0 : W >= 1180 ? glad((scrollY - 24) / (H * .5)) : glad((balk + H * .16 - onder) / (H * .3) + .35)
-    // 2. langs de rit
-    let i = 0; const f = klem(rit.nu, 32, 240); while (i < ROUTE.length - 2 && ROUTE[i + 1][0] <= f) i++
-    const punt = k => ROUTE[k].length === 2 ? DODDE.clone() : naarTuin((ROUTE[k][1] * (klein ? .62 : 1) + 1) / 2 * W, balk + (1 - ROUTE[k][2]) / 2 * Hb, ROUTE[k][3] * W * (klein ? 2.3 : 1.2)), q = glad((f - ROUTE[i][0]) / (ROUTE[i + 1][0] - ROUTE[i][0]))
-    const zit = k => ROUTE[k].length === 2 ? 1 : 0, opDodde = zit(i) * (1 - q) + zit(i + 1) * q; plek.copy(punt(i)).lerp(punt(i + 1), q)
-    // 3. na de rit: omhoog het beeld uit, en onderaan de pagina landen bij de knop
-    const einde = ritd.getBoundingClientRect().bottom, op = glad((H * .9 - einde) / (H * .55)); if (op > 0) plek.addScaledVector(U, op * Hb / pxm * 1.1 * plek.distanceTo(C.position))
-    let bij = 0; if (knop && slot) { const k = knop.getBoundingClientRect(), a = $('.actie').getBoundingClientRect(); bij = rustig() ? (a.top < H ? 1 : 0) : glad((H * .98 - k.bottom) / (H * .24)); if (a.top < H * 1.1) { const doel = naarTuin(slot[0], slot[1] - scrollY, maat), van = naarTuin(W + maat, k.top - H * .5, maat); plek.copy(van).lerp(doel, bij) } }
-    const papier = Math.max(t0 ? 1 - los : 0, bij); if (los < 1 && t0) plek.lerp(naarTuin(...t0, maat), 1 - los)
-    const rust = Math.max(glad((papier - .93) / .07), glad((opDodde - .95) / .05)), vlieg = 1 - rust
 
-    // hij wijkt uit voor de muis
-    const scherm = () => { const p = plek.clone().applyMatrix4(C.matrixWorldInverse), d = -p.z; return [(p.x / d / tv / r + 1) / 2 * W, balk + zak + (1 - p.y / d / tv) / 2 * Hb, d] }
-    let [sx, sy, sd] = scherm(); const dx = sx + schrik.x - muis.x, dy = sy + schrik.y - muis.y, af = Math.hypot(dx, dy) || 1, duw = rustig() || klein ? 0 : klem(1 - af / 150) * 2600
-    schrik.vx += (dx / af * duw - schrik.x * 26 - schrik.vx * 7.5) * dt; schrik.vy += (dy / af * duw - schrik.y * 26 - schrik.vy * 7.5) * dt; schrik.x += schrik.vx * dt; schrik.y += schrik.vy * dt; const bang = klem(Math.hypot(schrik.x, schrik.y) / 26), actief = Math.max(vlieg, bang), px = sd / pxm
-    plek.addScaledVector(R, (schrik.x + actief * (Math.sin(tijd * 1.7) * 7 + Math.sin(tijd * 3.9) * 3)) * px).addScaledVector(U, (-schrik.y + actief * (Math.sin(tijd * 2.3 + 1) * 6 + Math.sin(tijd * 5.1) * 2)) * px);[sx, sy, sd] = scherm()
+    // 1. waar wil hij zijn? Een besluit, geen glijdende schaal: zitten bij de titel, rondvliegen in de tuin, op de lisdodde, weg, of landen bij de knop
+    const onder = $('.opening').getBoundingClientRect().bottom, f = klem(rit.nu, 32, 240), einde = ritd.getBoundingClientRect().bottom, slotY = slot ? slot[1] - scrollY : 1e5, marge = soort === 'slot' ? .97 : .88
+    const nieuw = start && scrollY < H * (soort === 'start' ? .06 : .03) ? 'start' : slotY + maat < H * marge ? 'slot' : slotY < H * 1.6 ? 'wacht' : einde < H * (soort === 'weg' ? .72 : .64) ? 'weg' : f > ZIT[0] && f < ZIT[1] ? 'dodde' : 'tuin'
+    let zit = nieuw === 'start' || nieuw === 'slot' || nieuw === 'dodde', gx, gy, gm = maat
+    if (nieuw === 'start') { gx = start[0]; gy = start[1] - scrollY } else if (nieuw === 'slot') { gx = slot[0]; gy = slotY } else if (nieuw === 'wacht') { gx = W + maat * 1.6; gy = slotY - H * .12 } else if (nieuw === 'dodde') { const q = opScherm(DODDE); gx = q[0]; gy = q[1]; gm = klem(SPAN * 1.7 * pxm / q[2], 34, maat * 1.2) } else {
+      let i = 0; while (i < ROUTE.length - 2 && ROUTE[i + 1][0] <= f) i++; const a = ROUTE[i], c = ROUTE[i + 1], q = glad((f - a[0]) / (c[0] - a[0])), w = k => a[k] + (c[k] - a[k]) * q
+      gx = (w(1) * (klein ? .62 : 1) + 1) / 2 * W; gy = balk + (1 - w(2)) / 2 * Hb; gm = w(3) * W * GROOT * (klein ? 2.1 : 1); if (onder > balk) gy = Math.min(Math.max(gy, onder + gm * .7), H - gm * .5); if (nieuw === 'weg') { gx += W * .12; gy = balk - maat * 2.5 }
+    }
+    if (nieuw !== soort) { anker.tot = 0; sinds = 0; if (soort && rust > .5) aanloop = .17; soort = nieuw; vorig.x = gx; vorig.y = gy }
+    const buiten = (x, y) => x < -maat || x > W + maat || y < balk - maat || y > H + maat, stil = rustig()
+    if (eerste || stil || (buiten(p.x, p.y) && buiten(gx, gy)) || Math.hypot(gx - p.x, gy - p.y) > W + H) { p.x = anker.x = gx; p.y = anker.y = gy; p.m = gm; p.vx = p.vy = 0; vorig.x = gx; vorig.y = gy; rust = zit ? 1 : 0; aanloop = 0 }
 
-    // koers: in de vliegrichting zoals je die op het scherm ziet, in rust een vaste houding
-    if (eerste) { was.set(sx, sy, sd); snel.set(0, 0, 0) } const n = V((sx - was.x) / Math.max(dt, .001), -(sy - was.y) / Math.max(dt, .001), (sd - was.z) / px / Math.max(dt, .001)); was.set(sx, sy, sd); if (n.length() < 6000) snel.lerp(n, 1 - Math.exp(-dt * 6))
-    const gang = klem((snel.length() - 25) / 160), wens = R.clone().multiplyScalar(snel.x).addScaledVector(U, snel.y * .45).addScaledVector(B, klem(-snel.z * .3, -.4 * snel.length(), .1 * snel.length()) - snel.length() * .2); if (gang > 0 && wens.lengthSq() > 1) koers.lerp(wens.normalize(), (1 - Math.exp(-dt * 5)) * gang).normalize()
-    const rug = V(0, 0, 1).addScaledVector(B, 1.5).addScaledVector(R, klem(snel.x / 900, -.5, .5)); draai(koers, rug, doelStand); const st = new Quaternion()
-    if (papier > 0) { const kop = R.clone().multiplyScalar(bij > los ? .55 : -.62).addScaledVector(U, .8); doelStand.slerp(draai(kop, B.clone().addScaledVector(U, -.12), st), glad((papier - .55) / .4) * (1 - bang)) } else if (opDodde > 0) doelStand.slerp(draai(V(.30, -.90, .42), V(-.95, -.30, 1), st), glad((opDodde - .5) / .45) * (1 - bang))
-    eerste ? stand.copy(doelStand) : stand.slerp(doelStand, 1 - Math.exp(-dt * 9)); eerste = false
+    // 2. schrikken van de muis, en af en toe een kort rondje vanaf de lisdodde, zoals heidelibellen doen
+    const mx = p.x - muis.x, my = p.y - muis.y, ver = Math.hypot(mx, my) || 1; if (!stil && !klein && ver < p.m * .5 + 34 && tijd > bangTot - .5) { bangTot = tijd + tussenin(1, 1.7); anker.x = klem(p.x + mx / ver * maat * 1.9, maat, W - maat); anker.y = klem(p.y + my / ver * maat * 1.5 - maat * .4, balk + maat * .6, H - maat); anker.tot = bangTot; if (rust > .5) aanloop = .05 }
+    if (!stil && soort === 'dodde' && rust > .98 && sinds > uitstap) { uitstap = sinds + tussenin(6, 13); uitTot = tijd + tussenin(.7, 1.3); anker.x = gx + kant() * p.m * tussenin(1.2, 2.4); anker.y = gy - p.m * tussenin(.8, 1.8); anker.tot = uitTot; aanloop = .1 }
+    const bang = tijd < bangTot, los = bang || tijd < uitTot; if (los) zit = false; sinds += dt
 
-    // het dier zelf
-    const s = SPAN / 61 * (1 + 1.6 * glad(opDodde) * (1 - papier)); dier.scale.setScalar(s); dier.quaternion.copy(stand); dier.position.copy(plek); if (opDodde > 0) dier.position.addScaledVector(V(0, 0, 1).applyQuaternion(stand), 5.6 * s * glad((opDodde - .8) / .2))
-    const slag = tijd * 61; for (const v of M.vleugels) { const fase = slag + (v.w ? 1.9 : 0), rustig_ = (v.w ? .02 : -.05) + Math.sin(tijd * .9) * .015; v.standen.forEach((m, k) => { const a = Math.sin(fase - k * .2) * .5 + .12, h = rustig_ * (1 - actief) + a * actief; m.rotation.x = v.s * h; m.rotation.z = v.s * ((v.w ? .10 : -.06) + .14 * (1 - actief) * -1 + actief * Math.cos(fase - k * .2) * .08); m.visible = !k || actief > .02; m.material.opacity = (k ? .55 * (1 - k / 7) * actief : 1) * (1 + 1.5 * (1 - papier)); m.material.color.setScalar(1 + .9 * (1 - papier) * (1 - rit.nacht) + 2.4 * papier * rit.nacht) }) }
-    for (const g of M.poten) g.scale.set(1, 1 - .45 * actief, 1 - .75 * actief); M.kop.rotation.set(Math.sin(tijd * .7) * .10 * rust + Math.sin(tijd * 2.9) * .04, 0, Math.sin(tijd * .43) * .12 * rust)
+    // 3. vliegen: stilhangen op een punt, dan in een halve tel naar het volgende
+    if (zit || soort === 'weg' || soort === 'wacht') { anker.x = gx; anker.y = gy; anker.tot = 0 } else if (!los && (tijd > anker.tot || Math.hypot(gx - anker.x, gy - anker.y) > W * (klein ? .2 : .13))) {
+      const ruim = Math.random() < .22 ? 1.7 : 1, ox = anker.x, oy = anker.y; anker.x = klem(gx + kant() * tussenin(.02, .075) * W * ruim, maat * .6, W - maat * .6); anker.y = gy + tussenin(-.055, .055) * H * ruim; if (onder > balk) anker.y = Math.max(anker.y, onder + gm * .6); anker.tot = tijd + tussenin(.55, 2.3)
+      // hij draait in één ruk naar waar hij heen gaat; kleine stukjes vliegt hij zijwaarts
+      const dx = anker.x - p.x, dy = p.y - anker.y; if (Math.abs(dx) > p.m * .55) wil = R.clone().multiplyScalar(Math.sign(dx)).addScaledVector(B, tussenin(-.25, .75)); else wil = koers.clone().applyAxisAngle(V(0, 0, 1), tussenin(-.6, .6)); if (dy) wil.z = 0
+    }
+    if (aanloop > 0) aanloop -= dt                                      // eerst de vleugels op gang, dan pas los
+    const vast = zit || los && soort !== 'tuin' ? 1 : 0, mee = vast || aanloop > 0; if (mee) { p.x += gx - vorig.x; p.y += gy - vorig.y; if (los) { anker.x += gx - vorig.x; anker.y += gy - vorig.y } } vorig.x = gx; vorig.y = gy
+    const afst = Math.hypot(anker.x - p.x, anker.y - p.y), w0 = zit && afst < maat * .8 ? 6.5 : 8.5, demp = zit ? 1 : .82, vx0 = p.vx, vy0 = p.vy
+    if (!stil && !(aanloop > 0)) { const n = Math.max(1, Math.ceil(dt * 120)), h = dt / n; for (let i = 0; i < n; i++) { let ax = w0 * w0 * (anker.x - p.x) - 2 * demp * w0 * p.vx, ay = w0 * w0 * (anker.y - p.y) - 2 * demp * w0 * p.vy; const a = Math.hypot(ax, ay), top = W * 5.5 + 2500; if (a > top) { ax *= top / a; ay *= top / a } p.vx += ax * h; p.vy += ay * h; p.x += p.vx * h; p.y += p.vy * h } }
+    p.m += (gm - p.m) * naar(3.5, dt); const v = Math.hypot(p.vx, p.vy), aan = zit && afst < 5 && v < 45; rust = stil ? 1 : aan && !(aanloop > 0) ? Math.min(1, rust + dt / .3) : Math.max(0, rust - dt / .12)
+    const actief = 1 - glad(rust); if (dt > 0) { p.ax += (klem((p.vx - vx0) / dt / 5200, -.7, .7) - p.ax) * naar(11, dt); p.ay += (klem((vy0 - p.vy) / dt / 5200, -.7, .7) - p.ay) * naar(11, dt) }
+    const sx = p.x + actief * p.m * (.035 * ruis(tijd * 2.1, 1) + .012 * ruis(tijd * 7, 2)), sy = p.y + actief * p.m * (.045 * ruis(tijd * 1.7, 3) + .015 * ruis(tijd * 6, 4)), papier = soort === 'start' || soort === 'slot' || soort === 'wacht' ? 1 : onder > balk ? klem((onder - sy) / p.m + .5) : 0, plek = naarTuin(sx, sy, p.m)
+
+    // 4. houding: het lijf vrijwel waterpas, de rug helt mee met de versnelling (zo stuurt hij), neus iets omlaag bij gas geven
+    if (soort === 'weg' || soort === 'wacht' || soort === 'slot' || zit && afst > p.m) { if (Math.abs(p.vx) > 60) wil = R.clone().multiplyScalar(Math.sign(p.vx)).addScaledVector(B, .3) } wil.z = 0; if (wil.lengthSq() < .01) wil.copy(R); wil.normalize(); koers.lerp(wil, naar(9, dt)); if (koers.lengthSq() < .02) koers.addScaledVector(B, .2); koers.z = 0; koers.normalize()
+    const vooruit = p.ax * Math.sign(koers.dot(R) || 1) * Math.abs(koers.dot(R)); draai(koers.clone().add(V(0, 0, .13 - .55 * vooruit + .05 * ruis(tijd * 1.3, 5))), V(0, 0, 1).addScaledVector(B, .62).addScaledVector(R, p.ax * .9).addScaledVector(U, p.ay * .3), doelStand); const st = new Quaternion(), dicht = zit ? glad(1 - (afst - 4) / (p.m * 1.1)) : 0
+    if (dicht > 0 && soort !== 'dodde') doelStand.slerp(draai(R.clone().multiplyScalar(soort === 'slot' ? .55 : -.62).addScaledVector(U, .8), B.clone().addScaledVector(U, -.12), st), dicht); else if (dicht > 0) doelStand.slerp(draai(V(.30, -.90, .42), V(-.95, -.30, 1), st), dicht)
+    eerste ? stand.copy(doelStand) : stand.slerp(doelStand, naar(13, dt)); eerste = false
+
+    // het dier zelf. Zittend zakken de vleugels in stapjes naar voren; in de vlucht zie je bijna alleen een waas
+    const s = SPAN / 61; dier.scale.setScalar(s); dier.quaternion.copy(stand); dier.position.copy(plek); if (soort === 'dodde') dier.position.addScaledVector(V(0, 0, 1).applyQuaternion(stand), 5.6 * s * dicht)
+    const zak1 = stil ? 1 : (glad((sinds - 1.4) / .16) + glad((sinds - 2.3) / .2) + glad((sinds - 4.1) / .2)) / 3, slag = tijd * 232; for (const vl of M.vleugels) { const fase = slag + (vl.w ? 1.9 : 0), laag = (vl.w ? .04 : 0) - .17 * zak1; vl.standen.forEach((m, k) => { const a = Math.sin(fase - k * .62) * .6 + .1; m.rotation.x = vl.s * (laag * (1 - actief) + a * actief); m.rotation.z = vl.s * ((vl.w ? .10 : -.06) - (.10 + .16 * zak1) * (1 - actief) + actief * Math.cos(fase - k * .62) * .09); m.visible = !k || actief > .02; m.material.opacity = (k ? .27 * actief : 1 - .7 * actief) * (1 + 1.1 * (1 - papier)); m.material.color.setScalar(1 + .9 * (1 - papier) * (1 - rit.nacht) + 2.4 * papier * rit.nacht) }) }
+    if (tijd > hoofd.tot) { hoofd.tot = tijd + tussenin(.5, 3.2); hoofd.dx = tussenin(-.28, .28); hoofd.dz = tussenin(-.32, .32) } if (!stil) { hoofd.x += (hoofd.dx - hoofd.x) * naar(16, dt); hoofd.z += (hoofd.dz - hoofd.z) * naar(16, dt) }
+    for (const g of M.poten) g.scale.set(1, 1 - .45 * actief, 1 - .75 * actief); M.kop.rotation.set(hoofd.x * (1 - .5 * actief), 0, hoofd.z * (1 - .5 * actief))
     const nacht = rit.nacht * (1 - papier * .9); zon.intensity = 3.4 - 2.7 * nacht; zon.color.set('#FFDDB0').lerp(new Color('#9DB8E8'), nacht); lucht.intensity = .7 - .3 * nacht; S.environmentIntensity = (.62 + .5 * papier * (1 - nacht)) * (1 - .6 * nacht)
 
     // het venster volgt de libel; boven papier ligt hij op de tekst-laag, boven de tuin eronder zodat kaarten altijd leesbaar blijven
-    const x = Math.round(sx - VENSTER / 2), y = Math.round(sy - VENSTER / 2), uit = (!t0 && los < 1 && !bij) || sx < -maat || sx > W + maat || sy < balk - maat || sy > H + maat || (rustig() && papier < 1); doek.style.visibility = uit ? 'hidden' : 'visible'; if (uit) return
-    C.setViewOffset(W, Hb, x, y - balk - zak, VENSTER, VENSTER); C.updateProjectionMatrix(); doek.style.transform = `translate3d(${x}px,${y}px,0)`; doek.dataset.laag = papier > .02 ? 'papier' : 'tuin'
-    const hoog = 3 + 22 * (1 - glad((papier - .8) / .2)) + 8 * bang; doek.style.filter = papier > .02 ? `drop-shadow(${(hoog * .8).toFixed(1)}px ${hoog.toFixed(1)}px ${(2 + hoog * .45).toFixed(1)}px rgba(32,32,32,${(.34 * glad(papier * 1.4) * (1 - .4 * bang)).toFixed(2)}))` : ''; gl.render(S, C)
+    const x = Math.round(sx - VENSTER / 2), y = Math.round(sy - VENSTER / 2), uit = buiten(sx, sy) || (stil && soort !== 'start' && soort !== 'slot'); doek.style.visibility = uit ? 'hidden' : 'visible'; if (uit) return
+    C.setViewOffset(W, Hb, x, y - balk - zak, VENSTER, VENSTER); C.updateProjectionMatrix(); doek.style.transform = `translate3d(${x}px,${y}px,0)`; doek.dataset.laag = soort === 'start' || soort === 'slot' || soort === 'wacht' || (onder > balk && sy - p.m * .7 < onder) ? 'papier' : 'tuin'
+    const hoog = 2 + 20 * actief; doek.style.filter = papier > .02 ? `drop-shadow(${(hoog * .8).toFixed(1)}px ${hoog.toFixed(1)}px ${(1.5 + hoog * .45).toFixed(1)}px rgba(32,32,32,${(.34 * papier * (1 - .45 * actief)).toFixed(2)}))` : ''; gl.render(S, C)
   }
-  return { stap, pas () {}, stand: () => ({ was: was.toArray(), laag: doek.dataset.laag, zicht: doek.style.visibility }), weg () { weg = true; removeEventListener('pointermove', muisweg); S.traverse(o => { o.geometry?.dispose(); o.material?.dispose?.() }); vlies.dispose(); S.environment.dispose(); gl.dispose(); gl.forceContextLoss(); doek.remove() } }
+  return { stap, pas () {}, stand: () => ({ x: p.x, y: p.y, m: p.m, soort, rust, laag: doek.dataset.laag, zicht: doek.style.visibility }), weg () { weg = true; removeEventListener('pointermove', muisweg); S.traverse(o => { o.geometry?.dispose(); o.material?.dispose?.() }); vlies.dispose(); S.environment.dispose(); gl.dispose(); gl.forceContextLoss(); doek.remove() } }
 }

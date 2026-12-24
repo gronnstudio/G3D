@@ -159,7 +159,7 @@ Een echte tuin op ooghoogte, geen maquette. Stapstenen leiden langs een border v
 - [x] Akkoord van Nick op de sfeer (24 december 2026)
 - [x] Camerapad: 0 van 241 beelden raken iets, kleinste afstand 0,52 m; ruwe voorvertoning staat in de site
 - [ ] Eindrender loopt (`sh blender/alles.sh`, hervatbaar): de acht groei- en seizoensbeelden zijn klaar en geplaatst (circa 4 minuten per beeld), nu de 241 beelden van de rit. De eerste 121 (stap 2) staan scherp in de site
-- [x] Proef: een steenrode heidelibel vliegt mee op de homepage (`src/libel.js`, live 3D over de gerenderde rit). Hij gebruikt hetzelfde camerapad als Blender (`src/baan.js`), rust op een lisdodde rond beeld 184 en zoekt zelf een plek waar geen tekst of knop staat. Wacht op het oordeel van Nick
+- [x] Proef: een steenrode heidelibel vliegt mee op de homepage (`src/libel.js`, live 3D over de gerenderde rit). Hij gebruikt hetzelfde camerapad als Blender (`src/baan.js`), rust op een lisdodde rond beeld 184 en zoekt zelf een plek waar geen tekst of knop staat. Nick wilde hem kleiner en natuurlijker: hij neemt nu zelf besluiten (stilhangen, wegschieten, landen) en volgt de scroll alleen op afstand. Geleerd: koppel een dier nooit star aan de scroll, geef het een doel en laat het er zelf heen vliegen
 - [ ] Kattenstaart en lisdodde vlak voor de camera (beeld 176 tot 200) zien er nep uit. Betere planten maken en die beelden opnieuw renderen zodra de hoofdrender klaar is. Houd de top van de lisdodde op dezelfde plek, of pas `DODDE` in `src/libel.js` aan
 - Geleerd: test tekstgrootte 150% ook op een breed scherm. Mediaquery's groeien niet mee met de tekst, daardoor viel het logo uit de menubalk
 - [x] Site met alle routes, NL/EN, camerarit, 3D-maquette, Blueprint, zoeken en instellingen
