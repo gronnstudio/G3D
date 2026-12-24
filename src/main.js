@@ -19,9 +19,9 @@ function kopGroei (h) { if (!h || rustig() || h.querySelector('.regel')) return;
 
 // ------------------------------------------------------------------ het beeld
 const doek = $('#beeld canvas'), klein = innerWidth < 900; let rit = null
-const spaar = navigator.connection?.saveData, body = D.body
+const net = navigator.connection, spaar = net?.saveData, traag = spaar || /2g|3g/.test(net?.effectiveType || ''), body = D.body
 if (doek && $('#beeld img')) {
-  try { rit = new Rit(doek, { laatste: G.laatste, map: '/rit', klein, stap: G.stap }) } catch { doek.remove() }
+  try { rit = new Rit(doek, { laatste: G.laatste, map: '/rit', klein, stap: traag ? Math.max(2, G.stap) : G.stap }) } catch { doek.remove() }
   if (rit) { rit.nu = rit.doel = rit.rust(+body.dataset.halte); rit.rondom(rit.nu, 0) }
 }
 // plek van de camera op het kaartje: beeld, x, y, richting in graden (zelfde haltes als in blender/wereld.py)

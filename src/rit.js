@@ -25,7 +25,7 @@ void main(){
 
 export class Rit {
   constructor (canvas, { laatste, map, klein, stap = 1 }) {
-    Object.assign(this, { canvas, laatste, maas: stap, pad: `${map}/${klein ? 'k' : 'g'}`, beelden: new Map(), bezig: new Set(), doel: 0, nu: 0, blauw: 0, nacht: 0, blauwDoel: 0, nachtDoel: 0, vorig: '', aan: true })
+    Object.assign(this, { canvas, laatste, maas: stap, pad: `${map}/${klein ? 'k' : 'g'}`, beelden: new Map(), bezig: new Set(), doel: 0, nu: 0, midden: 0, kring: klein ? 14 : 11, blauw: 0, nacht: 0, blauwDoel: 0, nachtDoel: 0, vorig: '', aan: true })
     this.uitsnede = { x: 0, y: 0 }
     const gl = this.gl = canvas.getContext('webgl2', { alpha: false, antialias: false, powerPreference: 'low-power' })
     if (!gl) { this.c2 = canvas.getContext('2d') } else {
@@ -56,16 +56,17 @@ export class Rit {
     this.bezig.delete(i)
   }
 
-  // geheugen begrensd: ver weg gelegen tussenbeelden gaan weer weg, het grove raster blijft
+  // geheugen begrensd: ver weg gelegen tussenbeelden gaan weer weg, het grove raster (31) en de kring rond het doel blijven.
+  // raster + kring moet onder max blijven, anders wordt een beeld weggegooid en meteen weer opgehaald
   snoei () {
     const max = this.laatste > 0 ? (this.pad.endsWith('g') ? 56 : 64) : 1
     if (this.beelden.size <= max) return
-    const los = [...this.beelden.keys()].filter(i => i % 8).sort((a, b) => Math.abs(b - this.nu) - Math.abs(a - this.nu))
+    const los = [...this.beelden.keys()].filter(i => i % 8 && Math.abs(i - this.midden) > this.kring).sort((a, b) => Math.abs(b - this.nu) - Math.abs(a - this.nu))
     for (const i of los.slice(0, this.beelden.size - max)) { this.beelden.get(i).close(); this.beelden.delete(i) }
   }
 
   async voorraad (stap = 8) { for (let i = 0; i <= this.laatste; i += stap * 4) await Promise.all([0, 1, 2, 3].map(k => this.laad(i + k * stap))) }
-  rondom (i, r = 14) { const c = Math.round(i); let n = 0; for (let d = 0; d <= r && this.bezig.size < 6; d++) for (const k of [c + d, c - d]) if (k >= 0 && k <= this.laatste && k % this.maas === 0 && !this.beelden.has(k) && !this.bezig.has(k)) { this.laad(k); if (++n > 5) return } }
+  rondom (i, r = this.kring) { const c = this.midden = Math.round(i); let n = 0; for (let d = 0; d <= r && this.bezig.size < 6; d++) for (const k of [c + d, c - d]) if (k >= 0 && k <= this.laatste && k % this.maas === 0 && !this.beelden.has(k) && !this.bezig.has(k)) { this.laad(k); if (++n > 5) return } }
 
   buren (f) {
     let a = Math.floor(f), b = Math.ceil(f); while (a > 0 && !this.beelden.has(a)) a--; while (b < this.laatste && !this.beelden.has(b)) b++
