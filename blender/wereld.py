@@ -291,12 +291,13 @@ if GROEI < 1 or SEIZOEN != 'zomer':
         k = soort_van(o); jong = GROEI < .5
         if k in BLOEI:
             if SEIZOEN == 'lente': wissel(o, 'allium' if rng.random() < .34 else ('alchemilla', 'carex', 'kruid')[int(rng.integers(3))], rng.uniform(.6, 1.) if o.data.name.startswith('allium') else rng.uniform(.45, .8))
-            elif jong: wissel(o, ('alchemilla', 'carex', 'onkruid')[int(rng.integers(3))], rng.uniform(.30, .45) if GROEI < .2 else rng.uniform(.5, .75))
+            elif GROEI < .2: wissel(o, ('alchemilla', 'carex', 'onkruid')[int(rng.integers(3))], rng.uniform(.30, .45))
+            elif rng.random() < (.55 if jong else .22): wissel(o, ('alchemilla', 'carex', 'kruid')[int(rng.integers(3))], rng.uniform(.6, .9))      # jaar 1: bijna de helft bloeit al, jaar 3: de meeste
             else: o.scale = [q * (.55 + .45 * GROEI) for q in o.scale]
         elif k in ('molinia', 'heester', 'kruid', 'alchemilla', 'varen', 'carex', 'netel', 'iris', 'lisdodde', 'kattenstaart', 'lelie'): o.scale = [q * (.25 + .75 * GROEI) * (.62 if SEIZOEN == 'lente' and k != 'iris' else 1) for q in o.scale]
         elif k.startswith('boom'): o.scale = [q * (.45 + .55 * GROEI) for q in o.scale]
         elif k == 'haag': o.scale = (o.scale[0], o.scale[1] * (.5 + .5 * GROEI), o.scale[2] * (.38 + .62 * GROEI)) if False else (o.scale[0], o.scale[1] * (.6 + .4 * GROEI), o.scale[2] * (.40 + .60 * GROEI))
-        elif k in ('mos', 'klaver', 'onkruid', 'ruig') and GROEI < .5: bpy.data.objects.remove(o); continue
+        elif k in ('mos', 'klaver', 'onkruid', 'ruig') and rng.random() > GROEI * 1.6: bpy.data.objects.remove(o); continue
         elif k == 'zode' and GROEI < .2: o.scale = [q * .8 for q in o.scale]
         if SEIZOEN == 'winter' and k in ('lelie', 'kattenstaart', 'alchemilla', 'netel', 'onkruid'): bpy.data.objects.remove(o)
     groen = set().union(*(mats(k) for k in ('boom', 'boom2', 'boom3'))); laag = set().union(*(mats(k) for k in ('molinia', 'carex', 'heester', 'kruid', 'varen', 'iris', 'lisdodde'))); print('BOOMMAT', [m.name for m in groen])
