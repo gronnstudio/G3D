@@ -142,13 +142,23 @@ Een echte tuin op ooghoogte, geen maquette. Stapstenen leiden langs een border v
 - Gescande materialen verstoppen hun kleur soms in een nodegroep. Corrigeer dus direct achter de kleurfoto.
 - Losse graspollen geven een kaal gazon. Bundel ze tot zoden van 30 cm en leg die om de 17 cm.
 - Laat alleen planten samen bloeien die dat in het echt ook doen.
-- Zelfgemaakte bloemen werken op afstand, niet van dichtbij.
+- Zelfgemaakte bloemen werken van dichtbij pas met echte bladvormen, nerven en kleurverloop (`blender/bloemen.py`).
+- Controleer het camerapad met afstanden tot hoekpunten, niet met stralen: 241 beelden in een seconde.
+- Render grof naar fijn en sla per beeld op. Dan is er altijd een complete rit en kan het werk stoppen en verdergaan.
+- Telefoons krijgen een eigen staande uitsnede. Een brede foto bijsnijden in de browser kost onnodig data.
+- Regels in `.vercelignore` zonder schuine streep vooraan gelden in elke map: `bron` liet ook `content/bron` weg.
+- `$$` in de vervangtekst van JavaScript `replace` wordt `$`. Geef de vervanging als functie mee.
+- Beeldsnelheid meten kan alleen als het browservenster zichtbaar is.
 
 ## Voortgang
 - [x] Kanalen bestudeerd, merk en live site uitgelezen (`content/bron/`, Nederlands en Engels)
 - [x] Gescande modellen en materialen (`node blender/haal-assets.mjs`)
 - [x] Tuinwereld met zomerlicht, vier teststandpunten (`docs/beelden/`)
-- [ ] Borderbloemen geschikt maken voor dichtbij
+- [x] Borderbloemen geschikt gemaakt voor dichtbij
 - [x] Akkoord van Nick op de sfeer (24 december 2026)
-- [ ] Camerapad, ruwe voorvertoning en daarna de camerarit in volle kwaliteit
-- [ ] Site, tests en preview
+- [x] Camerapad: 0 van 241 beelden raken iets, kleinste afstand 0,52 m; ruwe voorvertoning staat in de site
+- [ ] Eindrender loopt (`sh blender/alles.sh`, hervatbaar): eerst acht groei- en seizoensbeelden, dan 241 beelden van de rit
+- [x] Site met alle routes, NL/EN, camerarit, 3D-maquette, Blueprint, zoeken en instellingen
+- [x] Preview op Vercel, tak `preview`: https://gronn-g3d-git-preview-gronn.vercel.app
+- [ ] Eindbeelden in de site zetten en opnieuw controleren
+- [ ] Openstaande tests, zie `docs/overdracht.md`
