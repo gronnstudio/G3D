@@ -9,23 +9,24 @@ arg = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else []
 CAM = arg[0] if arg else 'entree'; BREED = int(arg[1]) if len(arg) > 1 else 960; SMP = int(arg[2]) if len(arg) > 2 else 48; LICHT = arg[3] if len(arg) > 3 else 'goud'
 OPT = dict(a.split('=') for a in arg if '=' in a); GROEI = float(OPT.get('groei', 1)); SEIZOEN = OPT.get('seizoen', 'zomer')    # varianten vanaf hetzelfde standpunt
 bpy.ops.wm.read_factory_settings(use_empty=True); S = bpy.context.scene; rng = np.random.default_rng(7); T0 = time.time()
-import planten, bloemen, oever
+import planten, bloemen, soorten, oever, tafel, waterval
 def tik(t): print('[%5.1fs] %s' % (time.time() - T0, t), flush=True)
 def ss(a, b, x): t = np.clip((np.asarray(x, float) - a) / (b - a), 0, 1); return t * t * (3 - 2 * t)
 def ruis(x, y, f=1., z=0.): return noise.noise(Vector((x * f, y * f, z)))
 
 # ------------------------------------------------------------------ vorm van de tuin
-PX, PY, RX, RY, PEIL = 1.6, 2.2, 3.5, 2.5, -.10
-def straal(a): return 1 + .10 * np.sin(2 * a + .6) + .07 * np.sin(3 * a + 2.2) + .035 * np.sin(5 * a)
+PX, PY, RX, RY, PEIL = 4.2, 5.2, 5.6, 4.2, -.10
+def straal(a): return 1 + .10 * np.sin(2 * a + .6) + .07 * np.sin(3 * a + 2.2) + .035 * np.sin(5 * a) + .29 * np.exp(-((np.asarray(a, float) - 1.96) / .24) ** 2)     # inham aan de voet van de waterval
 def vd(x, y):                              # meters tot de oever: negatief is water
     u, v = (np.asarray(x, float) - PX) / RX, (np.asarray(y, float) - PY) / RY
     return (np.hypot(u, v) - straal(np.arctan2(v, u))) * (RX + RY) / 2
-def pad_x(y): return -2.15 + .75 * np.sin(np.asarray(y, float) * .33 + .4)     # looplijn van de stapstenen
-def muur_y(x): return 7.3 + .5 * np.sin(np.asarray(x, float) * .28)
+def pad_x(y): return -3.1 + .75 * np.sin(np.asarray(y, float) * .33 + .4)     # looplijn van de stapstenen
+def muur_y(x): return 12.2 + .6 * np.sin(np.asarray(x, float) * .24)
 def H(x, y):
     x, y = np.asarray(x, float), np.asarray(y, float); d = vd(x, y)
     golf = .05 * np.sin(x * .55 + y * .4) + .035 * np.sin(y * .9 - x * .35)
-    return golf * ss(.2, 2.5, d) - (ss(.05, -.45, d) * .34 + ss(-.7, -1.7, d) * .75) + .62 * ss(-.05, .12, y - muur_y(x)) + .05 * ss(.7, .1, np.abs(d - .25))
+    basis = golf * ss(.2, 2.5, d) - (ss(.05, -.45, d) * .34 + ss(-.7, -1.7, d) * .75) + .78 * ss(-.05, .12, y - muur_y(x)) * ss(2.2, 3.3, np.abs(x - waterval.X)) + .05 * ss(.7, .1, np.abs(d - .25)); heuvel = waterval.heuvel(x, y) + .78 * ss(12.4, 14.5, y) * (1 - ss(2.2, 3.3, np.abs(x - waterval.X))) * ss(14.6, 18.5, y)
+    return np.where(heuvel > .02, np.maximum(basis, heuvel), basis)
 def Hs(x, y): return float(H(x, y))
 
 # ------------------------------------------------------------------ materialen uit foto's
@@ -51,9 +52,8 @@ def obj(naam, v, f, m, glad=True):
     me = bpy.data.meshes.new(naam); me.from_pydata([tuple(q) for q in v], [], [tuple(map(int, q)) for q in f]); me.update(); me.materials.append(m); me.polygons.foreach_set('use_smooth', [glad] * len(me.polygons)); o = bpy.data.objects.new(naam, me); S.collection.objects.link(o); return o
 
 # ------------------------------------------------------------------ grond: aarde, bij het water overlopend in riviergrind
-def as_(a, b, n, dicht):                   # rooster dat rond de vijver fijner is
-    t = np.linspace(0, 1, n); return a + (b - a) * t if not dicht else np.concatenate([np.linspace(a, -5, 36, endpoint=False), np.linspace(-5, 9, 300, endpoint=False), np.linspace(9, b, 36)])
-gx, gy = as_(-26, 26, 0, True), as_(-14, 34, 0, True); X, Y = np.meshgrid(gx, gy, indexing='ij'); Z = H(X, Y)
+def as_(a, b, c0, c1, n): return np.concatenate([-np.geomspace(-a, -c0, 80, endpoint=False), np.linspace(c0, c1, n, endpoint=False), np.geomspace(c1, b, 80)])      # rooster dat rond de vijver fijner is
+gx, gy = as_(-240, 240, -3, 11.5, 330), as_(-180, 260, -.5, 15.5, 370); X, Y = np.meshgrid(gx, gy, indexing='ij'); Z = H(X, Y)
 Z += np.array([[ruis(x, y, 3.1) * .018 + ruis(x, y, 9.) * .007 for y in gy] for x in gx])
 nx, ny = len(gx), len(gy); i, j = np.meshgrid(np.arange(nx - 1), np.arange(ny - 1), indexing='ij'); b0 = (i * ny + j).ravel()
 aarde, pa, ka, ba = fotomat('aarde', 'brown_mud_leaves_01', 2.2, tint=(.72, .66, .6), ruwmin=.8, bobbel=.8)
@@ -66,15 +66,19 @@ c = nt.new('ShaderNodeTexCoord'); mp = nt.new('ShaderNodeMapping'); mp.inputs['S
 def gf(k, kl): t = nt.new('ShaderNodeTexImage'); t.image = beeld(os.path.join(A, 'materialen', 'river_small_rocks', k + '.jpg'), kl); lk.new(mp.outputs[0], t.inputs[0]); return t.outputs[0]
 mx = nt.new('ShaderNodeMix'); mx.data_type = 'RGBA'; ing = [q for q in mx.inputs if q.type == 'RGBA']; lk.new(at.outputs['Fac'], mx.inputs[0]); lk.new(ka, ing[0]); lk.new(gf('Diffuse', True), ing[1]); lk.new(next(q for q in mx.outputs if q.type == 'RGBA'), pa.inputs['Base Color'])
 hm = nt.new('ShaderNodeMix'); oud = ba.inputs['Height'].links[0].from_socket; lk.new(at.outputs['Fac'], hm.inputs[0]); lk.new(oud, hm.inputs[2]); lk.new(gf('Displacement', False), hm.inputs[3]); lk.new(hm.outputs[0], ba.inputs['Height'])
+bu = grond.data.attributes.new('weide', 'FLOAT', 'POINT'); bu.data.foreach_set('value', np.maximum(np.maximum(ss(-15.2, -16.2, X), ss(16.3, 17.3, X)), np.maximum(np.maximum(ss(-13, -14, Y), ss(20.2, 21.5, Y)), .8 * ss(.6, 1.1, vd(X, Y)) * ss(-3.9, -3.3, X) * ss(10.8, 10.2, X) * ss(10., 9., Y))).ravel().astype(np.float32))
+bt = nt.new('ShaderNodeAttribute'); bt.attribute_name = 'weide'; c2 = nt.new('ShaderNodeTexCoord'); m2 = nt.new('ShaderNodeMapping'); m2.inputs['Scale'].default_value = (1 / 3.1,) * 3; lk.new(c2.outputs['Object'], m2.inputs[0]); gt_ = nt.new('ShaderNodeTexImage'); gt_.image = beeld(os.path.join(A, 'materialen', 'leafy_grass', 'Diffuse.jpg'), True); lk.new(m2.outputs[0], gt_.inputs[0])
+mb2 = nt.new('ShaderNodeMix'); mb2.data_type = 'RGBA'; ig2 = [q for q in mb2.inputs if q.type == 'RGBA']; lk.new(bt.outputs['Fac'], mb2.inputs[0]); lk.new(pa.inputs['Base Color'].links[0].from_socket, ig2[0]); gh_ = nt.new('ShaderNodeMix'); gh_.data_type = 'RGBA'; gh_.blend_type = 'MULTIPLY'; gh_.inputs[0].default_value = 1; ig3 = [q for q in gh_.inputs if q.type == 'RGBA']; ig3[1].default_value = (.26, .50, .20, 1); lk.new(gt_.outputs[0], ig3[0]); lk.new(next(q for q in gh_.outputs if q.type == 'RGBA'), ig2[1]); rt = grond.data.attributes.new('rots', 'FLOAT', 'POINT'); rt.data.foreach_set('value', (.9 * ss(.05, .35, waterval.heuvel(X, Y)) * ss(2.2, 1.0, np.abs(X - waterval.X))).ravel().astype(np.float32)); ra = nt.new('ShaderNodeAttribute'); ra.attribute_name = 'rots'      # natte donkere rots in de bedding van de waterval
+mr2 = nt.new('ShaderNodeMix'); mr2.data_type = 'RGBA'; ig4 = [q for q in mr2.inputs if q.type == 'RGBA']; lk.new(ra.outputs['Fac'], mr2.inputs[0]); lk.new(next(q for q in mb2.outputs if q.type == 'RGBA'), ig4[0]); ig4[1].default_value = (.030, .029, .022, 1); lk.new(next(q for q in mr2.outputs if q.type == 'RGBA'), pa.inputs['Base Color'])
 tik('grond')
 
 # ------------------------------------------------------------------ water: helder aan de rand, donker in het hart
 w = bpy.data.materials.new('water'); w.use_nodes = True; n, l = w.node_tree.nodes, w.node_tree.links; p = next(q for q in n if q.type == 'BSDF_PRINCIPLED'); uit = next(q for q in n if q.type == 'OUTPUT_MATERIAL')
 p.inputs['Base Color'].default_value = (1, 1, 1, 1); p.inputs['Roughness'].default_value = .0; p.inputs['IOR'].default_value = 1.333; p.inputs['Transmission Weight'].default_value = 1
-nz = n.new('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value = 2.6; nz.inputs['Detail'].default_value = 3; tc = n.new('ShaderNodeTexCoord'); l.new(tc.outputs['Object'], nz.inputs['Vector']); bp = n.new('ShaderNodeBump'); bp.inputs['Strength'].default_value = .10; bp.inputs['Distance'].default_value = .03; l.new(nz.outputs[0], bp.inputs['Height']); l.new(bp.outputs[0], p.inputs['Normal'])
+nz = n.new('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value = 2.6; nz.inputs['Detail'].default_value = 3; tc = n.new('ShaderNodeTexCoord'); l.new(tc.outputs['Object'], nz.inputs['Vector']); bp = n.new('ShaderNodeBump'); bp.inputs['Strength'].default_value = .10; bp.inputs['Distance'].default_value = .03; n2 = n.new('ShaderNodeTexWave'); n2.wave_type = 'RINGS'; n2.rings_direction = 'Z'; n2.inputs['Scale'].default_value = 3.2; n2.inputs['Distortion'].default_value = 5; n2.inputs['Detail'].default_value = 3; mq = n.new('ShaderNodeMapping'); mq.inputs['Location'].default_value = (-waterval.X, -10.0, 0); l.new(tc.outputs['Object'], mq.inputs[0]); l.new(mq.outputs[0], n2.inputs['Vector']); ln = n.new('ShaderNodeVectorMath'); ln.operation = 'LENGTH'; l.new(mq.outputs[0], ln.inputs[0]); af = n.new('ShaderNodeMapRange'); af.inputs['From Min'].default_value = .2; af.inputs['From Max'].default_value = 3.6; af.inputs['To Min'].default_value = .85; af.inputs['To Max'].default_value = 0; l.new(ln.outputs['Value'], af.inputs[0]); mv = n.new('ShaderNodeMath'); mv.operation = 'MULTIPLY_ADD'; l.new(n2.outputs[1], mv.inputs[0]); l.new(af.outputs[0], mv.inputs[1]); l.new(nz.outputs[0], mv.inputs[2]); l.new(mv.outputs[0], bp.inputs['Height']); l.new(bp.outputs[0], p.inputs['Normal'])
 tr = n.new('ShaderNodeBsdfTransparent'); tr.inputs[0].default_value = (.80, .88, .80, 1); lp = n.new('ShaderNodeLightPath'); ms = n.new('ShaderNodeMixShader'); l.new(lp.outputs['Is Shadow Ray'], ms.inputs[0]); l.new(p.outputs[0], ms.inputs[1]); l.new(tr.outputs[0], ms.inputs[2]); l.new(ms.outputs[0], uit.inputs['Surface'])
 ab = n.new('ShaderNodeVolumeAbsorption'); ab.inputs['Color'].default_value = (.42, .52, .30, 1); ab.inputs['Density'].default_value = 1.5; l.new(ab.outputs[0], uit.inputs['Volume'])
-hk = np.linspace(0, 2 * np.pi, 160, endpoint=False); r = straal(hk) * 1.12; ring = np.c_[PX + np.cos(hk) * RX * r, PY + np.sin(hk) * RY * r]
+hk = np.linspace(0, 2 * np.pi, 160, endpoint=False); r = straal(hk) * 1.10; ring = np.c_[PX + np.cos(hk) * RX * r, PY + np.sin(hk) * RY * r]
 v = [(x, y, PEIL) for x, y in ring] + [(x, y, -1.6) for x, y in ring]; obj('water', v, [list(range(160)), list(range(319, 159, -1))] + [[k, k + 160, (k + 1) % 160 + 160, (k + 1) % 160] for k in range(160)], w, False)
 
 # ------------------------------------------------------------------ stapstenen, vlonder en muur
@@ -95,24 +99,43 @@ steen, *_ = fotomat('steen', 'large_sandstone_blocks_01', 2.4, True, (.86, .84, 
 mergel, *_ = fotomat('mergel', 'white_sandstone_blocks_02', 2.0, True, (1., .93, .74), .8, .45)
 hout, *_ = fotomat('hout', 'weathered_planks', 1.6, True, (.92, .84, .74), .5, .5)
 STAP = []; v, f = [], []
-for k, y in enumerate(np.arange(-7.4, 6.6, .74)):                     # platte flagstones op loopafstand, half in het gras
-    x = float(pad_x(y)) + rng.uniform(-.07, .07); STAP.append((x, y)); m_ = 34; w_ = np.linspace(0, 2 * np.pi, m_, endpoint=False); fase = rng.uniform(0, 9)
-    rr = np.array([1 + .13 * ruis(math.cos(a) * 1.2 + fase, math.sin(a) * 1.2, 1.) + .035 * ruis(math.cos(a) * 5 + fase, math.sin(a) * 5, 1.) for a in w_]); q = rng.uniform(-.25, .25); b1 = len(v); z = Hs(x, y)
-    for sch, h in ((1.02, -.06), (1.02, .018), (.985, .036), (.8, .040), (.45, .041), (0., .040)):
+ROUTE = [(float(pad_x(y)), float(y)) for y in np.arange(-12.4, 7.2, .74)] + [(-2.42, 7.55), (-1.80, 7.95), (-1.12, 8.18)] + [(-.42 + .70 * k, 8.28 + .10 * math.sin(k * 1.7)) for k in range(9)]
+for k, (x, y) in enumerate(ROUTE):                                     # platte flagstones op loopafstand, half in het gras of net boven het water
+    x += rng.uniform(-.05, .05); STAP.append((x, y)); m_ = 34; w_ = np.linspace(0, 2 * np.pi, m_, endpoint=False); fase = rng.uniform(0, 9)
+    rr = np.array([1 + .13 * ruis(math.cos(a) * 1.2 + fase, math.sin(a) * 1.2, 1.) + .035 * ruis(math.cos(a) * 5 + fase, math.sin(a) * 5, 1.) for a in w_]); q = rng.uniform(-.25, .25); b1 = len(v); nat = float(vd(x, y)) < .25; z = PEIL + .07 if nat else Hs(x, y)
+    for sch, h in ((.9, -1.1) if nat else (1.02, -.06), (1.02, .018), (.985, .036), (.8, .040), (.45, .041), (0., .040)):
         for a, e in zip(w_, rr): u, t = math.cos(a) * e * .40 * sch, math.sin(a) * e * .29 * sch; X_, Y_ = x + u * math.cos(q) - t * math.sin(q), y + u * math.sin(q) + t * math.cos(q); v.append((X_, Y_, z + h + ruis(X_, Y_, 7.) * .006))
     f += [[b1 + r_ * m_ + e, b1 + r_ * m_ + (e + 1) % m_, b1 + (r_ + 1) * m_ + (e + 1) % m_, b1 + (r_ + 1) * m_ + e] for r_ in range(5) for e in range(m_)]
 obj('stapstenen', v, f, steen)
-VL = (3.0, 6.2, 4.05, 6.15)                                          # vlonder rechtsachter, half over het water
-b = Bouw(); x = VL[0]
-while x < VL[1]: b.blok((x + .07, (VL[2] + VL[3]) / 2 + rng.uniform(-.015, .015), .16 + rng.uniform(-.0015, .0015)), (.136, VL[3] - VL[2], .032), rng.uniform(-.002, .002), .004); x += .143
-for y in (VL[2] + .12, (VL[2] + VL[3]) / 2, VL[3] - .12): b.blok(((VL[0] + VL[1]) / 2, y, .095), (VL[1] - VL[0] - .06, .07, .10), 0, .004)
-for x in (VL[0] + .15, (VL[0] + VL[1]) / 2, VL[1] - .15): b.blok((x, VL[2] + .12, -.4), (.1, .1, .95), 0, .005)
-obj('vlonder', b.v, b.f, hout, False)
+VL = (5.45, 9.85, 6.75, 10.55)                                       # vlonder rechtsachter: de voorkant steekt ruim een meter over het water
+def plankmat():                                                        # elke plank krijgt één plank uit de foto, over de volle lengte: geen dwarsnaden
+    m = bpy.data.materials.new('plank'); m.use_nodes = True; n, l = m.node_tree.nodes, m.node_tree.links; p = next(q for q in n if q.type == 'BSDF_PRINCIPLED'); uv = n.new('ShaderNodeTexCoord')
+    def foto(k, kl): t = n.new('ShaderNodeTexImage'); t.image = beeld(os.path.join(A, 'materialen', 'weathered_planks', k + '.jpg'), kl); l.new(uv.outputs['UV'], t.inputs[0]); return t.outputs[0]
+    at = n.new('ShaderNodeAttribute'); at.attribute_name = 'toon'; hs = n.new('ShaderNodeHueSaturation'); hs.inputs['Saturation'].default_value = .95; l.new(at.outputs['Fac'], hs.inputs['Value']); l.new(foto('Diffuse', True), hs.inputs['Color']); l.new(hs.outputs[0], p.inputs['Base Color'])
+    rw = n.new('ShaderNodeMath'); rw.operation = 'MAXIMUM'; rw.inputs[1].default_value = .5; l.new(foto('Rough', False), rw.inputs[0]); l.new(rw.outputs[0], p.inputs['Roughness']); bp = n.new('ShaderNodeBump'); bp.inputs['Strength'].default_value = .35; bp.inputs['Distance'].default_value = .012; l.new(foto('Displacement', False), bp.inputs['Height']); l.new(bp.outputs[0], p.inputs['Normal']); return m
+VAK = [(.066, .163), (.175, .274), (.287, .388), (.398, .499), (.510, .611), (.622, .725), (.736, .836), (.848, .946)]                    # de planken in de foto, van links naar rechts
+def planken(naam, stukken, mat):                                       # stukken: (midden, maat, langs 'x' of 'y')
+    b = Bouw(); uv, toon = [], []; vn = 0
+    for c_, mt, as__ in stukken:
+        b.blok(c_, mt, rng.uniform(-.0012, .0012), .004); a_, e_ = VAK[int(rng.integers(8))]; lang, dw = (1, 0) if as__ == 'y' else (0, 1); u0, h0 = rng.uniform(0, 1), rng.uniform(1.15, 1.75); q = np.array(b.v[vn:]) - np.array(c_); vn = len(b.v)
+        uv.append(np.c_[a_ + (e_ - a_) * np.clip(q[:, dw] / mt[dw] + .5, .02, .98), u0 + (q[:, lang] + q[:, 2]) / 2.3]); toon += [h0] * len(q)
+    o = obj(naam, b.v, b.f, mat, False); me = o.data; U = np.concatenate(uv).astype(np.float32); ix = np.empty(len(me.loops), int); me.loops.foreach_get('vertex_index', ix); me.uv_layers.new(name='UV').data.foreach_set('uv', U[ix].ravel()); me.attributes.new('toon', 'FLOAT', 'POINT').data.foreach_set('value', np.array(toon, np.float32)); return o
+hout = plankmat(); st_ = []; x = VL[0]; yl = VL[3] - VL[2]; ym = (VL[2] + VL[3]) / 2
+while x < VL[1] - .1: st_.append(((x + .0725, ym + rng.uniform(-.018, .018), .158 + rng.uniform(-.0015, .0015)), (.145, yl, .036), 'y')); x += .1515
+bx = x - .0065
+for y in np.arange(VL[2] + .10, VL[3], .62): st_.append((((VL[0] + bx) / 2, y, .070), (bx - VL[0] - .05, .065, .14), 'x'))
+planken('vlonder', st_, hout); planken('vlonderrand', [((VL[0] - .014, ym, .100), (.028, yl, .15), 'y'), ((bx + .014, ym, .100), (.028, yl, .15), 'y'), (((VL[0] + bx) / 2, VL[2] - .034, .100), (bx - VL[0] + .056, .028, .15), 'x')], hout)
+b = Bouw()
+for x in np.linspace(VL[0] + .25, VL[1] - .25, 4):
+    for y in (VL[2] + .75, VL[2] + 2.3): b.blok((x, y, -.55), (.12, .12, 1.1), 0, .006)
+obj('palen', b.v, b.f, steen, False)
 b = Bouw()
 for laag in range(4):
-    x = -13 + laag % 2 * .25
-    while x < 13:
-        L = rng.uniform(.38, .72); c = x + L / 2; b.blok((c, float(muur_y(c)) - .02 + rng.uniform(-.015, .015), Hs(c, float(muur_y(c)) - .5) + .08 + laag * .178), (L - .007, .28, .172), math.atan(.14 * math.cos(c * .28)), .010, .0028); x += L
+    x = -14.6 + laag % 2 * .25
+    while x < 15.4:
+        L = rng.uniform(.38, .72); c = x + L / 2
+        if abs(c - waterval.X) < 2.75: x += L; continue
+        b.blok((c, float(muur_y(c)) - .02 + rng.uniform(-.015, .015), Hs(c, float(muur_y(c)) - .5) + .08 + laag * .205), (L - .007, .30, .199), math.atan(.144 * math.cos(c * .24)), .010, .0028); x += L
 obj('muur', b.v, b.f, mergel, False); tik('bouwwerk')
 
 # ------------------------------------------------------------------ bibliotheek van scans: alleen de varianten die nodig zijn
@@ -155,6 +178,8 @@ for naam, k in KL.items():
     for i in range(3): q = planten.Plant(); getattr(planten, naam)(q); MERK[naam, i] = getattr(q, 'merk', ([[0, 0, 0]], [[0, 1, 0]])); o = q.klaar(f'{naam}.{i}'); o.data.materials.clear(); o.data.materials.append(m); LIB[naam].append(o)
 mb_ = bloemen.materiaal()                                            # deze soorten staan dicht op de camera en zijn tot in de bloem uitgewerkt
 for naam in bloemen.SOORTEN: LIB[naam] = bloemen.bouw(naam, 4 if naam != 'alchemilla' else 3, mb_)
+for naam, k in soorten.SOORTEN.items(): LIB[naam] = soorten.bouw(naam, 3, mb_)
+LIB['maagdenpalm'] = haal('periwinkle_plant', r'LOD1$'); LIB['stronk'] = haal('tree_stump_01', r'.')
 mo_, mw_ = oever.materiaal(), oever.wasmateriaal()                    # waterplanten: de eenvoudige versie hierboven blijft de maat (en houdt het toeval gelijk), deze komt in beeld
 OUD_ = {}
 if 'oud' not in arg:
@@ -192,68 +217,82 @@ def zet(soort, x, y, s, z=None, rot=None, helling=.10, kies=None):
     bron = LIB[soort]; o0 = bron[int(rng.integers(len(bron))) if kies is None else kies % len(bron)]; o = bpy.data.objects.new(soort, o0.data)
     o.location = (x, y, Hs(x, y) if z is None else z); o.rotation_euler = (rng.normal() * helling, rng.normal() * helling, rng.uniform(0, 6.283) if rot is None else rot); b = o0.scale
     o.scale = (b.x * s, b.y * s, b.z * s); COL.objects.link(o); TEL[soort] = TEL.get(soort, 0) + 1; return o
-bezet = []
-def past(x, y, r): return all((x - a) ** 2 + (y - b_) ** 2 > (r + q) ** 2 * .3 for a, b_, q in bezet)
+class Raster:                                                          # onthoudt wat waar staat, in vakken van 1 meter
+    def __init__(s): s.d = {}
+    def append(s, t): s.d.setdefault((math.floor(t[0]), math.floor(t[1])), []).append(t)
+    def bij(s, x, y): return (t for i in range(-2, 3) for j in range(-2, 3) for t in s.d.get((math.floor(x) + i, math.floor(y) + j), ()))
+bezet = Raster()
+def past(x, y, r): return all((x - a) ** 2 + (y - b_) ** 2 > (r + q) ** 2 * .3 for a, b_, q in bezet.bij(x, y))
 def opstap(x, y, r=0.): return any(((x - a) / (.40 + r)) ** 2 + ((y - b_) / (.29 + r)) ** 2 < 1 for a, b_ in STAP if abs(y - b_) < 1)
 def opvl(x, y, r=.0): return VL[0] - r < x < VL[1] + r and VL[2] - r < y < VL[3] + r
 def border(x, y):                                                    # waar de aarde open is voor planten
     d = float(vd(x, y)); m_ = float(muur_y(x)); k = ruis(x, y, .5) * .5
-    return (x < float(pad_x(y)) - 1.35 + k and x > -9 and y > -5.5 and y < m_ - .1) or (y > m_ + .25 and y < m_ + 3.4) or (m_ - 1.3 + k < y < m_ - .2 and x > -.9) or (x > 5.9 + k and d > .5 and y > -4.5 and y < m_)
+    if opvl(x, y, .12) or waterval.dicht(x, y): return False
+    eiland = ((x - 6.3) / 2.5) ** 2 + ((y + 4.6) / 1.5) ** 2 < 1 + k or ((x - 2.3) / 2.1) ** 2 + ((y + 6.6) / 1.15) ** 2 < 1 + k; heuvel = abs(x - waterval.X) < 3.4 and 9.9 < y < 15 and d > .35
+    return (x < float(pad_x(y)) - 1.35 + k and -13.8 < x and -10.5 < y < m_ - .1) or (y > m_ + .25 and y < m_ + 6.6 and -13.5 < x < 14.6) or (m_ - 1.6 + k < y < m_ - .2 and x > -2.2) or (10.7 + k < x < 14.8 and d > .5 and -9.5 < y < m_) or eiland or heuvel
 # keien langs de oever, in groepen; de grootste half ingegraven
-for a in np.arange(0, 6.28, .13):
+for a in np.arange(0, 6.28, .075):
     q = math.sin(a * 3 + 1) + .5 * math.sin(a * 7); s = (.34 if q > .5 else .2 if q > -.4 else .12) * rng.uniform(.75, 1.25); rr = float(straal(a)) * rng.uniform(1.0, 1.07); x, y = PX + math.cos(a) * RX * rr, PY + math.sin(a) * RY * rr
-    if opvl(x, y, .1) or opstap(x, y, .25): continue
+    if opvl(x, y, .1) or opstap(x, y, .25) or waterval.dicht(x, y): continue
     zet('kei', x, y, s, Hs(x, y) - .16 * s, helling=.08); bezet.append((x, y, s * .8))
-for x, y, s in [(-4.6, -1.6, .5), (6.3, .2, .55), (-3.7, 4.9, .42), (4.4, -1.15, .38), (-.7, 6.6, .3)]: zet('kei', x, y, s, Hs(x, y) - .25 * s); bezet.append((x, y, s * 1.4))
-for _ in range(900):
+for x, y, s in [(-5.6, -3.6, .5), (10.9, 1.2, .55), (-4.9, 5.4, .42), (8.0, -.9, .38), (-2.9, 9.2, .4), (5.0, -4.2, .42), (-6.6, 1.0, .45)]: zet('kei', x, y, s, Hs(x, y) - .25 * s); bezet.append((x, y, s * 1.4))
+for _ in range(1700):
     a = rng.uniform(0, 6.283); rr = float(straal(a)) * rng.uniform(.93, 1.12); x, y = PX + math.cos(a) * RX * rr, PY + math.sin(a) * RY * rr
-    if not opstap(x, y): zet('zwerf', x, y, rng.uniform(.2, .8), Hs(x, y) - .008, helling=.4)
-for x, y, s, k in [(-6.9, 4.2, 1.15, 'boom'), (6.9, 9.4, 1.25, 'boom'), (-3.6, 10.4, 1.3, 'boom'), (2.2, 11.6, 1.15, 'boom'), (10.6, 5.0, 1.3, 'boom'), (-9.8, 10.5, 1.5, 'boom'), (12., 11.5, 1.6, 'boom'), (-13., 16., 1.9, 'boom2'), (-6., 16.5, 1.9, 'boom'), (5., 17., 2., 'boom'), (-.5, 18.5, 2., 'boom2'), (10.5, 18.5, 2.1, 'boom3'), (15., 5., 1.7, 'boom'), (17., 13., 2., 'boom2')]: zet(k, x, y, s, helling=.02); bezet.append((x, y, .5))
-HG = [(-10.5, -9), (-10.8, 0), (-10.2, 8), (-7.5, 12.2), (0, 13.6), (7, 12.8), (11.2, 9), (11.8, 0), (11.4, -9)]    # haag rondom, met zachte bochten
-hx, hy = (np.interp(np.linspace(0, 8, 400), range(9), [q[k] for q in HG]) for k in (0, 1)); kn = np.ones(41) / 41; hx, hy = (np.convolve(np.pad(q, 20, 'edge'), kn, 'valid') for q in (hx, hy)); lengte = np.r_[0, np.cumsum(np.hypot(np.diff(hx), np.diff(hy)))]
+    if not opstap(x, y) and not waterval.dicht(x, y): zet('zwerf', x, y, rng.uniform(.2, .8), Hs(x, y) - .008, helling=.4)
+BOMEN = [(-9.6, 4.6, 1.3, 'boom'), (10.6, 14.6, 1.35, 'boom'), (-5.4, 14.9, 1.4, 'boom'), (6.2, 16.4, 1.25, 'boom'), (13.0, 7.2, 1.3, 'boom'), (-11.6, -5.6, 1.35, 'boom'), (6.9, -4.7, .95, 'boom'), (-1.6, 17.2, 1.35, 'boom3'), (-13.2, 13.4, 1.5, 'boom'), (14.2, 17.5, 1.6, 'boom'), (-18., 21., 1.9, 'boom2'), (-9., 22.5, 1.9, 'boom'), (4., 23., 2., 'boom'), (-3., 25., 2., 'boom2'), (12.5, 24., 2.1, 'boom3'), (20., 8., 1.8, 'boom'), (21., 18., 2., 'boom2'), (-20., 3., 1.9, 'boom'), (-20., -9., 1.8, 'boom2'), (20.5, -5., 1.9, 'boom')]
+for a in np.arange(0, 6.283, .085):                                   # bomenrijen in de verte, rondom
+    for r_ in (38, 62): q = a + rng.normal() * .03; zet(('boom', 'boom2', 'boom3')[int(rng.integers(3))], 1 + math.cos(q) * r_ * rng.uniform(.9, 1.15), 4 + math.sin(q) * r_ * rng.uniform(.9, 1.15), rng.uniform(1.9, 3.0), helling=.02)
+for x, y, s, k in BOMEN: zet(k, x, y, s, helling=.02); bezet.append((x, y, .5))
+HG = [(-14.5, -13), (-15, -2), (-14.6, 9), (-11.8, 17), (0, 19.8), (10, 19.3), (15.2, 14.5), (16, 3), (15.6, -13)]    # haag rondom, met zachte bochten
+hx, hy = (np.interp(np.linspace(0, 8, 600), range(9), [q[k] for q in HG]) for k in (0, 1)); kn = np.ones(41) / 41; hx, hy = (np.convolve(np.pad(q, 20, 'edge'), kn, 'valid') for q in (hx, hy)); lengte = np.r_[0, np.cumsum(np.hypot(np.diff(hx), np.diff(hy)))]
 for t in np.arange(0, lengte[-1] - .5, .5):
     x, y = np.interp(t, lengte, hx), np.interp(t, lengte, hy); x2, y2 = np.interp(t + .4, lengte, hx), np.interp(t + .4, lengte, hy); zet('haag', x, y, rng.uniform(.98, 1.04), Hs(x, y) - .05, math.atan2(y2 - y, x2 - x), .01)
 def golf(x, y, f=.55): return ruis(x, y, f, 9.) * .5 + .5
-hoog = ['molinia', 'verbena', 'echinacea', 'achillea', 'molinia']; mid = ['salvia', 'echinacea', 'achillea', 'salvia', 'heester', 'kruid']; laag_ = ['alchemilla', 'salvia', 'carex', 'alchemilla', 'varen']
+hoog = ['molinia', 'verbena', 'miscanthus', 'digitalis', 'echinacea', 'persicaria', 'achillea', 'hortensia', 'molinia']; mid = ['salvia', 'echinacea', 'rudbeckia', 'achillea', 'lavendel', 'persicaria', 'heester', 'salvia', 'geranium', 'rudbeckia']; laag_ = ['alchemilla', 'lavendel', 'geranium', 'carex', 'salvia', 'geranium', 'alchemilla']; schaduw_ = ['hosta', 'varen', 'hortensia', 'maagdenpalm', 'varen', 'hosta', 'alchemilla', 'geranium']; beek = ['varen', 'hosta', 'schildblad', 'alchemilla', 'carex', 'geranium', 'varen']
 def vak(n, x0, x1, y0, y1, mag, kern):
     for _ in range(n):
         x, y = rng.uniform(x0, x1), rng.uniform(y0, y1)
         if not mag(x, y) or opstap(x, y, .28): continue
         naam, r, s = kern(x, y)
         if past(x, y, r): bezet.append((x, y, r)); zet(naam, x, y, s * rng.uniform(.85, 1.18))
+RUIMTE = dict(heester=.2, kruid=.17, varen=.3, molinia=.27, carex=.19, miscanthus=.62, hortensia=.46, hosta=.36, schildblad=.58, persicaria=.34, lavendel=.24, rudbeckia=.27, geranium=.29, digitalis=.22, maagdenpalm=.2); MAAT = dict(heester=2.1, kruid=1.5, varen=.8, digitalis=.95, miscanthus=.92, maagdenpalm=1.3)
 def kern(x, y):
-    m_ = float(muur_y(x)); rand = min(abs(x - (float(pad_x(y)) - 1.35)) if x < pad_x(y) else 9, abs(y - m_ - .25) if y > m_ else 9, abs(m_ - 1.3 - y) if y < m_ and x > -.9 else 9, abs(x - 5.9) if x > 5 else 9); g = golf(x, y); schaduw = min(math.hypot(x - a, y - b_) for a, b_ in ((-6.9, 4.2), (6.9, 9.4), (-3.6, 10.4), (2.2, 11.6))) < 1.7
-    if schaduw: return [('varen', .3, 1.05), ('alchemilla', .24, 1.), ('varen', .3, .9), ('netel', .14, 1.6)][int(g * 7.9) % 4]
-    rij = laag_ if rand < .45 else mid if rand < 1.15 else hoog; naam = rij[int(g * len(rij) * 2.2) % len(rij)]; return naam, {'heester': .2, 'kruid': .17, 'varen': .3, 'molinia': .27, 'carex': .19}.get(naam, .2), {'heester': 2.1, 'kruid': 1.5, 'varen': .8}.get(naam, 1.)
-vak(16000, -9, 10, -5.5, 11, border, kern)
-for _ in range(700):                                                 # oeverplanten in groepen, met open stukken om het water te zien
+    m_ = float(muur_y(x)); rand = min(abs(x - (float(pad_x(y)) - 1.35)) if x < pad_x(y) else 9, abs(y - m_ - .25) if y > m_ else 9, abs(m_ - 1.6 - y) if y < m_ and x > -2.2 else 9, abs(x - 10.7) if x > 10 else 9, 1.5 * (1 - math.hypot((x - 6.3) / 2.5, (y + 4.6) / 1.5)) if y < -2.5 and 4.4 < x < 9.6 else .3 if -8.5 < y < -5 and 0 < x < 4.6 else 9); g = golf(x, y) * .75 + golf(x + 40, y - 17, 1.1) * .25; donker = min(math.hypot(x - q[0], y - q[1]) for q in BOMEN) < 1.8
+    rij = beek if abs(x - waterval.X) < 3.3 and 9.8 < y < 15 else schaduw_ if donker else laag_ if rand < .5 else mid if rand < 1.5 else hoog
+    naam = rij[int(g * len(rij) * 2.6) % len(rij)]; return naam, RUIMTE.get(naam, .2), MAAT.get(naam, 1.)
+waterval.bouw(S, obj, zet, LIB, bpy.data.materials['water'], Hs, PEIL, bezet); tik('waterval')
+vak(5000, -2, 5.2, 9.8, 15, border, kern); vak(34000, -14, 15, -10.5, 19.2, border, kern)
+for _ in range(1500):                                                 # oeverplanten in groepen, met open stukken om het water te zien
     a = rng.uniform(0, 6.283); g = math.sin(a * 2.0 + 2.6) + .6 * math.sin(a * 5 + 1); rr = float(straal(a)) * rng.uniform(.93, 1.16); x, y = PX + math.cos(a) * RX * rr, PY + math.sin(a) * RY * rr; ach = math.sin(a) > -.15
-    if g < .1 or opvl(x, y, .15) or opstap(x, y, .3): continue
-    naam = ('iris' if golf(x, y, .9) > .52 else 'lisdodde' if golf(x, y, .9) < .4 else 'kattenstaart') if ach else ('carex' if golf(x, y, 1.) > .42 else 'iris')
-    if past(x, y, .2): bezet.append((x, y, .2)); zet(naam, x, y, rng.uniform(.8, 1.1) * (1 if ach else .75), max(Hs(x, y), -.38))
-for _ in range(1300):
+    if g < -.1 or opvl(x, y, .15) or opstap(x, y, .3) or waterval.dicht(x, y, .7): continue
+    naam = 'schildblad' if golf(x, y, .5) > .66 else ('iris' if golf(x, y, .9) > .52 else 'lisdodde' if golf(x, y, .9) < .4 else 'kattenstaart') if ach else ('carex' if golf(x, y, 1.) > .42 else 'iris')
+    if naam in ('lisdodde', 'kattenstaart') and x < 1.2 and 4.4 < y < 8.2: naam = 'carex'
+    if past(x, y, .2): bezet.append((x, y, .2)); zet(naam, x, y, rng.uniform(.8, 1.1) * (1 if ach else .75), max(Hs(x, y), -.38 if naam != 'schildblad' else -.12))
+for _ in range(2600):
     a = rng.uniform(0, 6.283); rr = float(straal(a)) * rng.uniform(1.03, 1.30); x, y = PX + math.cos(a) * RX * rr, PY + math.sin(a) * RY * rr
-    if ruis(x, y, 1.1, 3.) < -.12 or opstap(x, y, .08) or opvl(x, y, -.1) or not past(x, y, .02): continue
+    if ruis(x, y, 1.1, 3.) < -.12 or opstap(x, y, .08) or opvl(x, y, .02) or waterval.dicht(x, y) or not past(x, y, .02): continue
     zet(['klaver', 'mos', 'ruig', 'onkruid', 'klaver', 'carex'][int(rng.integers(6))], x, y, rng.uniform(.5, .9)); bezet.append((x, y, .07))
-for x, y, s in [(.2, 1.6, 1.), (.75, 1.25, .8), (2.7, 2.9, 1.1), (3.3, 2.5, .9), (1.6, 3.2, .85), (-.4, 2.5, .8), (2.4, 1.0, .7)]: zet('lelie', x, y, s * 1.25, PEIL + .004, helling=0)
+for x, y, s in [(1.0, 4.2, 1.), (1.6, 3.7, .8), (1.7, 4.6, .9), (.6, 4.9, .75), (4.7, 4.6, 1.1), (5.4, 4.1, .9), (5.3, 5.0, .85), (4.2, 3.9, .8), (7.6, 4.4, 1.), (8.1, 3.8, .8), (3.2, 2.5, .85), (3.9, 2.2, .7)]: zet('lelie', x, y, s * 1.25, PEIL + .004, helling=0)
 tik('borders')
 gn = 0                                                               # gazon: dicht, korter langs het pad, met klaver en madelief-achtig onkruid
-def gazon(x, y): return not border(x, y) and float(vd(x, y)) > .42 + ruis(x, y, 1.8) * .25 and y < float(muur_y(x)) - .25 and not opvl(x, y, -.1)
-cel = .17
-for x in np.arange(-9, 9.5, cel):
-    for y in np.arange(-9.5, 8, cel):
+def gazon(x, y): return not border(x, y) and float(vd(x, y)) > .42 + ruis(x, y, 1.8) * .25 and y < float(muur_y(x)) - .25 and not opvl(x, y, .02) and not waterval.dicht(x, y) and Hs(x, y) < .3
+cel = .16
+for x in np.arange(-6, 14, cel):
+    for y in np.arange(-13, 12.2, cel):
         a, b_ = x + rng.uniform(-.06, .06), y + rng.uniform(-.06, .06); afst = math.hypot(a, b_ + 6)
         if not gazon(a, b_) or opstap(a, b_, .06): continue
         rnd = float(vd(a, b_)) < .8 or border(a - .35, b_) or border(a + .35, b_); zet('ruig' if rnd and rng.random() < .6 else 'zode', a, b_, rng.uniform(.9, 1.1), Hs(a, b_) - .004, helling=.05); gn += 1
-for _ in range(1500):
-    x, y = rng.uniform(-6, 7), rng.uniform(-8, 7); g = golf(x, y, .8)
+for _ in range(2600):
+    x, y = rng.uniform(-6, 11), rng.uniform(-12, 11); g = golf(x, y, .8)
     if gazon(x, y) and not opstap(x, y) and g > .52: zet(['klaver', 'onkruid', 'klaver'][int(golf(x, y, 1.7) * 9) % 3], x, y, rng.uniform(.55, .95))
 for _ in range(2600):                                                # mos op de voegen, bladafval en takjes op de aarde
-    x, y = rng.uniform(-9, 9), rng.uniform(-8, 10); d = float(vd(x, y))
+    x, y = rng.uniform(-13, 14), rng.uniform(-12, 17); d = float(vd(x, y))
+    if d < .2: continue
     if opstap(x, y, .1) and not opstap(x, y, -.03): zet('mos', x, y, rng.uniform(.6, 1.2), Hs(x, y))
     elif border(x, y) and rng.random() < .10: zet('tak' if rng.random() < .25 else 'schors', x, y, rng.uniform(.25, .6), Hs(x, y) + .01, helling=.2)
-for x, y, s in [(5.75, 5.85, 1.3), (5.35, 5.95, .9)]: zet('pot', x, y, s, .176, helling=0); zet('varen' if s > 1 else 'carex', x, y, .5, .176 + .16 * s, helling=.02)
-zet('gieter', 3.35, 5.8, 1., .176, 2.2, 0); tik('strooien ' + str(TEL))
+for x, y, s in [(9.45, 10.15, 1.5), (9.05, 10.3, 1.0)]: zet('pot', x, y, s, .176, helling=0); zet('varen' if s > 1 else 'carex', x, y, .5, .176 + .16 * s, helling=.02)
+zet('gieter', 5.85, 10.2, 1., .176, 2.2, 0); tik('strooien ' + str(TEL))
+_toeval = rng.bit_generator.state; TAFEL = tafel.bouw(A, S, Bouw, obj, fotomat, haal, zet, LIB); rng.bit_generator.state = _toeval; tik('tekentafel')   # het toeval gaat terug, zodat de rest van de tuin gelijk blijft
 
 # ------------------------------------------------------------------ licht, camera en rendering
 wl = bpy.data.worlds.new('lucht'); S.world = wl; wl.use_nodes = True; n, l = wl.node_tree.nodes, wl.node_tree.links; bgk = next(q for q in n if q.type == 'BACKGROUND')
@@ -265,9 +304,9 @@ z = bpy.data.objects.new('zon', bpy.data.lights.new('zon', 'SUN')); z.data.energ
 hg, az = math.radians(L[4]), math.radians(L[5]); richt = Vector((math.sin(az) * math.cos(hg), math.cos(az) * math.cos(hg), math.sin(hg))); z.rotation_euler = richt.to_track_quat('Z', 'Y').to_euler()
 CAMS = dict(entree=((-1.75, -7.6, 1.45), (.1, 2.2, .35), 28), oever=((-1.5, -1.3, .75), (2.2, 3.0, .0), 32), boven=((-1.5, -9., 9.), (.5, 2.5, 0), 26), border=((-1.9, 1.5, 1.2), (-5.6, 3.6, .55), 35))
 c = bpy.data.objects.new('camera', bpy.data.cameras.new('camera')); S.collection.objects.link(c); S.camera = c; c.data.clip_start = .02
-# de rit: (beeld, plek, kijkpunt, lens). Haltes horen bij pagina's: 0 plattegrond, 32 home, 76 entree, 116 tuinen, 156 vijvers, 188 studio, 214 werk, 240 kennismaken
-RIT = [(0, (.6, 1.4, 17.), (.6, 2.0, 0), 27), (32, (-1.5, -9., 9.), (.5, 2.5, 0), 26), (56, (-2.0, -9.3, 3.6), (.2, 2.4, .3), 27), (76, (-2.2, -7.4, 1.5), (.1, 2.2, .45), 28), (98, (-2.5, -4.6, 1.32), (-3.6, 1.6, .60), 31), (116, (-2.35, -2.3, 1.18), (-5.2, 1.1, .62), 34), (136, (-2.05, -2.0, 1.0), (-1.2, 3.2, .30), 32), (156, (-1.5, -1.3, .75), (2.2, 3.0, .0), 32),
-       (172, (-1.62, .9, 1.15), (2.8, 4.3, .10), 30), (188, (-1.45, 3.3, 1.35), (4.0, 4.9, .25), 30), (202, (-.4, 3.0, 1.45), (2.6, 7.6, .75), 30), (214, (1.0, 2.0, 1.5), (1.2, 8.4, 1.05), 31), (228, (.6, -2.4, 4.2), (1.0, 4.8, .5), 28), (240, (.2, -7.6, 7.2), (.9, 3.4, .1), 26)]
+# de rit: (beeld, plek, kijkpunt, lens). Haltes horen bij pagina's: 0 plattegrond, 32 home, 76 entree, 116 tuinen, 156 vijvers, 188 studio, 214 werk, op 200-214 de tekentafel, 240 kennismaken
+RIT = [(0, (1.2, 2.2, 25.), (1.2, 3.0, 0), 27), (32, (-2.6, -13.6, 10.5), (1.8, 4.6, .2), 26), (56, (-3.3, -12.6, 3.8), (1.2, 4.8, .6), 27), (76, (-3.4, -9.6, 1.65), (1.0, 6.0, .85), 28), (98, (-3.3, -5.4, 1.5), (-6.2, .2, .70), 31), (116, (-3.0, -2.6, 1.4), (-6.8, 1.4, .70), 34), (136, (-2.75, -.4, 1.4), (-.2, 7.0, .60), 32), (156, (-2.45, 3.2, 1.35), (3.4, 9.0, .35), 30),
+       (172, (-2.2, 6.4, 1.5), (1.7, 10.8, .70), 29), (188, (.5, 8.0, 1.62), (1.9, 11.2, .95), 28), (200, (4.0, 8.15, 1.75), (7.4, 9.5, .80), 29), (208, (6.45, 7.6, 2.0), (7.3, 9.3, .95), 30), (214, (7.3, 7.72, 2.12), (7.42, 9.32, .95), 30), (228, (3.0, -1.0, 4.6), (3.4, 8.2, .5), 28), (240, (-1.0, -10.8, 8.2), (2.4, 6.0, .1), 26)]
 KN = np.array([[k, *a, *b_, q] for k, a, b_, q in RIT], float)
 def rit(f):                                                            # monotone kubische lijn: vloeiend, zonder doorschieten
     i = int(np.clip(np.searchsorted(KN[:, 0], f, 'right') - 1, 0, len(KN) - 2)); x, y = KN[:, 0], KN[:, 1:]; h = np.diff(x)[:, None]; d = np.diff(y, axis=0) / h; m_ = np.zeros_like(y)
@@ -329,13 +368,13 @@ if GROEI < 1 or SEIZOEN != 'zomer':
     tik(f'moment: groei {GROEI}, {SEIZOEN}')
 if LICHT == 'avond':                                                  # blauwe uur met lage tuinlampen langs het pad
     gl = bpy.data.materials.new('lamp'); gl.use_nodes = True; p = next(q for q in gl.node_tree.nodes if q.type == 'BSDF_PRINCIPLED'); p.inputs['Emission Color'].default_value = (1, .62, .28, 1); p.inputs['Emission Strength'].default_value = 14
-    zw = bpy.data.materials.new('paal'); zw.use_nodes = True; next(q for q in zw.node_tree.nodes if q.type == 'BSDF_PRINCIPLED').inputs['Base Color'].default_value = (.03, .03, .03, 1); LP = [(a - .62, b_ + .1) for a, b_ in STAP[1::3]] + [(VL[0] - .12, VL[2] + .5), (VL[0] - .12, VL[3] - .3), (6.1, .6), (5.9, -2.6)]
+    zw = bpy.data.materials.new('paal'); zw.use_nodes = True; next(q for q in zw.node_tree.nodes if q.type == 'BSDF_PRINCIPLED').inputs['Base Color'].default_value = (.03, .03, .03, 1); LP = [(a - .62, b_ + .1) for a, b_ in STAP[1::3]] + [(VL[0] - .12, VL[2] + .5), (VL[0] - .12, VL[3] - .3), (10.5, 1.6), (4.2, -3.2)]
     for x, y in LP:
         z0 = max(Hs(x, y), PEIL)
         for h, d, m in ((.16, .018, zw), (.345, .030, gl)):
             bpy.ops.mesh.primitive_cylinder_add(radius=d, depth=.32 if m is zw else .05, location=(x, y, z0 + h)); bpy.context.object.data.materials.append(m)
         q = bpy.data.objects.new('gloed', bpy.data.lights.new('gloed', 'POINT')); q.data.energy = 7; q.data.color = (1, .60, .28); q.data.shadow_soft_size = .035; q.location = (x, y, z0 + .42); S.collection.objects.link(q)
-    for x, y in ((-6.5, 3.5), (6.6, 8.7), (-3.3, 9.6)):
+    for x, y in ((-9.2, 3.9), (10.3, 13.9), (-5.1, 14.1)):
         q = bpy.data.objects.new('boomlicht', bpy.data.lights.new('boomlicht', 'SPOT')); q.data.energy = 90; q.data.color = (1, .68, .38); q.data.spot_size = 1.1; q.location = (x + .5, y - .7, Hs(x, y) + .1); q.rotation_euler = (math.radians(180), 0, 0); S.collection.objects.link(q)
 # loopruimte vrijhouden: wat tegen de lens zou komen gaat weg, zoals een hovenier het pad vrijknipt
 PAD = [rit(f)[0] for f in range(0, 241)]; weg = 0; WEG = []
@@ -349,7 +388,7 @@ for o in list(COL.objects):
 tik(f'pad vrijgehouden, {weg} planten weg'); print('OEVER', sorted((o.name.split('.')[0], round(o.location.x, 2), round(o.location.y, 2)) for o in COL.objects if o.name.split('.')[0] in oever.SOORTEN))
 def strook(f, marge=.012):                                             # uitsnede van een beeld waarin waterplanten, hun schaduw of spiegeling kunnen staan: (x0, x1, y0, y1) van 0 tot 1
     p0, p1, lens = rit(f); R = np.array((p1 - p0).to_track_quat('-Z', 'Y').to_matrix()); P = []
-    for me, M in [(o.data, np.array(o.matrix_basis)) for o in COL.objects if o.name.split('.')[0] in oever.SOORTEN] + WEG:
+    for me, M in ([(o.data, np.array(o.matrix_world)) for o in TAFEL] if 'tafel' in arg else [(o.data, np.array(o.matrix_basis)) for o in COL.objects if o.name.split('.')[0] in oever.SOORTEN] + WEG):
       for me in (me, OUD_.get(me.name, me)):                             # ook de plek van de oude plant moet overschilderd worden
         if me.name not in PUNT: q = np.empty(len(me.vertices) * 3, np.float32); me.vertices.foreach_get('co', q); PUNT[me.name] = q.reshape(-1, 3)[::max(1, len(me.vertices) // 1500)]
         v = PUNT[me.name] @ M[:3, :3].T + M[:3, 3]; P += [v, v * [1, 1, -1] + [0, 0, 2 * PEIL], v - np.array(richt) * np.maximum(0, v[:, 2:] - PEIL) / richt.z]
@@ -358,14 +397,14 @@ def strook(f, marge=.012):                                             # uitsned
 PUNT = {}
 if 'stroken' in arg:
     for f in range(0, 241, 4): k = strook(f); print('STROOK', f, None if k is None else [round(q, 2) for q in k], 0 if k is None else round((k[1] - k[0]) * (k[3] - k[2]), 2))
-if 'maquette' in arg:                                                  # dezelfde tuin als lichte gegevens voor de draaibare weergave in de browser
+if 'maquette' in arg or 'maquette' in OPT:                                                  # dezelfde tuin als lichte gegevens voor de draaibare weergave in de browser
     import json
     ob = {}
     for o in COL.objects:
         k = soort_van(o)
         if k in ('zode', 'ruig', 'zwerf', 'mos', 'klaver', 'onkruid', 'schors', 'tak'): continue
         ob.setdefault(k, []).append([round(float(q), 2) for q in (o.location.x, o.location.y, o.location.z, max(o.dimensions.x, o.dimensions.y), o.dimensions.z, o.rotation_euler.z % 6.283)])
-    gx2, gy2 = np.linspace(-9.5, 9.5, 77), np.linspace(-9.5, 12, 87); json.dump(dict(peil=PEIL, vlonder=VL, stap=[[round(a, 2), round(b_, 2)] for a, b_ in STAP], oever=[[round(float(PX + math.cos(a) * RX * straal(a)), 2), round(float(PY + math.sin(a) * RY * straal(a)), 2)] for a in np.linspace(0, 2 * math.pi, 72, endpoint=False)], muur=[[round(float(x), 2), round(float(muur_y(x)), 2)] for x in np.linspace(-9.5, 9.5, 39)], x=[-9.5, 9.5, 77], y=[-9.5, 12, 87], hoogte=[round(float(Hs(x, y)), 3) for x in gx2 for y in gy2], planten=ob), open(os.path.join(HIER, '..', 'public', 'model', 'maquette.json'), 'w'), separators=(',', ':')); tik('maquette')
+    gx2, gy2 = np.linspace(-9.5, 9.5, 77), np.linspace(-9.5, 12, 87); json.dump(dict(peil=PEIL, waterval=[waterval.X, waterval.HALF, [list(q) for q in waterval.TREDEN]], vlonder=VL, stap=[[round(a, 2), round(b_, 2)] for a, b_ in STAP], oever=[[round(float(PX + math.cos(a) * RX * straal(a)), 2), round(float(PY + math.sin(a) * RY * straal(a)), 2)] for a in np.linspace(0, 2 * math.pi, 72, endpoint=False)], muur=[[round(float(x), 2), round(float(muur_y(x)), 2)] for x in np.linspace(-9.5, 9.5, 39)], x=[-9.5, 9.5, 77], y=[-9.5, 12, 87], hoogte=[round(float(Hs(x, y)), 3) for x in gx2 for y in gy2], planten=ob), open(os.path.join(HIER, '..', *OPT.get('maquette', 'public/model/maquette.json').split('/')), 'w'), separators=(',', ':')); tik('maquette')
 S.render.engine = 'CYCLES'; cy = S.cycles; cy.samples = SMP; cy.use_adaptive_sampling = True; cy.adaptive_threshold = .03 if SMP < 60 else .018; cy.use_denoising = True; cy.max_bounces = 7; cy.diffuse_bounces = 3; cy.glossy_bounces = 3; cy.transmission_bounces = 6; cy.transparent_max_bounces = 16; cy.sample_clamp_indirect = 6; cy.caustics_reflective = False; cy.caustics_refractive = False
 S.render.use_simplify = True; cy.texture_limit_render = '2048' if BREED > 1300 else '1024'; S.render.use_persistent_data = True
 S.render.resolution_x = BREED; S.render.resolution_y = BREED * 9 // 16; S.view_settings.view_transform = 'AgX'
@@ -429,7 +468,8 @@ elif CAM == 'diep':                                                    # diepte 
         v = (np.sqrt(np.clip(.2 / np.maximum(z_, .2), 0, 1)) * 65535).astype(np.uint16)       # wortel van omgekeerde diepte: fijn dichtbij en ver weg
         w_ = oiio.ImageOutput.create(doel); w_.open(doel, oiio.ImageSpec(v.shape[1], v.shape[0], 1, 'uint16')); w_.write_image(v[..., None].copy()); w_.close(); tik(f'DIEPTE {f}')
 elif CAM == 'halte':                                                   # één beeld van de rit als variant: halte <breedte> <samples> <licht> beeld=116 naam=...
-    richten(*rit(int(OPT['beeld'])), dof=60 < int(OPT['beeld']) < 226); S.render.filepath = os.path.join(HIER, 'renders', OPT['naam'] + '.png'); bpy.ops.render.render(write_still=True); tik('BEELD ' + OPT['naam'])
+    fs_ = [int(q) for q in OPT['beeld'].split(',')]                      # meer beelden mag ook: beeld=196,206 geeft naam-196 en naam-206
+    for f in fs_: naam = OPT['naam'] + (f'-{f}' if len(fs_) > 1 else ''); richten(*rit(f), dof=60 < f < 226); S.render.filepath = os.path.join(HIER, 'renders', naam + '.png'); bpy.ops.render.render(write_still=True); tik('BEELD ' + naam)
 elif CAM != 'niets':
     for naam in CAM.split(','): richten(*CAMS[naam], dof=naam != 'boven'); S.render.filepath = os.path.join(HIER, 'renders', OPT.get('naam', f'{naam}-{LICHT}') + '.png'); bpy.ops.render.render(write_still=True); tik('BEELD ' + naam)
 tik('KLAAR')

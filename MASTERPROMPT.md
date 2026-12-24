@@ -169,7 +169,10 @@ Een echte tuin op ooghoogte, geen maquette. Stapstenen leiden langs een border v
 - [x] Stotteren bij scrollen opgelost (24 december). Oorzaak: de camera verspringt 2 tot 60 cm per beeld en overvloeien gaf dubbele planten. Nu heeft elk beeld een dieptekaart (`wereld.py`, stand `diep`, nog geen seconde per beeld) en berekent `src/rit.js` elke camerastand ertussen. Gemeten tegen echte renders: 19 tot 26 dB, met overvloeien 14 tot 19 dB
 - Geleerd: 60 beelden per seconde zegt niets over soepelheid als de inhoud tussen twee beelden dubbel is. Kijk ook naar een tussenbeeld zelf
 - Geleerd: verandert de tuin of het camerapad, render dan ook de dieptekaarten opnieuw. Zwaar opstartwerk (de libel) wacht tot er niet gescrold wordt
-- [ ] Idee van Nick: tekentafel met planten aan beide zijden en foto's als voorwerpen in de tuin
+- [ ] Grote tuin (24 december, tak `grote-tuin`, nog niet op de preview). Wens van Nick: tekentafel, een vlonder met echte planken die over het water steekt, grotere vijver en tuin, meer planten, een waterval, een wereld om doorheen te lopen. Gebouwd: vijver van circa 11 bij 8 meter, waterval in drie treden (`blender/waterval.py`), stapstenen door het water, vlonder met planken uit één stuk, tekentafel met beplantingsplan van deze tuin (`blender/tafel.py`, `gereedschap-tafel.mjs`), negen nieuwe plantensoorten (`blender/soorten.py`), nieuwe looproute. Camerapad: 0 van 241 beelden raken iets
+- [ ] Na akkoord van Nick op de testbeelden: hele rit, dieptekaarten en de acht momentbeelden opnieuw renderen; daarna pas `public/model/maquette.json`, `src/libel.js` (vliegroute en rustplek), de 3D-weergave en de leesbaarheid bijwerken en publiceren. `src/baan.js` op deze tak hoort bij de nieuwe rit en mag niet eerder op `preview` staan
+- [ ] Idee van Nick: fotoborden met eigen werk in de tuin
+- Geleerd: een houtfoto met meerdere plankjes over een vlonder leggen geeft tegels. Geef elke plank één plank uit de foto, over de volle lengte
 - [x] Site met alle routes, NL/EN, camerarit, 3D-maquette, Blueprint, zoeken en instellingen
 - [x] Preview op Vercel, tak `preview`: https://gronn-g3d-git-preview-gronn.vercel.app
 - [ ] Fijnere stappen (2, 1) in de site zetten en opnieuw controleren
