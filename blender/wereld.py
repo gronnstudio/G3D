@@ -7,8 +7,9 @@ from mathutils import Vector, noise
 HIER = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HIER); A = os.path.join(HIER, 'assets')
 arg = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else []
 CAM = arg[0] if arg else 'entree'; BREED = int(arg[1]) if len(arg) > 1 else 960; SMP = int(arg[2]) if len(arg) > 2 else 48; LICHT = arg[3] if len(arg) > 3 else 'goud'
+OPT = dict(a.split('=') for a in arg if '=' in a); GROEI = float(OPT.get('groei', 1)); SEIZOEN = OPT.get('seizoen', 'zomer')    # varianten vanaf hetzelfde standpunt
 bpy.ops.wm.read_factory_settings(use_empty=True); S = bpy.context.scene; rng = np.random.default_rng(7); T0 = time.time()
-import planten
+import planten, bloemen
 def tik(t): print('[%5.1fs] %s' % (time.time() - T0, t), flush=True)
 def ss(a, b, x): t = np.clip((np.asarray(x, float) - a) / (b - a), 0, 1); return t * t * (3 - 2 * t)
 def ruis(x, y, f=1., z=0.): return noise.noise(Vector((x * f, y * f, z)))
@@ -151,6 +152,9 @@ KL = dict(salvia=(G1, (.08, .15, .05), (.085, .05, .20), (.17, .10, .33)), echin
 for naam, k in KL.items():
     m = bloemmat(naam, *k); LIB[naam] = []
     for i in range(3): q = planten.Plant(); getattr(planten, naam)(q); o = q.klaar(f'{naam}.{i}'); o.data.materials.clear(); o.data.materials.append(m); LIB[naam].append(o)
+mb_ = bloemen.materiaal()                                            # deze soorten staan dicht op de camera en zijn tot in de bloem uitgewerkt
+for naam in bloemen.SOORTEN: LIB[naam] = bloemen.bouw(naam, 4 if naam != 'alchemilla' else 3, mb_)
+tik('bloemen')
 def bijkleuren(soort, tint, verz, licht):                            # scans op elkaar afstemmen: direct achter elke kleurfoto
     for m in {q for o in LIB[soort] for q in o.data.materials if q}:
         n, l = m.node_tree.nodes, m.node_tree.links
@@ -248,22 +252,133 @@ zet('gieter', 3.35, 5.8, 1., .176, 2.2, 0); tik('strooien ' + str(TEL))
 
 # ------------------------------------------------------------------ licht, camera en rendering
 wl = bpy.data.worlds.new('lucht'); S.world = wl; wl.use_nodes = True; n, l = wl.node_tree.nodes, wl.node_tree.links; bgk = next(q for q in n if q.type == 'BACKGROUND')
-L = dict(goud=('evening_meadow', .42, 26.0, (1., .79, .54), 33, -66), dag=('suburban_garden', 1.0, 3.5, (1., .93, .84), 42, -50))[LICHT]
-e = n.new('ShaderNodeTexEnvironment'); e.image = bpy.data.images.load(os.path.join(A, 'licht', L[0] + '.exr')); l.new(e.outputs[0], bgk.inputs[0]); lpw = n.new('ShaderNodeLightPath'); mw = n.new('ShaderNodeMapRange'); mw.inputs['To Min'].default_value = L[1]; mw.inputs['To Max'].default_value = 1.25 if LICHT == 'goud' else L[1]; l.new(lpw.outputs['Is Camera Ray'], mw.inputs[0]); l.new(mw.outputs[0], bgk.inputs[1])   # de lucht die je ziet staat los van het licht dat ze geeft
+L = dict(goud=('evening_meadow', .42, 26.0, (1., .79, .54), 33, -66), dag=('suburban_garden', 1.0, 3.5, (1., .93, .84), 42, -50), avond=('evening_meadow', .055, .35, (.62, .76, 1.), 30, 60), winter=('evening_meadow', .55, 13., (1., .86, .70), 17, -58))[LICHT]
+e = n.new('ShaderNodeTexEnvironment'); e.image = bpy.data.images.load(os.path.join(A, 'licht', L[0] + '.exr')); l.new(e.outputs[0], bgk.inputs[0]); lpw = n.new('ShaderNodeLightPath'); mw = n.new('ShaderNodeMapRange'); mw.inputs['To Min'].default_value = L[1]; mw.inputs['To Max'].default_value = dict(goud=1.25, avond=.16, winter=1.3).get(LICHT, L[1]); l.new(lpw.outputs['Is Camera Ray'], mw.inputs[0]); l.new(mw.outputs[0], bgk.inputs[1])   # de lucht die je ziet staat los van het licht dat ze geeft
+if LICHT == 'avond':
+    q = n.new('ShaderNodeMix'); q.data_type = 'RGBA'; q.blend_type = 'MULTIPLY'; g = [k for k in q.inputs if k.type == 'RGBA']; q.inputs[0].default_value = 1; l.new(e.outputs[0], g[0]); g[1].default_value = (.42, .62, 1.15, 1); l.new(next(k for k in q.outputs if k.type == 'RGBA'), bgk.inputs[0])
 z = bpy.data.objects.new('zon', bpy.data.lights.new('zon', 'SUN')); z.data.energy = L[2]; z.data.color = L[3]; z.data.angle = math.radians(.8); S.collection.objects.link(z)
 hg, az = math.radians(L[4]), math.radians(L[5]); richt = Vector((math.sin(az) * math.cos(hg), math.cos(az) * math.cos(hg), math.sin(hg))); z.rotation_euler = richt.to_track_quat('Z', 'Y').to_euler()
 CAMS = dict(entree=((-1.75, -7.6, 1.45), (.1, 2.2, .35), 28), oever=((-1.5, -1.3, .75), (2.2, 3.0, .0), 32), boven=((-1.5, -9., 9.), (.5, 2.5, 0), 26), border=((-1.9, 1.5, 1.2), (-5.6, 3.6, .55), 35))
 c = bpy.data.objects.new('camera', bpy.data.cameras.new('camera')); S.collection.objects.link(c); S.camera = c; c.data.clip_start = .02
-S.render.engine = 'CYCLES'; cy = S.cycles; cy.samples = SMP; cy.use_adaptive_sampling = True; cy.adaptive_threshold = .03; cy.use_denoising = True; cy.max_bounces = 7; cy.diffuse_bounces = 3; cy.glossy_bounces = 3; cy.transmission_bounces = 6; cy.transparent_max_bounces = 16; cy.sample_clamp_indirect = 6; cy.caustics_reflective = False; cy.caustics_refractive = False
+# de rit: (beeld, plek, kijkpunt, lens). Haltes horen bij pagina's: 0 plattegrond, 32 home, 76 entree, 116 tuinen, 156 vijvers, 188 studio, 214 werk, 240 kennismaken
+RIT = [(0, (.6, 1.4, 17.), (.6, 2.0, 0), 27), (32, (-1.5, -9., 9.), (.5, 2.5, 0), 26), (56, (-2.0, -9.3, 3.6), (.2, 2.4, .3), 27), (76, (-2.2, -7.4, 1.5), (.1, 2.2, .45), 28), (98, (-2.5, -4.6, 1.32), (-3.6, 1.6, .60), 31), (116, (-2.35, -2.3, 1.18), (-5.2, 1.1, .62), 34), (136, (-2.05, -2.0, 1.0), (-1.2, 3.2, .30), 32), (156, (-1.5, -1.3, .75), (2.2, 3.0, .0), 32),
+       (172, (-1.62, .9, 1.15), (2.8, 4.3, .10), 30), (188, (-1.45, 3.3, 1.35), (4.0, 4.9, .25), 30), (202, (-.4, 3.0, 1.45), (2.6, 7.6, .75), 30), (214, (1.0, 2.0, 1.5), (1.2, 8.4, 1.05), 31), (228, (.6, -2.4, 4.2), (1.0, 4.8, .5), 28), (240, (.2, -7.6, 7.2), (.9, 3.4, .1), 26)]
+KN = np.array([[k, *a, *b_, q] for k, a, b_, q in RIT], float)
+def rit(f):                                                            # monotone kubische lijn: vloeiend, zonder doorschieten
+    i = int(np.clip(np.searchsorted(KN[:, 0], f, 'right') - 1, 0, len(KN) - 2)); x, y = KN[:, 0], KN[:, 1:]; h = np.diff(x)[:, None]; d = np.diff(y, axis=0) / h; m_ = np.zeros_like(y)
+    for k in range(1, len(x) - 1): w1, w2 = 2 * h[k] + h[k - 1], h[k] + 2 * h[k - 1]; zelf = d[k - 1] * d[k] > 0; m_[k] = np.where(zelf, (w1 + w2) / (w1 / np.where(zelf, d[k - 1], 1) + w2 / np.where(zelf, d[k], 1)), 0)
+    t = (f - x[i]) / h[i, 0]; g = y[i] * (2 * t ** 3 - 3 * t ** 2 + 1) + m_[i] * h[i] * (t ** 3 - 2 * t ** 2 + t) + y[i + 1] * (3 * t ** 2 - 2 * t ** 3) + m_[i + 1] * h[i] * (t ** 3 - t ** 2); return Vector(g[:3]), Vector(g[3:6]), float(g[6])
+def richten(p0, p1, lens, dof=True):
+    p0, p1 = Vector(p0), Vector(p1); c.location = p0; c.rotation_euler = (p1 - p0).to_track_quat('-Z', 'Y').to_euler(); c.data.lens = lens; c.data.dof.use_dof = dof; c.data.dof.focus_distance = (p1 - p0).length * .75; c.data.dof.aperture_fstop = 5.6
+# ------------------------------------------------------------------ groei en seizoen: zelfde tuin, ander moment
+BLOEI = ('echinacea', 'salvia', 'achillea', 'verbena'); BLAD = ('alchemilla_', 'carex', 'onkruid', 'netel')
+def mats(soort): return {q for o in LIB[soort] for q in o.data.materials if q}
+def nakleur(m, tint, verz, licht, verf=None, sterk=0.):              # laatste kleurstap vlak voor de shader
+    n, l = m.node_tree.nodes, m.node_tree.links
+    for doel in [q.inputs['Base Color'] if q.type == 'BSDF_PRINCIPLED' else q.inputs[0] for q in n if q.type in ('BSDF_PRINCIPLED', 'BSDF_TRANSLUCENT')]:
+        if not doel.links: continue
+        bron = doel.links[0].from_socket; h = n.new('ShaderNodeHueSaturation'); h.inputs['Hue'].default_value = tint; h.inputs['Saturation'].default_value = verz; h.inputs['Value'].default_value = licht; l.new(bron, h.inputs['Color']); uit = h.outputs[0]
+        if verf: q = n.new('ShaderNodeMix'); q.data_type = 'RGBA'; g = [e for e in q.inputs if e.type == 'RGBA']; q.inputs[0].default_value = sterk; l.new(uit, g[0]); g[1].default_value = (*verf, 1); uit = next(e for e in q.outputs if e.type == 'RGBA')
+        l.new(uit, doel)
+def soort_van(o): return o.name.split('.')[0]
+def wissel(o, soort, s):                                              # zelfde plek, ander jong of afgestorven gewas
+    b_ = LIB[soort][int(rng.integers(len(LIB[soort])))]; o.data = b_.data; o.scale = [q * s for q in b_.scale]
+if GROEI < 1 or SEIZOEN != 'zomer':
+    if SEIZOEN == 'lente':
+        LIB['allium'] = []; ma = bloemmat('allium', G1, G2, (.26, .07, .36), (.40, .16, .52))
+        for i in range(3): q = planten.Plant(); planten.allium(q); o = q.klaar(f'allium.{i}'); o.data.materials.clear(); o.data.materials.append(ma); LIB['allium'].append(o)
+    for o in list(COL.objects):
+        k = soort_van(o); jong = GROEI < .5
+        if k in BLOEI:
+            if SEIZOEN == 'lente': wissel(o, 'allium' if rng.random() < .34 else ('alchemilla', 'carex', 'kruid')[int(rng.integers(3))], rng.uniform(.6, 1.) if o.data.name.startswith('allium') else rng.uniform(.45, .8))
+            elif jong: wissel(o, ('alchemilla', 'carex', 'onkruid')[int(rng.integers(3))], rng.uniform(.30, .45) if GROEI < .2 else rng.uniform(.5, .75))
+            else: o.scale = [q * (.55 + .45 * GROEI) for q in o.scale]
+        elif k in ('molinia', 'heester', 'kruid', 'alchemilla', 'varen', 'carex', 'netel', 'iris', 'lisdodde', 'kattenstaart', 'lelie'): o.scale = [q * (.25 + .75 * GROEI) * (.62 if SEIZOEN == 'lente' and k != 'iris' else 1) for q in o.scale]
+        elif k.startswith('boom'): o.scale = [q * (.45 + .55 * GROEI) for q in o.scale]
+        elif k == 'haag': o.scale = (o.scale[0], o.scale[1] * (.5 + .5 * GROEI), o.scale[2] * (.38 + .62 * GROEI)) if False else (o.scale[0], o.scale[1] * (.6 + .4 * GROEI), o.scale[2] * (.40 + .60 * GROEI))
+        elif k in ('mos', 'klaver', 'onkruid', 'ruig') and GROEI < .5: bpy.data.objects.remove(o); continue
+        elif k == 'zode' and GROEI < .2: o.scale = [q * .8 for q in o.scale]
+        if SEIZOEN == 'winter' and k in ('lelie', 'kattenstaart', 'alchemilla', 'netel', 'onkruid'): bpy.data.objects.remove(o)
+    groen = set().union(*(mats(k) for k in ('boom', 'boom2', 'boom3'))); laag = set().union(*(mats(k) for k in ('molinia', 'carex', 'heester', 'kruid', 'varen', 'iris', 'lisdodde'))); print('BOOMMAT', [m.name for m in groen])
+    blad_ = [m for m in groen if not re.search('bark|branch|trunk|stam|wood', m.name)]
+    if SEIZOEN == 'lente': [nakleur(m, .515, 1.1, 1.25) for m in blad_]
+    if SEIZOEN == 'herfst':
+        for i, m in enumerate(blad_): nakleur(m, .40, 1.25, 1.25, (.52, .17, .02), .55 - .12 * (i % 3))
+        for m in mats('haag'): nakleur(m, .46, 1., 1.1, (.30, .12, .025), .5)
+        for m in laag: nakleur(m, .47, .9, 1.1, (.42, .25, .06), .45)
+        nakleur(mb_, .49, .7, .75, (.17, .085, .035), .55)
+    if SEIZOEN == 'winter':
+        for m in blad_:
+            n, l = m.node_tree.nodes, m.node_tree.links; uit = next(q for q in n if q.type == 'OUTPUT_MATERIAL'); l.new(n.new('ShaderNodeBsdfTransparent').outputs[0], uit.inputs['Surface'])
+        for m in mats('haag'): nakleur(m, .46, .8, 1., (.24, .125, .05), .75)
+        for m in laag: nakleur(m, .47, .6, 1.3, (.46, .36, .22), .7)
+        nakleur(mb_, .5, .35, .7, (.12, .075, .045), .72)
+        for m in mats('gras') | mats('zode'): nakleur(m, .49, .62, 1.25, (.55, .62, .60), .28)      # rijp
+    if SEIZOEN in ('herfst', 'winter'):
+        hb = bloemmat('herfstblad', (.42, .15, .02), (.55, .30, .04), G1, G2); LIB['herfstblad'] = []
+        for i in range(4): q = planten.Plant(); a_ = np.c_[rng.uniform(-.4, .4, 9), rng.uniform(.012, .03, 9), rng.uniform(-.4, .4, 9)]; q.blad(a_, .026, planten.op(9), 0., .6, .5); o = q.klaar(f'herfstblad.{i}'); o.data.materials.clear(); o.data.materials.append(hb); LIB['herfstblad'].append(o)
+        for _ in range(1500 if SEIZOEN == 'herfst' else 350):
+            x, y = rng.uniform(-9, 9), rng.uniform(-9, 11)
+            if float(vd(x, y)) > .1: zet('herfstblad', x, y, 1., Hs(x, y) + .035, helling=.05)
+    tik(f'moment: groei {GROEI}, {SEIZOEN}')
+if LICHT == 'avond':                                                  # blauwe uur met lage tuinlampen langs het pad
+    gl = bpy.data.materials.new('lamp'); gl.use_nodes = True; p = next(q for q in gl.node_tree.nodes if q.type == 'BSDF_PRINCIPLED'); p.inputs['Emission Color'].default_value = (1, .62, .28, 1); p.inputs['Emission Strength'].default_value = 14
+    zw = bpy.data.materials.new('paal'); zw.use_nodes = True; next(q for q in zw.node_tree.nodes if q.type == 'BSDF_PRINCIPLED').inputs['Base Color'].default_value = (.03, .03, .03, 1); LP = [(a - .62, b_ + .1) for a, b_ in STAP[1::3]] + [(VL[0] - .12, VL[2] + .5), (VL[0] - .12, VL[3] - .3), (6.1, .6), (5.9, -2.6)]
+    for x, y in LP:
+        z0 = max(Hs(x, y), PEIL)
+        for h, d, m in ((.16, .018, zw), (.345, .030, gl)):
+            bpy.ops.mesh.primitive_cylinder_add(radius=d, depth=.32 if m is zw else .05, location=(x, y, z0 + h)); bpy.context.object.data.materials.append(m)
+        q = bpy.data.objects.new('gloed', bpy.data.lights.new('gloed', 'POINT')); q.data.energy = 7; q.data.color = (1, .60, .28); q.data.shadow_soft_size = .035; q.location = (x, y, z0 + .42); S.collection.objects.link(q)
+    for x, y in ((-6.5, 3.5), (6.6, 8.7), (-3.3, 9.6)):
+        q = bpy.data.objects.new('boomlicht', bpy.data.lights.new('boomlicht', 'SPOT')); q.data.energy = 90; q.data.color = (1, .68, .38); q.data.spot_size = 1.1; q.location = (x + .5, y - .7, Hs(x, y) + .1); q.rotation_euler = (math.radians(180), 0, 0); S.collection.objects.link(q)
+# loopruimte vrijhouden: wat tegen de lens zou komen gaat weg, zoals een hovenier het pad vrijknipt
+PAD = [rit(f)[0] for f in range(0, 241)]; weg = 0
+for o in list(COL.objects):
+    if o.name.split('.')[0] in ('zode', 'ruig', 'zwerf', 'mos', 'klaver', 'lelie'): continue
+    b_ = [o.matrix_basis @ Vector(q) for q in o.bound_box]; lo = [min(q[k] for q in b_) for k in range(3)]; hi = [max(q[k] for q in b_) for k in range(3)]; mid_ = [(a + e_) / 2 for a, e_ in zip(lo, hi)]; half = [(e_ - a) / 2 * .8 for a, e_ in zip(lo, hi)]
+    if o.name.startswith(('boom', 'haag')): continue
+    if any(q.z < hi[2] + .22 and q.z > lo[2] and math.hypot(max(0, abs(q.x - mid_[0]) - half[0]), max(0, abs(q.y - mid_[1]) - half[1])) < .30 for q in PAD): bpy.data.objects.remove(o); weg += 1
+tik(f'pad vrijgehouden, {weg} planten weg')
+if 'maquette' in arg:                                                  # dezelfde tuin als lichte gegevens voor de draaibare weergave in de browser
+    import json
+    ob = {}
+    for o in COL.objects:
+        k = soort_van(o)
+        if k in ('zode', 'ruig', 'zwerf', 'mos', 'klaver', 'onkruid', 'schors', 'tak'): continue
+        ob.setdefault(k, []).append([round(float(q), 2) for q in (o.location.x, o.location.y, o.location.z, max(o.dimensions.x, o.dimensions.y), o.dimensions.z, o.rotation_euler.z % 6.283)])
+    gx2, gy2 = np.linspace(-9.5, 9.5, 77), np.linspace(-9.5, 12, 87); json.dump(dict(peil=PEIL, vlonder=VL, stap=[[round(a, 2), round(b_, 2)] for a, b_ in STAP], oever=[[round(float(PX + math.cos(a) * RX * straal(a)), 2), round(float(PY + math.sin(a) * RY * straal(a)), 2)] for a in np.linspace(0, 2 * math.pi, 72, endpoint=False)], muur=[[round(float(x), 2), round(float(muur_y(x)), 2)] for x in np.linspace(-9.5, 9.5, 39)], x=[-9.5, 9.5, 77], y=[-9.5, 12, 87], hoogte=[round(float(Hs(x, y)), 3) for x in gx2 for y in gy2], planten=ob), open(os.path.join(HIER, '..', 'public', 'model', 'maquette.json'), 'w'), separators=(',', ':')); tik('maquette')
+S.render.engine = 'CYCLES'; cy = S.cycles; cy.samples = SMP; cy.use_adaptive_sampling = True; cy.adaptive_threshold = .03 if SMP < 60 else .018; cy.use_denoising = True; cy.max_bounces = 7; cy.diffuse_bounces = 3; cy.glossy_bounces = 3; cy.transmission_bounces = 6; cy.transparent_max_bounces = 16; cy.sample_clamp_indirect = 6; cy.caustics_reflective = False; cy.caustics_refractive = False
 S.render.use_simplify = True; cy.texture_limit_render = '2048' if BREED > 1300 else '1024'; S.render.use_persistent_data = True
 S.render.resolution_x = BREED; S.render.resolution_y = BREED * 9 // 16; S.view_settings.view_transform = 'AgX'
 try: S.view_settings.look = 'AgX - Medium High Contrast'
 except TypeError as f_: print(f_)
 S.view_settings.exposure = .25; S.render.image_settings.file_format = 'PNG'; os.makedirs(os.path.join(HIER, 'renders'), exist_ok=True)
 if 'bewaar' in arg: bpy.ops.wm.save_as_mainfile(filepath=os.path.join(HIER, 'wereld.blend'), compress=True)
-if 'zonproef' in arg: l.remove(bgk.inputs[1].links[0]); bgk.inputs[1].default_value = 0; print('ZON', tuple(richt), tuple(z.matrix_world.to_3x3().col[2]), z.data.energy)
-for naam in CAM.split(','):
-    p0, p1, lens = CAMS[naam]; c.location = p0; c.rotation_euler = (Vector(p1) - Vector(p0)).to_track_quat('-Z', 'Y').to_euler(); c.data.lens = lens
-    c.data.dof.use_dof = naam != 'boven'; c.data.dof.focus_distance = (Vector(p1) - Vector(p0)).length * .75; c.data.dof.aperture_fstop = 5.6
-    S.render.filepath = os.path.join(HIER, 'renders', f'{naam}-{LICHT}.png'); bpy.ops.render.render(write_still=True); tik('BEELD ' + naam)
+if 'botsing' in arg:                                                   # afstand van de camera tot elk hoekpunt in de buurt, plus hoogte boven grond en water
+    bpy.context.view_layer.update(); P_ = np.array([tuple(q) for q in PAD]); best = np.full(241, 9.); wie = [''] * 241; punten = {}
+    for o in S.objects:
+        if o.type != 'MESH' or o.name in ('grond', 'water'): continue
+        b_ = np.array([tuple(o.matrix_world @ Vector(q)) for q in o.bound_box]); lo, hi = b_.min(0), b_.max(0); af = np.linalg.norm(np.maximum(0, np.maximum(lo - P_, P_ - hi)), axis=1); fs = np.where(af < .6)[0]
+        if not len(fs): continue
+        me = o.data
+        if me.name not in punten: q = np.empty(len(me.vertices) * 3, np.float32); me.vertices.foreach_get('co', q); punten[me.name] = q.reshape(-1, 3)
+        M = np.array(o.matrix_world); v = punten[me.name] @ M[:3, :3].T + M[:3, 3]; v = v[np.all((v > P_[fs].min(0) - .7) & (v < P_[fs].max(0) + .7), 1)]
+        for f in fs:
+            if len(v): d = float(np.sqrt(((v - P_[f]) ** 2).sum(1).min())); best[f], wie[f] = (d, o.name) if d < best[f] else (best[f], wie[f])
+    fout = 0
+    for f in range(241):
+        x, y, z_ = P_[f]; hoog_ = z_ - max(Hs(x, y), PEIL if float(vd(x, y)) < 0 else -9)
+        if best[f] < .30 or hoog_ < .5: fout += 1; print('BOTSING', f, round(best[f], 2), wie[f], 'hoogte', round(hoog_, 2))
+    tik(f'botsingscontrole: {fout} van 241 beelden fout, kleinste afstand {best.min():.2f} m, laagste hoogte {min(P_[f][2] - max(Hs(P_[f][0], P_[f][1]), PEIL) for f in range(241)):.2f} m')
+if CAM == 'rit':                                                       # grof naar fijn, elk beeld apart en hervatbaar: ... -- rit <breedte> <samples> goud <map> <stap>
+    MAP = arg[4]; STAP_ = int(arg[5]); uitmap = os.path.join(HIER, 'renders', MAP); os.makedirs(uitmap, exist_ok=True); rij, gehad = [], set()
+    for st in [q for q in (32, 16, 8, 4, 2, 1) if q >= STAP_]: rij += [f for f in range(0, 241, st) if f not in gehad]; gehad |= set(rij)
+    for f in rij:
+        doel = os.path.join(uitmap, f'{f:04d}.png')
+        if os.path.exists(doel): continue
+        richten(*rit(f), dof=f > 60 and f < 226); S.render.filepath = os.path.join(uitmap, f'bezig-{f:04d}.png'); bpy.ops.render.render(write_still=True); os.replace(S.render.filepath, doel); tik(f'BEELD {f}')
+elif CAM == 'halte':                                                   # één beeld van de rit als variant: halte <breedte> <samples> <licht> beeld=116 naam=...
+    richten(*rit(int(OPT['beeld'])), dof=60 < int(OPT['beeld']) < 226); S.render.filepath = os.path.join(HIER, 'renders', OPT['naam'] + '.png'); bpy.ops.render.render(write_still=True); tik('BEELD ' + OPT['naam'])
+elif CAM != 'niets':
+    for naam in CAM.split(','): richten(*CAMS[naam], dof=naam != 'boven'); S.render.filepath = os.path.join(HIER, 'renders', OPT.get('naam', f'{naam}-{LICHT}') + '.png'); bpy.ops.render.render(write_still=True); tik('BEELD ' + naam)
 tik('KLAAR')
