@@ -9,6 +9,7 @@
 ## Beelden renderen
 - Alles: `sh blender/alles.sh`. Stoppen mag; opnieuw starten gaat verder waar het bleef.
 - Naar de site: `node gereedschap-rit.mjs rit`, dan `npm run build`. Het script neemt alleen de fijnste stap die helemaal klaar is (61, 121 of 241 beelden).
+- De libel op de homepage: gedrag en route in `src/libel.js` (`ROUTE`, `DODDE`), vleugeltekening met `node gereedschap-libel.mjs`. Uitzetten: haal de import van `./libel.js` weg uit `src/main.js`. Verandert het camerapad in Blender, pas dan ook `src/baan.js` aan.
 
 ## Getest op 24 december 2026 (lokaal, ingebouwde browser)
 - Alle routes, directe adressen, terug en vooruit met behoud van plek, taalwissel, zoeken, sneltoetsen, 404

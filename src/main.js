@@ -76,6 +76,7 @@ function leef () {
   const f = $('[data-formulier]')
   if (f) { const o = new URLSearchParams(location.search).get('onderwerp'); if (o && [...f.Onderwerp.options].some(q => q.value === o)) f.Onderwerp.value = o
     f.addEventListener('submit', e => { e.preventDefault(); const kies = n => f[n].selectedOptions[0].textContent, r = [en() ? 'Hi Nick,' : 'Hoi Nick,', '', f.Bericht.value.trim(), '', `${en() ? 'About' : 'Onderwerp'}: ${kies('Onderwerp')}`]; if (f.Budget.value) r.push(`Budget: ${kies('Budget')}`); if (f.Plaats.value) r.push(`${en() ? 'Town' : 'Plaats'}: ${f.Plaats.value.trim()}`); r.push('', f.Naam.value.trim()); const t = encodeURIComponent(r.join('\n')); if (e.submitter?.value === 'mail') location.href = `mailto:hello@gronn.studio?subject=${encodeURIComponent((en() ? 'Introduction: ' : 'Kennismaken: ') + kies('Onderwerp'))}&body=${t}`; else open('https://wa.me/31618118014?text=' + t, '_blank', 'noopener') }) }
+  if (body.dataset.pad === '/' && rit && !spaar) { let af = false; ruim.push(() => { af = true }); const start = async () => { try { if (af) return; const { libel } = await import('./libel.js'); if (af) return; const m = await libel({ rit, rustig, klein, blauw: () => R.dataset.weergave === 'blueprint' }); if (af) return m.weg(); modellen.add(m); ruim.push(() => m.weg()) } catch (f) { console.info('De libel is niet beschikbaar.', f.message) } }; (window.requestIdleCallback || setTimeout)(start, { timeout: 4000 }) }
   requestAnimationFrame(meet)
 }
 new ResizeObserver(() => meet()).observe($('#inhoud'))
@@ -112,7 +113,7 @@ let bw; addEventListener('scroll', () => { clearTimeout(bw); bw = setTimeout(() 
 // ------------------------------------------------------------------ weergave, zoeken, sneltoetsen
 function pas () {
   R.lang = V.taal; const u = +new Intl.DateTimeFormat('en-GB', { hour: 'numeric', hour12: false, timeZone: 'Europe/Amsterdam' }).format(new Date()), nacht = V.licht === 'donker' || (V.licht === 'auto' && (u >= 19 || u < 7))
-  R.dataset.licht = nacht ? 'donker' : 'licht'; R.dataset.weergave = V.weergave; R.style.fontSize = V.tekst + '%'; for (const k of ['contrast', 'lijnen', 'rustig']) V[k] ? R.dataset[k] = '' : delete R.dataset[k]
+  R.dataset.licht = nacht ? 'donker' : 'licht'; R.dataset.weergave = V.weergave; R.style.fontSize = V.tekst + '%'; R.dataset.tekst = V.tekst; for (const k of ['contrast', 'lijnen', 'rustig']) V[k] ? R.dataset[k] = '' : delete R.dataset[k]
   $('meta[name=theme-color]').content = nacht ? '#202020' : '#EFEEEA'; if (rit) { rit.nachtDoel = nacht ? 1 : 0; rit.blauwDoel = V.weergave === 'blueprint' ? 1 : 0 } modellen.forEach(m => m.pas())
   const f = $('#weergave form'); for (const k of ['taal', 'licht', 'weergave', 'tekst']) { const i = $(`[name=${k}][value="${V[k]}"]`, f); if (i) i.checked = true } for (const k of ['contrast', 'lijnen', 'rustig', 'toetsen', 'geluid']) f[k].checked = k === 'geluid' ? geluid.aan : !!V[k]
 }
